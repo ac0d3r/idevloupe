@@ -38,6 +38,12 @@ jobs:
           go tool mygo generate
           go tool mygo i18n check
           git diff --exit-code -- internal/locales
+      - name: Build every platform
+        if: ${{ !cancelled() }}
+        run: |
+          for p in darwin/amd64 darwin/arm64 windows/amd64 windows/arm64 linux/amd64 linux/arm64; do
+            GOOS=${p%/*} GOARCH=${p#*/} go build ./...
+          done
       - name: Test with the race detector
         if: ${{ !cancelled() }}
         env:
