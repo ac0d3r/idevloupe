@@ -28,9 +28,9 @@ jobs:
           go-version-file: go.mod
       - uses: golangci/golangci-lint-action@v9
         with:
+          # The prebuilt binary must be built with go.mod's Go minor version or a
+          # later one; until a release is, set install-mode: goinstall.
           version: v2.15.0
-          # Built with the Go of go.mod, which a prebuilt binary may predate.
-          install-mode: goinstall
       # The steps after lint run even when it fails, to report everything at once.
       - name: Catalogs generated and valid
         if: ${{ !cancelled() }}
