@@ -37,7 +37,9 @@ func In(locale string) Messages { return Messages{locale} }
 
 // AppTagline says "iPhone management"
 // in the language the app shows.
-func AppTagline() string { return In(i18n.Locale()).AppTagline() }
+func AppTagline() string {
+	return i18n.Say(func(l string) string { return In(l).AppTagline() })
+}
 
 // AppTagline says "iPhone management"
 // in the language of msgs.
@@ -47,7 +49,9 @@ func (msgs Messages) AppTagline() string {
 
 // DeviceFallbackName says "iOS device"
 // in the language the app shows.
-func DeviceFallbackName() string { return In(i18n.Locale()).DeviceFallbackName() }
+func DeviceFallbackName() string {
+	return i18n.Say(func(l string) string { return In(l).DeviceFallbackName() })
+}
 
 // DeviceFallbackName says "iOS device"
 // in the language of msgs.
@@ -57,7 +61,9 @@ func (msgs Messages) DeviceFallbackName() string {
 
 // StatusPass says "Pass"
 // in the language the app shows.
-func StatusPass() string { return In(i18n.Locale()).StatusPass() }
+func StatusPass() string {
+	return i18n.Say(func(l string) string { return In(l).StatusPass() })
+}
 
 // StatusPass says "Pass"
 // in the language of msgs.
@@ -67,7 +73,9 @@ func (msgs Messages) StatusPass() string {
 
 // StatusInfo says "Info"
 // in the language the app shows.
-func StatusInfo() string { return In(i18n.Locale()).StatusInfo() }
+func StatusInfo() string {
+	return i18n.Say(func(l string) string { return In(l).StatusInfo() })
+}
 
 // StatusInfo says "Info"
 // in the language of msgs.
@@ -77,7 +85,9 @@ func (msgs Messages) StatusInfo() string {
 
 // StatusWarn says "Warning"
 // in the language the app shows.
-func StatusWarn() string { return In(i18n.Locale()).StatusWarn() }
+func StatusWarn() string {
+	return i18n.Say(func(l string) string { return In(l).StatusWarn() })
+}
 
 // StatusWarn says "Warning"
 // in the language of msgs.
@@ -87,7 +97,9 @@ func (msgs Messages) StatusWarn() string {
 
 // StatusFail says "Fail"
 // in the language the app shows.
-func StatusFail() string { return In(i18n.Locale()).StatusFail() }
+func StatusFail() string {
+	return i18n.Say(func(l string) string { return In(l).StatusFail() })
+}
 
 // StatusFail says "Fail"
 // in the language of msgs.
@@ -97,7 +109,9 @@ func (msgs Messages) StatusFail() string {
 
 // StatusUnknown says "Unknown"
 // in the language the app shows.
-func StatusUnknown() string { return In(i18n.Locale()).StatusUnknown() }
+func StatusUnknown() string {
+	return i18n.Say(func(l string) string { return In(l).StatusUnknown() })
+}
 
 // StatusUnknown says "Unknown"
 // in the language of msgs.
@@ -107,7 +121,9 @@ func (msgs Messages) StatusUnknown() string {
 
 // VerdictFail says "Problems found, check carefully"
 // in the language the app shows.
-func VerdictFail() string { return In(i18n.Locale()).VerdictFail() }
+func VerdictFail() string {
+	return i18n.Say(func(l string) string { return In(l).VerdictFail() })
+}
 
 // VerdictFail says "Problems found, check carefully"
 // in the language of msgs.
@@ -117,7 +133,9 @@ func (msgs Messages) VerdictFail() string {
 
 // VerdictWarn says "Some items need attention"
 // in the language the app shows.
-func VerdictWarn() string { return In(i18n.Locale()).VerdictWarn() }
+func VerdictWarn() string {
+	return i18n.Say(func(l string) string { return In(l).VerdictWarn() })
+}
 
 // VerdictWarn says "Some items need attention"
 // in the language of msgs.
@@ -127,7 +145,9 @@ func (msgs Messages) VerdictWarn() string {
 
 // VerdictUnknown says "No problems found; some items could not be read"
 // in the language the app shows.
-func VerdictUnknown() string { return In(i18n.Locale()).VerdictUnknown() }
+func VerdictUnknown() string {
+	return i18n.Say(func(l string) string { return In(l).VerdictUnknown() })
+}
 
 // VerdictUnknown says "No problems found; some items could not be read"
 // in the language of msgs.
@@ -137,7 +157,9 @@ func (msgs Messages) VerdictUnknown() string {
 
 // VerdictPass says "No problems found"
 // in the language the app shows.
-func VerdictPass() string { return In(i18n.Locale()).VerdictPass() }
+func VerdictPass() string {
+	return i18n.Say(func(l string) string { return In(l).VerdictPass() })
+}
 
 // VerdictPass says "No problems found"
 // in the language of msgs.
@@ -148,7 +170,7 @@ func (msgs Messages) VerdictPass() string {
 // JoinSentences says "{first}. {next}"
 // in the language the app shows.
 func JoinSentences(first string, next string) string {
-	return In(i18n.Locale()).JoinSentences(first, next)
+	return i18n.Say(func(l string) string { return In(l).JoinSentences(first, next) })
 }
 
 // JoinSentences says "{first}. {next}"
@@ -159,7 +181,9 @@ func (msgs Messages) JoinSentences(first string, next string) string {
 
 // JoinList says "{first}, {next}"
 // in the language the app shows.
-func JoinList(first string, next string) string { return In(i18n.Locale()).JoinList(first, next) }
+func JoinList(first string, next string) string {
+	return i18n.Say(func(l string) string { return In(l).JoinList(first, next) })
+}
 
 // JoinList says "{first}, {next}"
 // in the language of msgs.
@@ -170,7 +194,7 @@ func (msgs Messages) JoinList(first string, next string) string {
 // JoinEnumeration says "{first}, {next}"
 // in the language the app shows.
 func JoinEnumeration(first string, next string) string {
-	return In(i18n.Locale()).JoinEnumeration(first, next)
+	return i18n.Say(func(l string) string { return In(l).JoinEnumeration(first, next) })
 }
 
 // JoinEnumeration says "{first}, {next}"
@@ -181,7 +205,9 @@ func (msgs Messages) JoinEnumeration(first string, next string) string {
 
 // JoinClauses says "{first}; {next}"
 // in the language the app shows.
-func JoinClauses(first string, next string) string { return In(i18n.Locale()).JoinClauses(first, next) }
+func JoinClauses(first string, next string) string {
+	return i18n.Say(func(l string) string { return In(l).JoinClauses(first, next) })
+}
 
 // JoinClauses says "{first}; {next}"
 // in the language of msgs.
@@ -191,7 +217,9 @@ func (msgs Messages) JoinClauses(first string, next string) string {
 
 // WithNote says "{text} ({note})"
 // in the language the app shows.
-func WithNote(text string, note string) string { return In(i18n.Locale()).WithNote(text, note) }
+func WithNote(text string, note string) string {
+	return i18n.Say(func(l string) string { return In(l).WithNote(text, note) })
+}
 
 // WithNote says "{text} ({note})"
 // in the language of msgs.
@@ -201,7 +229,9 @@ func (msgs Messages) WithNote(text string, note string) string {
 
 // LabelValue says "{label}: {value}"
 // in the language the app shows.
-func LabelValue(label string, value string) string { return In(i18n.Locale()).LabelValue(label, value) }
+func LabelValue(label string, value string) string {
+	return i18n.Say(func(l string) string { return In(l).LabelValue(label, value) })
+}
 
 // LabelValue says "{label}: {value}"
 // in the language of msgs.
@@ -211,7 +241,9 @@ func (msgs Messages) LabelValue(label string, value string) string {
 
 // CategoryBasic says "Basics"
 // in the language the app shows.
-func CategoryBasic() string { return In(i18n.Locale()).CategoryBasic() }
+func CategoryBasic() string {
+	return i18n.Say(func(l string) string { return In(l).CategoryBasic() })
+}
 
 // CategoryBasic says "Basics"
 // in the language of msgs.
@@ -221,7 +253,9 @@ func (msgs Messages) CategoryBasic() string {
 
 // CategoryIdentity says "Identifiers"
 // in the language the app shows.
-func CategoryIdentity() string { return In(i18n.Locale()).CategoryIdentity() }
+func CategoryIdentity() string {
+	return i18n.Say(func(l string) string { return In(l).CategoryIdentity() })
+}
 
 // CategoryIdentity says "Identifiers"
 // in the language of msgs.
@@ -231,7 +265,9 @@ func (msgs Messages) CategoryIdentity() string {
 
 // CategorySecurity says "Security"
 // in the language the app shows.
-func CategorySecurity() string { return In(i18n.Locale()).CategorySecurity() }
+func CategorySecurity() string {
+	return i18n.Say(func(l string) string { return In(l).CategorySecurity() })
+}
 
 // CategorySecurity says "Security"
 // in the language of msgs.
@@ -241,7 +277,9 @@ func (msgs Messages) CategorySecurity() string {
 
 // CategoryCellular says "Cellular"
 // in the language the app shows.
-func CategoryCellular() string { return In(i18n.Locale()).CategoryCellular() }
+func CategoryCellular() string {
+	return i18n.Say(func(l string) string { return In(l).CategoryCellular() })
+}
 
 // CategoryCellular says "Cellular"
 // in the language of msgs.
@@ -251,7 +289,9 @@ func (msgs Messages) CategoryCellular() string {
 
 // CategoryBattery says "Battery"
 // in the language the app shows.
-func CategoryBattery() string { return In(i18n.Locale()).CategoryBattery() }
+func CategoryBattery() string {
+	return i18n.Say(func(l string) string { return In(l).CategoryBattery() })
+}
 
 // CategoryBattery says "Battery"
 // in the language of msgs.
@@ -261,7 +301,9 @@ func (msgs Messages) CategoryBattery() string {
 
 // CategoryParts says "Parts"
 // in the language the app shows.
-func CategoryParts() string { return In(i18n.Locale()).CategoryParts() }
+func CategoryParts() string {
+	return i18n.Say(func(l string) string { return In(l).CategoryParts() })
+}
 
 // CategoryParts says "Parts"
 // in the language of msgs.
@@ -271,7 +313,9 @@ func (msgs Messages) CategoryParts() string {
 
 // CategoryOther says "Other"
 // in the language the app shows.
-func CategoryOther() string { return In(i18n.Locale()).CategoryOther() }
+func CategoryOther() string {
+	return i18n.Say(func(l string) string { return In(l).CategoryOther() })
+}
 
 // CategoryOther says "Other"
 // in the language of msgs.
@@ -281,7 +325,9 @@ func (msgs Messages) CategoryOther() string {
 
 // ValueYes says "Yes"
 // in the language the app shows.
-func ValueYes() string { return In(i18n.Locale()).ValueYes() }
+func ValueYes() string {
+	return i18n.Say(func(l string) string { return In(l).ValueYes() })
+}
 
 // ValueYes says "Yes"
 // in the language of msgs.
@@ -291,7 +337,9 @@ func (msgs Messages) ValueYes() string {
 
 // ValueNo says "No"
 // in the language the app shows.
-func ValueNo() string { return In(i18n.Locale()).ValueNo() }
+func ValueNo() string {
+	return i18n.Say(func(l string) string { return In(l).ValueNo() })
+}
 
 // ValueNo says "No"
 // in the language of msgs.
@@ -301,7 +349,9 @@ func (msgs Messages) ValueNo() string {
 
 // ValueOn says "On"
 // in the language the app shows.
-func ValueOn() string { return In(i18n.Locale()).ValueOn() }
+func ValueOn() string {
+	return i18n.Say(func(l string) string { return In(l).ValueOn() })
+}
 
 // ValueOn says "On"
 // in the language of msgs.
@@ -311,7 +361,9 @@ func (msgs Messages) ValueOn() string {
 
 // ValueOff says "Off"
 // in the language the app shows.
-func ValueOff() string { return In(i18n.Locale()).ValueOff() }
+func ValueOff() string {
+	return i18n.Say(func(l string) string { return In(l).ValueOff() })
+}
 
 // ValueOff says "Off"
 // in the language of msgs.
@@ -321,7 +373,9 @@ func (msgs Messages) ValueOff() string {
 
 // ValueNone says "None"
 // in the language the app shows.
-func ValueNone() string { return In(i18n.Locale()).ValueNone() }
+func ValueNone() string {
+	return i18n.Say(func(l string) string { return In(l).ValueNone() })
+}
 
 // ValueNone says "None"
 // in the language of msgs.
@@ -331,7 +385,9 @@ func (msgs Messages) ValueNone() string {
 
 // ValueNotFound says "None found"
 // in the language the app shows.
-func ValueNotFound() string { return In(i18n.Locale()).ValueNotFound() }
+func ValueNotFound() string {
+	return i18n.Say(func(l string) string { return In(l).ValueNotFound() })
+}
 
 // ValueNotFound says "None found"
 // in the language of msgs.
@@ -341,7 +397,9 @@ func (msgs Messages) ValueNotFound() string {
 
 // ValueNotFoundIncomplete says "None found (check incomplete)"
 // in the language the app shows.
-func ValueNotFoundIncomplete() string { return In(i18n.Locale()).ValueNotFoundIncomplete() }
+func ValueNotFoundIncomplete() string {
+	return i18n.Say(func(l string) string { return In(l).ValueNotFoundIncomplete() })
+}
 
 // ValueNotFoundIncomplete says "None found (check incomplete)"
 // in the language of msgs.
@@ -351,7 +409,9 @@ func (msgs Messages) ValueNotFoundIncomplete() string {
 
 // ValueNotRead says "Not read"
 // in the language the app shows.
-func ValueNotRead() string { return In(i18n.Locale()).ValueNotRead() }
+func ValueNotRead() string {
+	return i18n.Say(func(l string) string { return In(l).ValueNotRead() })
+}
 
 // ValueNotRead says "Not read"
 // in the language of msgs.
@@ -361,7 +421,9 @@ func (msgs Messages) ValueNotRead() string {
 
 // ValueNotReported says "not reported"
 // in the language the app shows.
-func ValueNotReported() string { return In(i18n.Locale()).ValueNotReported() }
+func ValueNotReported() string {
+	return i18n.Say(func(l string) string { return In(l).ValueNotReported() })
+}
 
 // ValueNotReported says "not reported"
 // in the language of msgs.
@@ -371,7 +433,9 @@ func (msgs Messages) ValueNotReported() string {
 
 // ValueConsistent says "Consistent"
 // in the language the app shows.
-func ValueConsistent() string { return In(i18n.Locale()).ValueConsistent() }
+func ValueConsistent() string {
+	return i18n.Say(func(l string) string { return In(l).ValueConsistent() })
+}
 
 // ValueConsistent says "Consistent"
 // in the language of msgs.
@@ -381,7 +445,9 @@ func (msgs Messages) ValueConsistent() string {
 
 // ValueInconsistent says "Inconsistent"
 // in the language the app shows.
-func ValueInconsistent() string { return In(i18n.Locale()).ValueInconsistent() }
+func ValueInconsistent() string {
+	return i18n.Say(func(l string) string { return In(l).ValueInconsistent() })
+}
 
 // ValueInconsistent says "Inconsistent"
 // in the language of msgs.
@@ -391,7 +457,9 @@ func (msgs Messages) ValueInconsistent() string {
 
 // ValuePassed says "Passed"
 // in the language the app shows.
-func ValuePassed() string { return In(i18n.Locale()).ValuePassed() }
+func ValuePassed() string {
+	return i18n.Say(func(l string) string { return In(l).ValuePassed() })
+}
 
 // ValuePassed says "Passed"
 // in the language of msgs.
@@ -401,7 +469,9 @@ func (msgs Messages) ValuePassed() string {
 
 // ValuePercent says "{percent, number, ::group-off}%"
 // in the language the app shows.
-func ValuePercent(percent int) string { return In(i18n.Locale()).ValuePercent(percent) }
+func ValuePercent(percent int) string {
+	return i18n.Say(func(l string) string { return In(l).ValuePercent(percent) })
+}
 
 // ValuePercent says "{percent, number, ::group-off}%"
 // in the language of msgs.
@@ -411,7 +481,9 @@ func (msgs Messages) ValuePercent(percent int) string {
 
 // ValueMAh says "{mah, number, ::group-off} mAh"
 // in the language the app shows.
-func ValueMAh(mah int) string { return In(i18n.Locale()).ValueMAh(mah) }
+func ValueMAh(mah int) string {
+	return i18n.Say(func(l string) string { return In(l).ValueMAh(mah) })
+}
 
 // ValueMAh says "{mah, number, ::group-off} mAh"
 // in the language of msgs.
@@ -421,7 +493,9 @@ func (msgs Messages) ValueMAh(mah int) string {
 
 // ValueGB says "{gb, number, ::.00} GB"
 // in the language the app shows.
-func ValueGB(gb float64) string { return In(i18n.Locale()).ValueGB(gb) }
+func ValueGB(gb float64) string {
+	return i18n.Say(func(l string) string { return In(l).ValueGB(gb) })
+}
 
 // ValueGB says "{gb, number, ::.00} GB"
 // in the language of msgs.
@@ -431,7 +505,9 @@ func (msgs Messages) ValueGB(gb float64) string {
 
 // ValueMV says "{mv, number, ::group-off} mV"
 // in the language the app shows.
-func ValueMV(mv int) string { return In(i18n.Locale()).ValueMV(mv) }
+func ValueMV(mv int) string {
+	return i18n.Say(func(l string) string { return In(l).ValueMV(mv) })
+}
 
 // ValueMV says "{mv, number, ::group-off} mV"
 // in the language of msgs.
@@ -441,7 +517,9 @@ func (msgs Messages) ValueMV(mv int) string {
 
 // ValueMA says "{ma, number, ::group-off} mA"
 // in the language the app shows.
-func ValueMA(ma int) string { return In(i18n.Locale()).ValueMA(ma) }
+func ValueMA(ma int) string {
+	return i18n.Say(func(l string) string { return In(l).ValueMA(ma) })
+}
 
 // ValueMA says "{ma, number, ::group-off} mA"
 // in the language of msgs.
@@ -451,7 +529,9 @@ func (msgs Messages) ValueMA(ma int) string {
 
 // ValueCelsius says "{celsius, number, ::.0} °C"
 // in the language the app shows.
-func ValueCelsius(celsius float64) string { return In(i18n.Locale()).ValueCelsius(celsius) }
+func ValueCelsius(celsius float64) string {
+	return i18n.Say(func(l string) string { return In(l).ValueCelsius(celsius) })
+}
 
 // ValueCelsius says "{celsius, number, ::.0} °C"
 // in the language of msgs.
@@ -461,7 +541,9 @@ func (msgs Messages) ValueCelsius(celsius float64) string {
 
 // ValueCycles says "{count, number}"
 // in the language the app shows.
-func ValueCycles(count int) string { return In(i18n.Locale()).ValueCycles(count) }
+func ValueCycles(count int) string {
+	return i18n.Say(func(l string) string { return In(l).ValueCycles(count) })
+}
 
 // ValueCycles says "{count, number}"
 // in the language of msgs.
@@ -472,7 +554,7 @@ func (msgs Messages) ValueCycles(count int) string {
 // ValueWithCode says "{name} ({code})"
 // in the language the app shows.
 func ValueWithCode(name string, code string) string {
-	return In(i18n.Locale()).ValueWithCode(name, code)
+	return i18n.Say(func(l string) string { return In(l).ValueWithCode(name, code) })
 }
 
 // ValueWithCode says "{name} ({code})"
@@ -483,7 +565,9 @@ func (msgs Messages) ValueWithCode(name string, code string) string {
 
 // KeyNotRead says "{key} was not read"
 // in the language the app shows.
-func KeyNotRead(key string) string { return In(i18n.Locale()).KeyNotRead(key) }
+func KeyNotRead(key string) string {
+	return i18n.Say(func(l string) string { return In(l).KeyNotRead(key) })
+}
 
 // KeyNotRead says "{key} was not read"
 // in the language of msgs.
@@ -493,7 +577,9 @@ func (msgs Messages) KeyNotRead(key string) string {
 
 // CheckModel says "Model"
 // in the language the app shows.
-func CheckModel() string { return In(i18n.Locale()).CheckModel() }
+func CheckModel() string {
+	return i18n.Say(func(l string) string { return In(l).CheckModel() })
+}
 
 // CheckModel says "Model"
 // in the language of msgs.
@@ -503,7 +589,9 @@ func (msgs Messages) CheckModel() string {
 
 // ModelNotInTable says "The model identifier is not in the built-in table; the name is the device's own"
 // in the language the app shows.
-func ModelNotInTable() string { return In(i18n.Locale()).ModelNotInTable() }
+func ModelNotInTable() string {
+	return i18n.Say(func(l string) string { return In(l).ModelNotInTable() })
+}
 
 // ModelNotInTable says "The model identifier is not in the built-in table; the name is the device's own"
 // in the language of msgs.
@@ -513,7 +601,9 @@ func (msgs Messages) ModelNotInTable() string {
 
 // ModelSE1 says "iPhone SE (1st generation)"
 // in the language the app shows.
-func ModelSE1() string { return In(i18n.Locale()).ModelSE1() }
+func ModelSE1() string {
+	return i18n.Say(func(l string) string { return In(l).ModelSE1() })
+}
 
 // ModelSE1 says "iPhone SE (1st generation)"
 // in the language of msgs.
@@ -523,7 +613,9 @@ func (msgs Messages) ModelSE1() string {
 
 // ModelSE2 says "iPhone SE (2nd generation)"
 // in the language the app shows.
-func ModelSE2() string { return In(i18n.Locale()).ModelSE2() }
+func ModelSE2() string {
+	return i18n.Say(func(l string) string { return In(l).ModelSE2() })
+}
 
 // ModelSE2 says "iPhone SE (2nd generation)"
 // in the language of msgs.
@@ -533,7 +625,9 @@ func (msgs Messages) ModelSE2() string {
 
 // ModelSE3 says "iPhone SE (3rd generation)"
 // in the language the app shows.
-func ModelSE3() string { return In(i18n.Locale()).ModelSE3() }
+func ModelSE3() string {
+	return i18n.Say(func(l string) string { return In(l).ModelSE3() })
+}
 
 // ModelSE3 says "iPhone SE (3rd generation)"
 // in the language of msgs.
@@ -543,7 +637,9 @@ func (msgs Messages) ModelSE3() string {
 
 // CheckUnitType says "Unit type"
 // in the language the app shows.
-func CheckUnitType() string { return In(i18n.Locale()).CheckUnitType() }
+func CheckUnitType() string {
+	return i18n.Say(func(l string) string { return In(l).CheckUnitType() })
+}
 
 // CheckUnitType says "Unit type"
 // in the language of msgs.
@@ -553,7 +649,9 @@ func (msgs Messages) CheckUnitType() string {
 
 // UnitUnknown says "Unknown"
 // in the language the app shows.
-func UnitUnknown() string { return In(i18n.Locale()).UnitUnknown() }
+func UnitUnknown() string {
+	return i18n.Say(func(l string) string { return In(l).UnitUnknown() })
+}
 
 // UnitUnknown says "Unknown"
 // in the language of msgs.
@@ -563,7 +661,9 @@ func (msgs Messages) UnitUnknown() string {
 
 // UnitRetail says "Retail unit"
 // in the language the app shows.
-func UnitRetail() string { return In(i18n.Locale()).UnitRetail() }
+func UnitRetail() string {
+	return i18n.Say(func(l string) string { return In(l).UnitRetail() })
+}
 
 // UnitRetail says "Retail unit"
 // in the language of msgs.
@@ -573,7 +673,9 @@ func (msgs Messages) UnitRetail() string {
 
 // UnitRetailDetail says "M: a unit sold at retail"
 // in the language the app shows.
-func UnitRetailDetail() string { return In(i18n.Locale()).UnitRetailDetail() }
+func UnitRetailDetail() string {
+	return i18n.Say(func(l string) string { return In(l).UnitRetailDetail() })
+}
 
 // UnitRetailDetail says "M: a unit sold at retail"
 // in the language of msgs.
@@ -583,7 +685,9 @@ func (msgs Messages) UnitRetailDetail() string {
 
 // UnitRefurbished says "Apple Certified Refurbished"
 // in the language the app shows.
-func UnitRefurbished() string { return In(i18n.Locale()).UnitRefurbished() }
+func UnitRefurbished() string {
+	return i18n.Say(func(l string) string { return In(l).UnitRefurbished() })
+}
 
 // UnitRefurbished says "Apple Certified Refurbished"
 // in the language of msgs.
@@ -593,7 +697,9 @@ func (msgs Messages) UnitRefurbished() string {
 
 // UnitRefurbishedDetail says "F: a unit Apple refurbished (Certified Refurbished)"
 // in the language the app shows.
-func UnitRefurbishedDetail() string { return In(i18n.Locale()).UnitRefurbishedDetail() }
+func UnitRefurbishedDetail() string {
+	return i18n.Say(func(l string) string { return In(l).UnitRefurbishedDetail() })
+}
 
 // UnitRefurbishedDetail says "F: a unit Apple refurbished (Certified Refurbished)"
 // in the language of msgs.
@@ -603,7 +709,9 @@ func (msgs Messages) UnitRefurbishedDetail() string {
 
 // UnitReplacement says "Apple replacement unit"
 // in the language the app shows.
-func UnitReplacement() string { return In(i18n.Locale()).UnitReplacement() }
+func UnitReplacement() string {
+	return i18n.Say(func(l string) string { return In(l).UnitReplacement() })
+}
 
 // UnitReplacement says "Apple replacement unit"
 // in the language of msgs.
@@ -613,7 +721,9 @@ func (msgs Messages) UnitReplacement() string {
 
 // UnitReplacementDetail says "N: a whole unit Apple handed out as a service replacement"
 // in the language the app shows.
-func UnitReplacementDetail() string { return In(i18n.Locale()).UnitReplacementDetail() }
+func UnitReplacementDetail() string {
+	return i18n.Say(func(l string) string { return In(l).UnitReplacementDetail() })
+}
 
 // UnitReplacementDetail says "N: a whole unit Apple handed out as a service replacement"
 // in the language of msgs.
@@ -623,7 +733,9 @@ func (msgs Messages) UnitReplacementDetail() string {
 
 // UnitEngraved says "Personalized (engraved)"
 // in the language the app shows.
-func UnitEngraved() string { return In(i18n.Locale()).UnitEngraved() }
+func UnitEngraved() string {
+	return i18n.Say(func(l string) string { return In(l).UnitEngraved() })
+}
 
 // UnitEngraved says "Personalized (engraved)"
 // in the language of msgs.
@@ -633,7 +745,9 @@ func (msgs Messages) UnitEngraved() string {
 
 // UnitEngravedDetail says "P: a retail unit engraved to order on Apple's website"
 // in the language the app shows.
-func UnitEngravedDetail() string { return In(i18n.Locale()).UnitEngravedDetail() }
+func UnitEngravedDetail() string {
+	return i18n.Say(func(l string) string { return In(l).UnitEngravedDetail() })
+}
 
 // UnitEngravedDetail says "P: a retail unit engraved to order on Apple's website"
 // in the language of msgs.
@@ -643,7 +757,9 @@ func (msgs Messages) UnitEngravedDetail() string {
 
 // UnitDemo says "Demo unit"
 // in the language the app shows.
-func UnitDemo() string { return In(i18n.Locale()).UnitDemo() }
+func UnitDemo() string {
+	return i18n.Say(func(l string) string { return In(l).UnitDemo() })
+}
 
 // UnitDemo says "Demo unit"
 // in the language of msgs.
@@ -653,7 +769,9 @@ func (msgs Messages) UnitDemo() string {
 
 // UnitDemoDetail says "3: a demo unit from a store's display"
 // in the language the app shows.
-func UnitDemoDetail() string { return In(i18n.Locale()).UnitDemoDetail() }
+func UnitDemoDetail() string {
+	return i18n.Say(func(l string) string { return In(l).UnitDemoDetail() })
+}
 
 // UnitDemoDetail says "3: a demo unit from a store's display"
 // in the language of msgs.
@@ -663,7 +781,9 @@ func (msgs Messages) UnitDemoDetail() string {
 
 // UnitOther says "Unknown type"
 // in the language the app shows.
-func UnitOther() string { return In(i18n.Locale()).UnitOther() }
+func UnitOther() string {
+	return i18n.Say(func(l string) string { return In(l).UnitOther() })
+}
 
 // UnitOther says "Unknown type"
 // in the language of msgs.
@@ -673,7 +793,9 @@ func (msgs Messages) UnitOther() string {
 
 // UnitOtherDetail says "The model number starts with “{prefix}”, not a usual retail prefix"
 // in the language the app shows.
-func UnitOtherDetail(prefix string) string { return In(i18n.Locale()).UnitOtherDetail(prefix) }
+func UnitOtherDetail(prefix string) string {
+	return i18n.Say(func(l string) string { return In(l).UnitOtherDetail(prefix) })
+}
 
 // UnitOtherDetail says "The model number starts with “{prefix}”, not a usual retail prefix"
 // in the language of msgs.
@@ -683,7 +805,9 @@ func (msgs Messages) UnitOtherDetail(prefix string) string {
 
 // CheckRegion says "Sales region"
 // in the language the app shows.
-func CheckRegion() string { return In(i18n.Locale()).CheckRegion() }
+func CheckRegion() string {
+	return i18n.Say(func(l string) string { return In(l).CheckRegion() })
+}
 
 // CheckRegion says "Sales region"
 // in the language of msgs.
@@ -693,7 +817,9 @@ func (msgs Messages) CheckRegion() string {
 
 // RegionNotInTable says "The region code is not in the built-in table"
 // in the language the app shows.
-func RegionNotInTable() string { return In(i18n.Locale()).RegionNotInTable() }
+func RegionNotInTable() string {
+	return i18n.Say(func(l string) string { return In(l).RegionNotInTable() })
+}
 
 // RegionNotInTable says "The region code is not in the built-in table"
 // in the language of msgs.
@@ -703,7 +829,9 @@ func (msgs Messages) RegionNotInTable() string {
 
 // CheckRegionConsistency says "Region consistency"
 // in the language the app shows.
-func CheckRegionConsistency() string { return In(i18n.Locale()).CheckRegionConsistency() }
+func CheckRegionConsistency() string {
+	return i18n.Say(func(l string) string { return In(l).CheckRegionConsistency() })
+}
 
 // CheckRegionConsistency says "Region consistency"
 // in the language of msgs.
@@ -714,7 +842,7 @@ func (msgs Messages) CheckRegionConsistency() string {
 // RegionChinaBrick says "RegionInfo={region}, ChinaBrick={chinaBrick}"
 // in the language the app shows.
 func RegionChinaBrick(region string, chinaBrick string) string {
-	return In(i18n.Locale()).RegionChinaBrick(region, chinaBrick)
+	return i18n.Say(func(l string) string { return In(l).RegionChinaBrick(region, chinaBrick) })
 }
 
 // RegionChinaBrick says "RegionInfo={region}, ChinaBrick={chinaBrick}"
@@ -726,7 +854,7 @@ func (msgs Messages) RegionChinaBrick(region string, chinaBrick string) string {
 // RegionChinaBrickMismatch says "RegionInfo={region} but ChinaBrick={chinaBrick}: the region may have been rewritten"
 // in the language the app shows.
 func RegionChinaBrickMismatch(region string, chinaBrick string) string {
-	return In(i18n.Locale()).RegionChinaBrickMismatch(region, chinaBrick)
+	return i18n.Say(func(l string) string { return In(l).RegionChinaBrickMismatch(region, chinaBrick) })
 }
 
 // RegionChinaBrickMismatch says "RegionInfo={region} but ChinaBrick={chinaBrick}: the region may have been rewritten"
@@ -737,7 +865,9 @@ func (msgs Messages) RegionChinaBrickMismatch(region string, chinaBrick string) 
 
 // CheckProductionChip says "Production chip"
 // in the language the app shows.
-func CheckProductionChip() string { return In(i18n.Locale()).CheckProductionChip() }
+func CheckProductionChip() string {
+	return i18n.Say(func(l string) string { return In(l).CheckProductionChip() })
+}
 
 // CheckProductionChip says "Production chip"
 // in the language of msgs.
@@ -747,7 +877,9 @@ func (msgs Messages) CheckProductionChip() string {
 
 // ProductionChipYes says "Production"
 // in the language the app shows.
-func ProductionChipYes() string { return In(i18n.Locale()).ProductionChipYes() }
+func ProductionChipYes() string {
+	return i18n.Say(func(l string) string { return In(l).ProductionChipYes() })
+}
 
 // ProductionChipYes says "Production"
 // in the language of msgs.
@@ -757,7 +889,9 @@ func (msgs Messages) ProductionChipYes() string {
 
 // ProductionChipNo says "Not production (engineering / prototype unit)"
 // in the language the app shows.
-func ProductionChipNo() string { return In(i18n.Locale()).ProductionChipNo() }
+func ProductionChipNo() string {
+	return i18n.Say(func(l string) string { return In(l).ProductionChipNo() })
+}
 
 // ProductionChipNo says "Not production (engineering / prototype unit)"
 // in the language of msgs.
@@ -767,7 +901,9 @@ func (msgs Messages) ProductionChipNo() string {
 
 // ProductionChipNoDetail says "ProductionSOC = false: the chip is dev-fused, as on engineering units"
 // in the language the app shows.
-func ProductionChipNoDetail() string { return In(i18n.Locale()).ProductionChipNoDetail() }
+func ProductionChipNoDetail() string {
+	return i18n.Say(func(l string) string { return In(l).ProductionChipNoDetail() })
+}
 
 // ProductionChipNoDetail says "ProductionSOC = false: the chip is dev-fused, as on engineering units"
 // in the language of msgs.
@@ -777,7 +913,9 @@ func (msgs Messages) ProductionChipNoDetail() string {
 
 // CheckInternal says "Internal device"
 // in the language the app shows.
-func CheckInternal() string { return In(i18n.Locale()).CheckInternal() }
+func CheckInternal() string {
+	return i18n.Say(func(l string) string { return In(l).CheckInternal() })
+}
 
 // CheckInternal says "Internal device"
 // in the language of msgs.
@@ -787,7 +925,9 @@ func (msgs Messages) CheckInternal() string {
 
 // InternalApple says "Apple internal device"
 // in the language the app shows.
-func InternalApple() string { return In(i18n.Locale()).InternalApple() }
+func InternalApple() string {
+	return i18n.Say(func(l string) string { return In(l).InternalApple() })
+}
 
 // InternalApple says "Apple internal device"
 // in the language of msgs.
@@ -797,7 +937,9 @@ func (msgs Messages) InternalApple() string {
 
 // CheckSystemVersion says "System version"
 // in the language the app shows.
-func CheckSystemVersion() string { return In(i18n.Locale()).CheckSystemVersion() }
+func CheckSystemVersion() string {
+	return i18n.Say(func(l string) string { return In(l).CheckSystemVersion() })
+}
 
 // CheckSystemVersion says "System version"
 // in the language of msgs.
@@ -807,7 +949,9 @@ func (msgs Messages) CheckSystemVersion() string {
 
 // BetaBuildDetail says "The build number ends in a lowercase letter: a beta release"
 // in the language the app shows.
-func BetaBuildDetail() string { return In(i18n.Locale()).BetaBuildDetail() }
+func BetaBuildDetail() string {
+	return i18n.Say(func(l string) string { return In(l).BetaBuildDetail() })
+}
 
 // BetaBuildDetail says "The build number ends in a lowercase letter: a beta release"
 // in the language of msgs.
@@ -817,7 +961,9 @@ func (msgs Messages) BetaBuildDetail() string {
 
 // CheckReleaseType says "Release type"
 // in the language the app shows.
-func CheckReleaseType() string { return In(i18n.Locale()).CheckReleaseType() }
+func CheckReleaseType() string {
+	return i18n.Say(func(l string) string { return In(l).CheckReleaseType() })
+}
 
 // CheckReleaseType says "Release type"
 // in the language of msgs.
@@ -828,7 +974,7 @@ func (msgs Messages) CheckReleaseType() string {
 // ReleaseInternalDetail says "ReleaseType = {type}: an Apple internal build, as on engineering units"
 // in the language the app shows.
 func ReleaseInternalDetail(type_ string) string {
-	return In(i18n.Locale()).ReleaseInternalDetail(type_)
+	return i18n.Say(func(l string) string { return In(l).ReleaseInternalDetail(type_) })
 }
 
 // ReleaseInternalDetail says "ReleaseType = {type}: an Apple internal build, as on engineering units"
@@ -839,7 +985,9 @@ func (msgs Messages) ReleaseInternalDetail(type_ string) string {
 
 // ReleaseBetaDetail says "ReleaseType = Beta: a beta release"
 // in the language the app shows.
-func ReleaseBetaDetail() string { return In(i18n.Locale()).ReleaseBetaDetail() }
+func ReleaseBetaDetail() string {
+	return i18n.Say(func(l string) string { return In(l).ReleaseBetaDetail() })
+}
 
 // ReleaseBetaDetail says "ReleaseType = Beta: a beta release"
 // in the language of msgs.
@@ -849,7 +997,9 @@ func (msgs Messages) ReleaseBetaDetail() string {
 
 // ReleaseOtherDetail says "ReleaseType = {type}; retail builds have none"
 // in the language the app shows.
-func ReleaseOtherDetail(type_ string) string { return In(i18n.Locale()).ReleaseOtherDetail(type_) }
+func ReleaseOtherDetail(type_ string) string {
+	return i18n.Say(func(l string) string { return In(l).ReleaseOtherDetail(type_) })
+}
 
 // ReleaseOtherDetail says "ReleaseType = {type}; retail builds have none"
 // in the language of msgs.
@@ -859,7 +1009,9 @@ func (msgs Messages) ReleaseOtherDetail(type_ string) string {
 
 // CheckStorage says "Storage"
 // in the language the app shows.
-func CheckStorage() string { return In(i18n.Locale()).CheckStorage() }
+func CheckStorage() string {
+	return i18n.Say(func(l string) string { return In(l).CheckStorage() })
+}
 
 // CheckStorage says "Storage"
 // in the language of msgs.
@@ -870,7 +1022,7 @@ func (msgs Messages) CheckStorage() string {
 // StorageValue says "{nominal} ({gb, number, ::.0} GB)"
 // in the language the app shows.
 func StorageValue(nominal string, gb float64) string {
-	return In(i18n.Locale()).StorageValue(nominal, gb)
+	return i18n.Say(func(l string) string { return In(l).StorageValue(nominal, gb) })
 }
 
 // StorageValue says "{nominal} ({gb, number, ::.0} GB)"
@@ -881,7 +1033,9 @@ func (msgs Messages) StorageValue(nominal string, gb float64) string {
 
 // CheckSerial says "Serial number"
 // in the language the app shows.
-func CheckSerial() string { return In(i18n.Locale()).CheckSerial() }
+func CheckSerial() string {
+	return i18n.Say(func(l string) string { return In(l).CheckSerial() })
+}
 
 // CheckSerial says "Serial number"
 // in the language of msgs.
@@ -891,7 +1045,9 @@ func (msgs Messages) CheckSerial() string {
 
 // SerialLegacy12 says "12-character serial (old format); made in {date}"
 // in the language the app shows.
-func SerialLegacy12(date string) string { return In(i18n.Locale()).SerialLegacy12(date) }
+func SerialLegacy12(date string) string {
+	return i18n.Say(func(l string) string { return In(l).SerialLegacy12(date) })
+}
 
 // SerialLegacy12 says "12-character serial (old format); made in {date}"
 // in the language of msgs.
@@ -901,7 +1057,9 @@ func (msgs Messages) SerialLegacy12(date string) string {
 
 // SerialLegacy12Bad says "A 12-character serial that does not decode by Apple's scheme; check it on Apple's website"
 // in the language the app shows.
-func SerialLegacy12Bad() string { return In(i18n.Locale()).SerialLegacy12Bad() }
+func SerialLegacy12Bad() string {
+	return i18n.Say(func(l string) string { return In(l).SerialLegacy12Bad() })
+}
 
 // SerialLegacy12Bad says "A 12-character serial that does not decode by Apple's scheme; check it on Apple's website"
 // in the language of msgs.
@@ -911,7 +1069,9 @@ func (msgs Messages) SerialLegacy12Bad() string {
 
 // SerialRandom says "Randomized serial (2021 on), without a date of manufacture"
 // in the language the app shows.
-func SerialRandom() string { return In(i18n.Locale()).SerialRandom() }
+func SerialRandom() string {
+	return i18n.Say(func(l string) string { return In(l).SerialRandom() })
+}
 
 // SerialRandom says "Randomized serial (2021 on), without a date of manufacture"
 // in the language of msgs.
@@ -921,7 +1081,9 @@ func (msgs Messages) SerialRandom() string {
 
 // SerialLegacy11 says "11-character serial (old format)"
 // in the language the app shows.
-func SerialLegacy11() string { return In(i18n.Locale()).SerialLegacy11() }
+func SerialLegacy11() string {
+	return i18n.Say(func(l string) string { return In(l).SerialLegacy11() })
+}
 
 // SerialLegacy11 says "11-character serial (old format)"
 // in the language of msgs.
@@ -931,7 +1093,9 @@ func (msgs Messages) SerialLegacy11() string {
 
 // SerialOddLength says "A serial of {length, number, ::group-off} characters is not a usual Apple format"
 // in the language the app shows.
-func SerialOddLength(length int) string { return In(i18n.Locale()).SerialOddLength(length) }
+func SerialOddLength(length int) string {
+	return i18n.Say(func(l string) string { return In(l).SerialOddLength(length) })
+}
 
 // SerialOddLength says "A serial of {length, number, ::group-off} characters is not a usual Apple format"
 // in the language of msgs.
@@ -941,7 +1105,9 @@ func (msgs Messages) SerialOddLength(length int) string {
 
 // SerialWeek says "week {week, number, ::group-off} of {year, number, ::group-off}"
 // in the language the app shows.
-func SerialWeek(week int, year int) string { return In(i18n.Locale()).SerialWeek(week, year) }
+func SerialWeek(week int, year int) string {
+	return i18n.Say(func(l string) string { return In(l).SerialWeek(week, year) })
+}
 
 // SerialWeek says "week {week, number, ::group-off} of {year, number, ::group-off}"
 // in the language of msgs.
@@ -952,7 +1118,7 @@ func (msgs Messages) SerialWeek(week int, year int) string {
 // SerialWeekAmbiguous says "week {week, number, ::group-off} of {year, number, ::group-off} (the year may be off by a decade)"
 // in the language the app shows.
 func SerialWeekAmbiguous(week int, year int) string {
-	return In(i18n.Locale()).SerialWeekAmbiguous(week, year)
+	return i18n.Say(func(l string) string { return In(l).SerialWeekAmbiguous(week, year) })
 }
 
 // SerialWeekAmbiguous says "week {week, number, ::group-off} of {year, number, ::group-off} (the year may be off by a decade)"
@@ -963,7 +1129,9 @@ func (msgs Messages) SerialWeekAmbiguous(week int, year int) string {
 
 // SourceDeviceTree says "device tree"
 // in the language the app shows.
-func SourceDeviceTree() string { return In(i18n.Locale()).SourceDeviceTree() }
+func SourceDeviceTree() string {
+	return i18n.Say(func(l string) string { return In(l).SourceDeviceTree() })
+}
 
 // SourceDeviceTree says "device tree"
 // in the language of msgs.
@@ -973,7 +1141,9 @@ func (msgs Messages) SourceDeviceTree() string {
 
 // SourcesDisagree says "The sources disagree: a value may have been rewritten"
 // in the language the app shows.
-func SourcesDisagree() string { return In(i18n.Locale()).SourcesDisagree() }
+func SourcesDisagree() string {
+	return i18n.Say(func(l string) string { return In(l).SourcesDisagree() })
+}
 
 // SourcesDisagree says "The sources disagree: a value may have been rewritten"
 // in the language of msgs.
@@ -983,7 +1153,9 @@ func (msgs Messages) SourcesDisagree() string {
 
 // ImeiMissing says "The device has cellular but reports no IMEI; its baseband may be faulty"
 // in the language the app shows.
-func ImeiMissing() string { return In(i18n.Locale()).ImeiMissing() }
+func ImeiMissing() string {
+	return i18n.Say(func(l string) string { return In(l).ImeiMissing() })
+}
 
 // ImeiMissing says "The device has cellular but reports no IMEI; its baseband may be faulty"
 // in the language of msgs.
@@ -993,7 +1165,9 @@ func (msgs Messages) ImeiMissing() string {
 
 // ImeiLength says "An IMEI has 15 digits, this one {length, number, ::group-off}"
 // in the language the app shows.
-func ImeiLength(length int) string { return In(i18n.Locale()).ImeiLength(length) }
+func ImeiLength(length int) string {
+	return i18n.Say(func(l string) string { return In(l).ImeiLength(length) })
+}
 
 // ImeiLength says "An IMEI has 15 digits, this one {length, number, ::group-off}"
 // in the language of msgs.
@@ -1003,7 +1177,9 @@ func (msgs Messages) ImeiLength(length int) string {
 
 // ImeiLuhnFailed says "The IMEI's check digit is wrong (Luhn check failed)"
 // in the language the app shows.
-func ImeiLuhnFailed() string { return In(i18n.Locale()).ImeiLuhnFailed() }
+func ImeiLuhnFailed() string {
+	return i18n.Say(func(l string) string { return In(l).ImeiLuhnFailed() })
+}
 
 // ImeiLuhnFailed says "The IMEI's check digit is wrong (Luhn check failed)"
 // in the language of msgs.
@@ -1013,7 +1189,9 @@ func (msgs Messages) ImeiLuhnFailed() string {
 
 // ImeiLuhnPassed says "Luhn check passed"
 // in the language the app shows.
-func ImeiLuhnPassed() string { return In(i18n.Locale()).ImeiLuhnPassed() }
+func ImeiLuhnPassed() string {
+	return i18n.Say(func(l string) string { return In(l).ImeiLuhnPassed() })
+}
 
 // ImeiLuhnPassed says "Luhn check passed"
 // in the language of msgs.
@@ -1023,7 +1201,9 @@ func (msgs Messages) ImeiLuhnPassed() string {
 
 // CheckActivation says "Activation"
 // in the language the app shows.
-func CheckActivation() string { return In(i18n.Locale()).CheckActivation() }
+func CheckActivation() string {
+	return i18n.Say(func(l string) string { return In(l).CheckActivation() })
+}
 
 // CheckActivation says "Activation"
 // in the language of msgs.
@@ -1033,7 +1213,9 @@ func (msgs Messages) CheckActivation() string {
 
 // ActivationActivated says "Activated"
 // in the language the app shows.
-func ActivationActivated() string { return In(i18n.Locale()).ActivationActivated() }
+func ActivationActivated() string {
+	return i18n.Say(func(l string) string { return In(l).ActivationActivated() })
+}
 
 // ActivationActivated says "Activated"
 // in the language of msgs.
@@ -1043,7 +1225,9 @@ func (msgs Messages) ActivationActivated() string {
 
 // ActivationUnactivated says "Not activated"
 // in the language the app shows.
-func ActivationUnactivated() string { return In(i18n.Locale()).ActivationUnactivated() }
+func ActivationUnactivated() string {
+	return i18n.Say(func(l string) string { return In(l).ActivationUnactivated() })
+}
 
 // ActivationUnactivated says "Not activated"
 // in the language of msgs.
@@ -1053,7 +1237,9 @@ func (msgs Messages) ActivationUnactivated() string {
 
 // ActivationUnactivatedDetail says "Not activated yet (new, or just erased)"
 // in the language the app shows.
-func ActivationUnactivatedDetail() string { return In(i18n.Locale()).ActivationUnactivatedDetail() }
+func ActivationUnactivatedDetail() string {
+	return i18n.Say(func(l string) string { return In(l).ActivationUnactivatedDetail() })
+}
 
 // ActivationUnactivatedDetail says "Not activated yet (new, or just erased)"
 // in the language of msgs.
@@ -1063,7 +1249,9 @@ func (msgs Messages) ActivationUnactivatedDetail() string {
 
 // ActivationFactory says "Factory activated"
 // in the language the app shows.
-func ActivationFactory() string { return In(i18n.Locale()).ActivationFactory() }
+func ActivationFactory() string {
+	return i18n.Say(func(l string) string { return In(l).ActivationFactory() })
+}
 
 // ActivationFactory says "Factory activated"
 // in the language of msgs.
@@ -1073,7 +1261,9 @@ func (msgs Messages) ActivationFactory() string {
 
 // ActivationFactoryDetail says "FactoryActivated: a factory or test activation, not a user's"
 // in the language the app shows.
-func ActivationFactoryDetail() string { return In(i18n.Locale()).ActivationFactoryDetail() }
+func ActivationFactoryDetail() string {
+	return i18n.Say(func(l string) string { return In(l).ActivationFactoryDetail() })
+}
 
 // ActivationFactoryDetail says "FactoryActivated: a factory or test activation, not a user's"
 // in the language of msgs.
@@ -1083,7 +1273,9 @@ func (msgs Messages) ActivationFactoryDetail() string {
 
 // ActivationOtherDetail says "An unusual activation state"
 // in the language the app shows.
-func ActivationOtherDetail() string { return In(i18n.Locale()).ActivationOtherDetail() }
+func ActivationOtherDetail() string {
+	return i18n.Say(func(l string) string { return In(l).ActivationOtherDetail() })
+}
 
 // ActivationOtherDetail says "An unusual activation state"
 // in the language of msgs.
@@ -1093,7 +1285,9 @@ func (msgs Messages) ActivationOtherDetail() string {
 
 // CheckFindMy says "Activation Lock"
 // in the language the app shows.
-func CheckFindMy() string { return In(i18n.Locale()).CheckFindMy() }
+func CheckFindMy() string {
+	return i18n.Say(func(l string) string { return In(l).CheckFindMy() })
+}
 
 // CheckFindMy says "Activation Lock"
 // in the language of msgs.
@@ -1103,7 +1297,9 @@ func (msgs Messages) CheckFindMy() string {
 
 // FindMyAccount says "account {account}"
 // in the language the app shows.
-func FindMyAccount(account string) string { return In(i18n.Locale()).FindMyAccount(account) }
+func FindMyAccount(account string) string {
+	return i18n.Say(func(l string) string { return In(l).FindMyAccount(account) })
+}
 
 // FindMyAccount says "account {account}"
 // in the language of msgs.
@@ -1113,7 +1309,9 @@ func (msgs Messages) FindMyAccount(account string) string {
 
 // FindMyOn says "On"
 // in the language the app shows.
-func FindMyOn() string { return In(i18n.Locale()).FindMyOn() }
+func FindMyOn() string {
+	return i18n.Say(func(l string) string { return In(l).FindMyOn() })
+}
 
 // FindMyOn says "On"
 // in the language of msgs.
@@ -1123,7 +1321,9 @@ func (msgs Messages) FindMyOn() string {
 
 // FindMyOnDetail says "Before the sale the seller must sign out of their Apple Account and turn off Find My, or the phone cannot be activate…"
 // in the language the app shows.
-func FindMyOnDetail() string { return In(i18n.Locale()).FindMyOnDetail() }
+func FindMyOnDetail() string {
+	return i18n.Say(func(l string) string { return In(l).FindMyOnDetail() })
+}
 
 // FindMyOnDetail says "Before the sale the seller must sign out of their Apple Account and turn off Find My, or the phone cannot be activate…"
 // in the language of msgs.
@@ -1133,7 +1333,9 @@ func (msgs Messages) FindMyOnDetail() string {
 
 // FindMyUnknown says "The device does not report it; check in Settings > [your name] > Find My"
 // in the language the app shows.
-func FindMyUnknown() string { return In(i18n.Locale()).FindMyUnknown() }
+func FindMyUnknown() string {
+	return i18n.Say(func(l string) string { return In(l).FindMyUnknown() })
+}
 
 // FindMyUnknown says "The device does not report it; check in Settings > [your name] > Find My"
 // in the language of msgs.
@@ -1143,7 +1345,9 @@ func (msgs Messages) FindMyUnknown() string {
 
 // CheckSupervision says "Supervision"
 // in the language the app shows.
-func CheckSupervision() string { return In(i18n.Locale()).CheckSupervision() }
+func CheckSupervision() string {
+	return i18n.Say(func(l string) string { return In(l).CheckSupervision() })
+}
 
 // CheckSupervision says "Supervision"
 // in the language of msgs.
@@ -1153,7 +1357,9 @@ func (msgs Messages) CheckSupervision() string {
 
 // Supervised says "Supervised"
 // in the language the app shows.
-func Supervised() string { return In(i18n.Locale()).Supervised() }
+func Supervised() string {
+	return i18n.Say(func(l string) string { return In(l).Supervised() })
+}
 
 // Supervised says "Supervised"
 // in the language of msgs.
@@ -1163,7 +1369,9 @@ func (msgs Messages) Supervised() string {
 
 // SupervisedDetail says "The device is supervised, as company and school devices are"
 // in the language the app shows.
-func SupervisedDetail() string { return In(i18n.Locale()).SupervisedDetail() }
+func SupervisedDetail() string {
+	return i18n.Say(func(l string) string { return In(l).SupervisedDetail() })
+}
 
 // SupervisedDetail says "The device is supervised, as company and school devices are"
 // in the language of msgs.
@@ -1173,7 +1381,9 @@ func (msgs Messages) SupervisedDetail() string {
 
 // NotSupervised says "Not supervised"
 // in the language the app shows.
-func NotSupervised() string { return In(i18n.Locale()).NotSupervised() }
+func NotSupervised() string {
+	return i18n.Say(func(l string) string { return In(l).NotSupervised() })
+}
 
 // NotSupervised says "Not supervised"
 // in the language of msgs.
@@ -1183,7 +1393,9 @@ func (msgs Messages) NotSupervised() string {
 
 // CheckMDM says "Remote management (MDM)"
 // in the language the app shows.
-func CheckMDM() string { return In(i18n.Locale()).CheckMDM() }
+func CheckMDM() string {
+	return i18n.Say(func(l string) string { return In(l).CheckMDM() })
+}
 
 // CheckMDM says "Remote management (MDM)"
 // in the language of msgs.
@@ -1193,7 +1405,9 @@ func (msgs Messages) CheckMDM() string {
 
 // ProfilesUnread says "The configuration profiles could not be read"
 // in the language the app shows.
-func ProfilesUnread() string { return In(i18n.Locale()).ProfilesUnread() }
+func ProfilesUnread() string {
+	return i18n.Say(func(l string) string { return In(l).ProfilesUnread() })
+}
 
 // ProfilesUnread says "The configuration profiles could not be read"
 // in the language of msgs.
@@ -1203,7 +1417,9 @@ func (msgs Messages) ProfilesUnread() string {
 
 // MdmEnrolled says "In Automated Device Enrollment (DEP / ABM)"
 // in the language the app shows.
-func MdmEnrolled() string { return In(i18n.Locale()).MdmEnrolled() }
+func MdmEnrolled() string {
+	return i18n.Say(func(l string) string { return In(l).MdmEnrolled() })
+}
 
 // MdmEnrolled says "In Automated Device Enrollment (DEP / ABM)"
 // in the language of msgs.
@@ -1213,7 +1429,9 @@ func (msgs Messages) MdmEnrolled() string {
 
 // MdmEnrolledDetail says "An organization enrolled the device through Apple Business Manager: after an erase, activation forces it into their m…"
 // in the language the app shows.
-func MdmEnrolledDetail() string { return In(i18n.Locale()).MdmEnrolledDetail() }
+func MdmEnrolledDetail() string {
+	return i18n.Say(func(l string) string { return In(l).MdmEnrolledDetail() })
+}
 
 // MdmEnrolledDetail says "An organization enrolled the device through Apple Business Manager: after an erase, activation forces it into their m…"
 // in the language of msgs.
@@ -1223,7 +1441,9 @@ func (msgs Messages) MdmEnrolledDetail() string {
 
 // MdmProfile says "Management profile installed: {name}"
 // in the language the app shows.
-func MdmProfile(name string) string { return In(i18n.Locale()).MdmProfile(name) }
+func MdmProfile(name string) string {
+	return i18n.Say(func(l string) string { return In(l).MdmProfile(name) })
+}
 
 // MdmProfile says "Management profile installed: {name}"
 // in the language of msgs.
@@ -1233,7 +1453,9 @@ func (msgs Messages) MdmProfile(name string) string {
 
 // MdmProfileDetail says "An MDM profile is installed: the device is managed remotely, and its manager can see and restrict it"
 // in the language the app shows.
-func MdmProfileDetail() string { return In(i18n.Locale()).MdmProfileDetail() }
+func MdmProfileDetail() string {
+	return i18n.Say(func(l string) string { return In(l).MdmProfileDetail() })
+}
 
 // MdmProfileDetail says "An MDM profile is installed: the device is managed remotely, and its manager can see and restrict it"
 // in the language of msgs.
@@ -1243,7 +1465,9 @@ func (msgs Messages) MdmProfileDetail() string {
 
 // CheckProfiles says "Configuration profiles"
 // in the language the app shows.
-func CheckProfiles() string { return In(i18n.Locale()).CheckProfiles() }
+func CheckProfiles() string {
+	return i18n.Say(func(l string) string { return In(l).CheckProfiles() })
+}
 
 // CheckProfiles says "Configuration profiles"
 // in the language of msgs.
@@ -1253,7 +1477,9 @@ func (msgs Messages) CheckProfiles() string {
 
 // ProfileCount says "{count, plural, one {# profile} other {# profiles}}"
 // in the language the app shows.
-func ProfileCount(count int) string { return In(i18n.Locale()).ProfileCount(count) }
+func ProfileCount(count int) string {
+	return i18n.Say(func(l string) string { return In(l).ProfileCount(count) })
+}
 
 // ProfileCount says "{count, plural, one {# profile} other {# profiles}}"
 // in the language of msgs.
@@ -1263,7 +1489,9 @@ func (msgs Messages) ProfileCount(count int) string {
 
 // CheckJailbreak says "Jailbreak"
 // in the language the app shows.
-func CheckJailbreak() string { return In(i18n.Locale()).CheckJailbreak() }
+func CheckJailbreak() string {
+	return i18n.Say(func(l string) string { return In(l).CheckJailbreak() })
+}
 
 // CheckJailbreak says "Jailbreak"
 // in the language of msgs.
@@ -1273,7 +1501,9 @@ func (msgs Messages) CheckJailbreak() string {
 
 // JailbreakApp says "Jailbreak / system modification tool: {name}"
 // in the language the app shows.
-func JailbreakApp(name string) string { return In(i18n.Locale()).JailbreakApp(name) }
+func JailbreakApp(name string) string {
+	return i18n.Say(func(l string) string { return In(l).JailbreakApp(name) })
+}
 
 // JailbreakApp says "Jailbreak / system modification tool: {name}"
 // in the language of msgs.
@@ -1283,7 +1513,9 @@ func (msgs Messages) JailbreakApp(name string) string {
 
 // JailbreakFound says "Signs of a jailbreak"
 // in the language the app shows.
-func JailbreakFound() string { return In(i18n.Locale()).JailbreakFound() }
+func JailbreakFound() string {
+	return i18n.Say(func(l string) string { return In(l).JailbreakFound() })
+}
 
 // JailbreakFound says "Signs of a jailbreak"
 // in the language of msgs.
@@ -1293,7 +1525,9 @@ func (msgs Messages) JailbreakFound() string {
 
 // JailbreakAFC2 says "The afc2 service is present (only a jailbreak registers it)"
 // in the language the app shows.
-func JailbreakAFC2() string { return In(i18n.Locale()).JailbreakAFC2() }
+func JailbreakAFC2() string {
+	return i18n.Say(func(l string) string { return In(l).JailbreakAFC2() })
+}
 
 // JailbreakAFC2 says "The afc2 service is present (only a jailbreak registers it)"
 // in the language of msgs.
@@ -1303,7 +1537,9 @@ func (msgs Messages) JailbreakAFC2() string {
 
 // JailbreakApps says "Installed: {apps}"
 // in the language the app shows.
-func JailbreakApps(apps string) string { return In(i18n.Locale()).JailbreakApps(apps) }
+func JailbreakApps(apps string) string {
+	return i18n.Say(func(l string) string { return In(l).JailbreakApps(apps) })
+}
 
 // JailbreakApps says "Installed: {apps}"
 // in the language of msgs.
@@ -1313,7 +1549,9 @@ func (msgs Messages) JailbreakApps(apps string) string {
 
 // JailbreakNone says "No jailbreak apps and no afc2 service (a jailbreak that leaves no trace cannot be ruled out)"
 // in the language the app shows.
-func JailbreakNone() string { return In(i18n.Locale()).JailbreakNone() }
+func JailbreakNone() string {
+	return i18n.Say(func(l string) string { return In(l).JailbreakNone() })
+}
 
 // JailbreakNone says "No jailbreak apps and no afc2 service (a jailbreak that leaves no trace cannot be ruled out)"
 // in the language of msgs.
@@ -1323,7 +1561,9 @@ func (msgs Messages) JailbreakNone() string {
 
 // JailbreakUnread says "Could not read the app list or check the afc2 service"
 // in the language the app shows.
-func JailbreakUnread() string { return In(i18n.Locale()).JailbreakUnread() }
+func JailbreakUnread() string {
+	return i18n.Say(func(l string) string { return In(l).JailbreakUnread() })
+}
 
 // JailbreakUnread says "Could not read the app list or check the afc2 service"
 // in the language of msgs.
@@ -1333,7 +1573,9 @@ func (msgs Messages) JailbreakUnread() string {
 
 // JailbreakNoApps says "No afc2 service, but the app list could not be read to look for jailbreak apps"
 // in the language the app shows.
-func JailbreakNoApps() string { return In(i18n.Locale()).JailbreakNoApps() }
+func JailbreakNoApps() string {
+	return i18n.Say(func(l string) string { return In(l).JailbreakNoApps() })
+}
 
 // JailbreakNoApps says "No afc2 service, but the app list could not be read to look for jailbreak apps"
 // in the language of msgs.
@@ -1343,7 +1585,9 @@ func (msgs Messages) JailbreakNoApps() string {
 
 // JailbreakNoAFC2 says "No jailbreak apps in the app list, but the afc2 service could not be checked"
 // in the language the app shows.
-func JailbreakNoAFC2() string { return In(i18n.Locale()).JailbreakNoAFC2() }
+func JailbreakNoAFC2() string {
+	return i18n.Say(func(l string) string { return In(l).JailbreakNoAFC2() })
+}
 
 // JailbreakNoAFC2 says "No jailbreak apps in the app list, but the afc2 service could not be checked"
 // in the language of msgs.
@@ -1353,7 +1597,9 @@ func (msgs Messages) JailbreakNoAFC2() string {
 
 // CheckDeveloperMode says "Developer Mode"
 // in the language the app shows.
-func CheckDeveloperMode() string { return In(i18n.Locale()).CheckDeveloperMode() }
+func CheckDeveloperMode() string {
+	return i18n.Say(func(l string) string { return In(l).CheckDeveloperMode() })
+}
 
 // CheckDeveloperMode says "Developer Mode"
 // in the language of msgs.
@@ -1363,7 +1609,9 @@ func (msgs Messages) CheckDeveloperMode() string {
 
 // DeveloperModeDetail says "Settings > Privacy & Security > Developer Mode is on"
 // in the language the app shows.
-func DeveloperModeDetail() string { return In(i18n.Locale()).DeveloperModeDetail() }
+func DeveloperModeDetail() string {
+	return i18n.Say(func(l string) string { return In(l).DeveloperModeDetail() })
+}
 
 // DeveloperModeDetail says "Settings > Privacy & Security > Developer Mode is on"
 // in the language of msgs.
@@ -1373,7 +1621,9 @@ func (msgs Messages) DeveloperModeDetail() string {
 
 // CheckBrickState says "Lock state"
 // in the language the app shows.
-func CheckBrickState() string { return In(i18n.Locale()).CheckBrickState() }
+func CheckBrickState() string {
+	return i18n.Say(func(l string) string { return In(l).CheckBrickState() })
+}
 
 // CheckBrickState says "Lock state"
 // in the language of msgs.
@@ -1383,7 +1633,9 @@ func (msgs Messages) CheckBrickState() string {
 
 // BrickStateDetail says "BrickState = true: the device is locked and not activated"
 // in the language the app shows.
-func BrickStateDetail() string { return In(i18n.Locale()).BrickStateDetail() }
+func BrickStateDetail() string {
+	return i18n.Say(func(l string) string { return In(l).BrickStateDetail() })
+}
 
 // BrickStateDetail says "BrickState = true: the device is locked and not activated"
 // in the language of msgs.
@@ -1393,7 +1645,9 @@ func (msgs Messages) BrickStateDetail() string {
 
 // CheckBootArgs says "Boot arguments"
 // in the language the app shows.
-func CheckBootArgs() string { return In(i18n.Locale()).CheckBootArgs() }
+func CheckBootArgs() string {
+	return i18n.Say(func(l string) string { return In(l).CheckBootArgs() })
+}
 
 // CheckBootArgs says "Boot arguments"
 // in the language of msgs.
@@ -1403,7 +1657,9 @@ func (msgs Messages) CheckBootArgs() string {
 
 // BootArgsDetail says "boot-args are set in NVRAM, which are empty on retail units: the device may have been jailbroken, downgraded or debugged"
 // in the language the app shows.
-func BootArgsDetail() string { return In(i18n.Locale()).BootArgsDetail() }
+func BootArgsDetail() string {
+	return i18n.Say(func(l string) string { return In(l).BootArgsDetail() })
+}
 
 // BootArgsDetail says "boot-args are set in NVRAM, which are empty on retail units: the device may have been jailbroken, downgraded or debugged"
 // in the language of msgs.
@@ -1413,7 +1669,9 @@ func (msgs Messages) BootArgsDetail() string {
 
 // CheckBaseband says "Baseband"
 // in the language the app shows.
-func CheckBaseband() string { return In(i18n.Locale()).CheckBaseband() }
+func CheckBaseband() string {
+	return i18n.Say(func(l string) string { return In(l).CheckBaseband() })
+}
 
 // CheckBaseband says "Baseband"
 // in the language of msgs.
@@ -1423,7 +1681,9 @@ func (msgs Messages) CheckBaseband() string {
 
 // BasebandNotReady says "BasebandStatus = {status}: the baseband's information is not fully ready"
 // in the language the app shows.
-func BasebandNotReady(status string) string { return In(i18n.Locale()).BasebandNotReady(status) }
+func BasebandNotReady(status string) string {
+	return i18n.Say(func(l string) string { return In(l).BasebandNotReady(status) })
+}
 
 // BasebandNotReady says "BasebandStatus = {status}: the baseband's information is not fully ready"
 // in the language of msgs.
@@ -1433,7 +1693,9 @@ func (msgs Messages) BasebandNotReady(status string) string {
 
 // BasebandMissing says "A cellular device that reports no baseband version: its baseband may be faulty or missing, or the logic board was rep…"
 // in the language the app shows.
-func BasebandMissing() string { return In(i18n.Locale()).BasebandMissing() }
+func BasebandMissing() string {
+	return i18n.Say(func(l string) string { return In(l).BasebandMissing() })
+}
 
 // BasebandMissing says "A cellular device that reports no baseband version: its baseband may be faulty or missing, or the logic board was rep…"
 // in the language of msgs.
@@ -1443,7 +1705,9 @@ func (msgs Messages) BasebandMissing() string {
 
 // CheckSIM says "SIM card"
 // in the language the app shows.
-func CheckSIM() string { return In(i18n.Locale()).CheckSIM() }
+func CheckSIM() string {
+	return i18n.Say(func(l string) string { return In(l).CheckSIM() })
+}
 
 // CheckSIM says "SIM card"
 // in the language of msgs.
@@ -1453,7 +1717,9 @@ func (msgs Messages) CheckSIM() string {
 
 // SimReady says "Ready"
 // in the language the app shows.
-func SimReady() string { return In(i18n.Locale()).SimReady() }
+func SimReady() string {
+	return i18n.Say(func(l string) string { return In(l).SimReady() })
+}
 
 // SimReady says "Ready"
 // in the language of msgs.
@@ -1463,7 +1729,9 @@ func (msgs Messages) SimReady() string {
 
 // SimNotInserted says "No SIM"
 // in the language the app shows.
-func SimNotInserted() string { return In(i18n.Locale()).SimNotInserted() }
+func SimNotInserted() string {
+	return i18n.Say(func(l string) string { return In(l).SimNotInserted() })
+}
 
 // SimNotInserted says "No SIM"
 // in the language of msgs.
@@ -1473,7 +1741,9 @@ func (msgs Messages) SimNotInserted() string {
 
 // SimPINLocked says "SIM PIN locked"
 // in the language the app shows.
-func SimPINLocked() string { return In(i18n.Locale()).SimPINLocked() }
+func SimPINLocked() string {
+	return i18n.Say(func(l string) string { return In(l).SimPINLocked() })
+}
 
 // SimPINLocked says "SIM PIN locked"
 // in the language of msgs.
@@ -1483,7 +1753,9 @@ func (msgs Messages) SimPINLocked() string {
 
 // CheckBatteryHealth says "Battery health"
 // in the language the app shows.
-func CheckBatteryHealth() string { return In(i18n.Locale()).CheckBatteryHealth() }
+func CheckBatteryHealth() string {
+	return i18n.Say(func(l string) string { return In(l).CheckBatteryHealth() })
+}
 
 // CheckBatteryHealth says "Battery health"
 // in the language of msgs.
@@ -1493,7 +1765,9 @@ func (msgs Messages) CheckBatteryHealth() string {
 
 // BatteryUnread says "Could not read the battery"
 // in the language the app shows.
-func BatteryUnread() string { return In(i18n.Locale()).BatteryUnread() }
+func BatteryUnread() string {
+	return i18n.Say(func(l string) string { return In(l).BatteryUnread() })
+}
 
 // BatteryUnread says "Could not read the battery"
 // in the language of msgs.
@@ -1504,7 +1778,7 @@ func (msgs Messages) BatteryUnread() string {
 // HealthFromCapacity says "Computed from the full charge capacity of {max, number, ::group-off} mAh and the design capacity of {design, number, …"
 // in the language the app shows.
 func HealthFromCapacity(max int, design int) string {
-	return In(i18n.Locale()).HealthFromCapacity(max, design)
+	return i18n.Say(func(l string) string { return In(l).HealthFromCapacity(max, design) })
 }
 
 // HealthFromCapacity says "Computed from the full charge capacity of {max, number, ::group-off} mAh and the design capacity of {design, number, …"
@@ -1516,7 +1790,7 @@ func (msgs Messages) HealthFromCapacity(max int, design int) string {
 // HealthComputed says "computed from the capacity, about {percent, number, ::.0}% ({max, number, ::group-off} / {design, number, ::group-off…"
 // in the language the app shows.
 func HealthComputed(percent float64, max int, design int) string {
-	return In(i18n.Locale()).HealthComputed(percent, max, design)
+	return i18n.Say(func(l string) string { return In(l).HealthComputed(percent, max, design) })
 }
 
 // HealthComputed says "computed from the capacity, about {percent, number, ::.0}% ({max, number, ::group-off} / {design, number, ::group-off…"
@@ -1527,7 +1801,9 @@ func (msgs Messages) HealthComputed(percent float64, max int, design int) string
 
 // HealthFromGauge says "The maximum capacity the battery's gas gauge reports"
 // in the language the app shows.
-func HealthFromGauge() string { return In(i18n.Locale()).HealthFromGauge() }
+func HealthFromGauge() string {
+	return i18n.Say(func(l string) string { return In(l).HealthFromGauge() })
+}
 
 // HealthFromGauge says "The maximum capacity the battery's gas gauge reports"
 // in the language of msgs.
@@ -1537,7 +1813,9 @@ func (msgs Messages) HealthFromGauge() string {
 
 // HealthFromLog says "The maximum capacity in the system's analytics log, as Settings > Battery Health shows it (logged {date})"
 // in the language the app shows.
-func HealthFromLog(date string) string { return In(i18n.Locale()).HealthFromLog(date) }
+func HealthFromLog(date string) string {
+	return i18n.Say(func(l string) string { return In(l).HealthFromLog(date) })
+}
 
 // HealthFromLog says "The maximum capacity in the system's analytics log, as Settings > Battery Health shows it (logged {date})"
 // in the language of msgs.
@@ -1547,7 +1825,9 @@ func (msgs Messages) HealthFromLog(date string) string {
 
 // HealthLogOld says "That record is {days, plural, one {# day} other {# days}} old and may not be current"
 // in the language the app shows.
-func HealthLogOld(days int) string { return In(i18n.Locale()).HealthLogOld(days) }
+func HealthLogOld(days int) string {
+	return i18n.Say(func(l string) string { return In(l).HealthLogOld(days) })
+}
 
 // HealthLogOld says "That record is {days, plural, one {# day} other {# days}} old and may not be current"
 // in the language of msgs.
@@ -1557,7 +1837,9 @@ func (msgs Messages) HealthLogOld(days int) string {
 
 // CapacityNotRead says "The battery's capacity was not read"
 // in the language the app shows.
-func CapacityNotRead() string { return In(i18n.Locale()).CapacityNotRead() }
+func CapacityNotRead() string {
+	return i18n.Say(func(l string) string { return In(l).CapacityNotRead() })
+}
 
 // CapacityNotRead says "The battery's capacity was not read"
 // in the language of msgs.
@@ -1567,7 +1849,9 @@ func (msgs Messages) CapacityNotRead() string {
 
 // HealthBelow80 says "Below 80%: replacing the battery is advised"
 // in the language the app shows.
-func HealthBelow80() string { return In(i18n.Locale()).HealthBelow80() }
+func HealthBelow80() string {
+	return i18n.Say(func(l string) string { return In(l).HealthBelow80() })
+}
 
 // HealthBelow80 says "Below 80%: replacing the battery is advised"
 // in the language of msgs.
@@ -1577,7 +1861,9 @@ func (msgs Messages) HealthBelow80() string {
 
 // CheckBatteryConsistency says "Battery data consistency"
 // in the language the app shows.
-func CheckBatteryConsistency() string { return In(i18n.Locale()).CheckBatteryConsistency() }
+func CheckBatteryConsistency() string {
+	return i18n.Say(func(l string) string { return In(l).CheckBatteryConsistency() })
+}
 
 // CheckBatteryConsistency says "Battery data consistency"
 // in the language of msgs.
@@ -1588,7 +1874,7 @@ func (msgs Messages) CheckBatteryConsistency() string {
 // BatteryCyclesDisagree says "The IORegistry counts {ioreg, number, ::group-off} cycles, the diagnostics' gas gauge {gauge, number, ::group-off}: t…"
 // in the language the app shows.
 func BatteryCyclesDisagree(ioreg int, gauge int) string {
-	return In(i18n.Locale()).BatteryCyclesDisagree(ioreg, gauge)
+	return i18n.Say(func(l string) string { return In(l).BatteryCyclesDisagree(ioreg, gauge) })
 }
 
 // BatteryCyclesDisagree says "The IORegistry counts {ioreg, number, ::group-off} cycles, the diagnostics' gas gauge {gauge, number, ::group-off}: t…"
@@ -1599,7 +1885,9 @@ func (msgs Messages) BatteryCyclesDisagree(ioreg int, gauge int) string {
 
 // CheckCycles says "Charge cycles"
 // in the language the app shows.
-func CheckCycles() string { return In(i18n.Locale()).CheckCycles() }
+func CheckCycles() string {
+	return i18n.Say(func(l string) string { return In(l).CheckCycles() })
+}
 
 // CheckCycles says "Charge cycles"
 // in the language of msgs.
@@ -1609,7 +1897,9 @@ func (msgs Messages) CheckCycles() string {
 
 // CyclesPastRated says "Past the {rated, number, ::group-off} full charge cycles Apple rates the battery to keep 80% of its capacity through"
 // in the language the app shows.
-func CyclesPastRated(rated int) string { return In(i18n.Locale()).CyclesPastRated(rated) }
+func CyclesPastRated(rated int) string {
+	return i18n.Say(func(l string) string { return In(l).CyclesPastRated(rated) })
+}
 
 // CyclesPastRated says "Past the {rated, number, ::group-off} full charge cycles Apple rates the battery to keep 80% of its capacity through"
 // in the language of msgs.
@@ -1619,7 +1909,9 @@ func (msgs Messages) CyclesPastRated(rated int) string {
 
 // CyclesFromLog says "Not read from the gas gauge; from the system's analytics log ({date})"
 // in the language the app shows.
-func CyclesFromLog(date string) string { return In(i18n.Locale()).CyclesFromLog(date) }
+func CyclesFromLog(date string) string {
+	return i18n.Say(func(l string) string { return In(l).CyclesFromLog(date) })
+}
 
 // CyclesFromLog says "Not read from the gas gauge; from the system's analytics log ({date})"
 // in the language of msgs.
@@ -1629,7 +1921,9 @@ func (msgs Messages) CyclesFromLog(date string) string {
 
 // CheckBatteryOrigin says "Battery origin"
 // in the language the app shows.
-func CheckBatteryOrigin() string { return In(i18n.Locale()).CheckBatteryOrigin() }
+func CheckBatteryOrigin() string {
+	return i18n.Say(func(l string) string { return In(l).CheckBatteryOrigin() })
+}
 
 // CheckBatteryOrigin says "Battery origin"
 // in the language of msgs.
@@ -1640,7 +1934,7 @@ func (msgs Messages) CheckBatteryOrigin() string {
 // BatteryLogCyclesHigher says "The analytics log of {date} counted {logged, number, ::group-off} cycles, the battery now has {now, number, ::group-o…"
 // in the language the app shows.
 func BatteryLogCyclesHigher(date string, logged int, now int) string {
-	return In(i18n.Locale()).BatteryLogCyclesHigher(date, logged, now)
+	return i18n.Say(func(l string) string { return In(l).BatteryLogCyclesHigher(date, logged, now) })
 }
 
 // BatteryLogCyclesHigher says "The analytics log of {date} counted {logged, number, ::group-off} cycles, the battery now has {now, number, ::group-o…"
@@ -1651,7 +1945,9 @@ func (msgs Messages) BatteryLogCyclesHigher(date string, logged int, now int) st
 
 // BatteryReplaced says "Likely replaced"
 // in the language the app shows.
-func BatteryReplaced() string { return In(i18n.Locale()).BatteryReplaced() }
+func BatteryReplaced() string {
+	return i18n.Say(func(l string) string { return In(l).BatteryReplaced() })
+}
 
 // BatteryReplaced says "Likely replaced"
 // in the language of msgs.
@@ -1661,7 +1957,9 @@ func (msgs Messages) BatteryReplaced() string {
 
 // BatteryOriginUnread says "The battery's capacity and cycle count were not read"
 // in the language the app shows.
-func BatteryOriginUnread() string { return In(i18n.Locale()).BatteryOriginUnread() }
+func BatteryOriginUnread() string {
+	return i18n.Say(func(l string) string { return In(l).BatteryOriginUnread() })
+}
 
 // BatteryOriginUnread says "The battery's capacity and cycle count were not read"
 // in the language of msgs.
@@ -1671,7 +1969,9 @@ func (msgs Messages) BatteryOriginUnread() string {
 
 // BatteryNoSigns says "No signs found"
 // in the language the app shows.
-func BatteryNoSigns() string { return In(i18n.Locale()).BatteryNoSigns() }
+func BatteryNoSigns() string {
+	return i18n.Say(func(l string) string { return In(l).BatteryNoSigns() })
+}
 
 // BatteryNoSigns says "No signs found"
 // in the language of msgs.
@@ -1681,7 +1981,9 @@ func (msgs Messages) BatteryNoSigns() string {
 
 // BatteryNoSignsDetail says "No record of a replacement found: no cycle count lower than an earlier log, no cell made after the device. Whether th…"
 // in the language the app shows.
-func BatteryNoSignsDetail() string { return In(i18n.Locale()).BatteryNoSignsDetail() }
+func BatteryNoSignsDetail() string {
+	return i18n.Say(func(l string) string { return In(l).BatteryNoSignsDetail() })
+}
 
 // BatteryNoSignsDetail says "No record of a replacement found: no cycle count lower than an earlier log, no cell made after the device. Whether th…"
 // in the language of msgs.
@@ -1691,7 +1993,9 @@ func (msgs Messages) BatteryNoSignsDetail() string {
 
 // NoAnalytics says "The device holds no analytics logs (Settings > Privacy & Security > Analytics & Improvements > Share iPhone Analytics…"
 // in the language the app shows.
-func NoAnalytics() string { return In(i18n.Locale()).NoAnalytics() }
+func NoAnalytics() string {
+	return i18n.Say(func(l string) string { return In(l).NoAnalytics() })
+}
 
 // NoAnalytics says "The device holds no analytics logs (Settings > Privacy & Security > Analytics & Improvements > Share iPhone Analytics…"
 // in the language of msgs.
@@ -1701,7 +2005,9 @@ func (msgs Messages) NoAnalytics() string {
 
 // NoBatteryInAnalytics says "The analytics logs hold no battery records"
 // in the language the app shows.
-func NoBatteryInAnalytics() string { return In(i18n.Locale()).NoBatteryInAnalytics() }
+func NoBatteryInAnalytics() string {
+	return i18n.Say(func(l string) string { return In(l).NoBatteryInAnalytics() })
+}
 
 // NoBatteryInAnalytics says "The analytics logs hold no battery records"
 // in the language of msgs.
@@ -1711,7 +2017,9 @@ func (msgs Messages) NoBatteryInAnalytics() string {
 
 // CheckFaceID says "Face ID self test"
 // in the language the app shows.
-func CheckFaceID() string { return In(i18n.Locale()).CheckFaceID() }
+func CheckFaceID() string {
+	return i18n.Say(func(l string) string { return In(l).CheckFaceID() })
+}
 
 // CheckFaceID says "Face ID self test"
 // in the language of msgs.
@@ -1721,7 +2029,9 @@ func (msgs Messages) CheckFaceID() string {
 
 // FaceIDFDRFailed says "Factory data check failed"
 // in the language the app shows.
-func FaceIDFDRFailed() string { return In(i18n.Locale()).FaceIDFDRFailed() }
+func FaceIDFDRFailed() string {
+	return i18n.Say(func(l string) string { return In(l).FaceIDFDRFailed() })
+}
 
 // FaceIDFDRFailed says "Factory data check failed"
 // in the language of msgs.
@@ -1731,7 +2041,9 @@ func (msgs Messages) FaceIDFDRFailed() string {
 
 // FaceIDFDRFailedDetail says "FDRValidated = false: the Face ID module does not match the factory pairing data and may have been replaced or repair…"
 // in the language the app shows.
-func FaceIDFDRFailedDetail() string { return In(i18n.Locale()).FaceIDFDRFailedDetail() }
+func FaceIDFDRFailedDetail() string {
+	return i18n.Say(func(l string) string { return In(l).FaceIDFDRFailedDetail() })
+}
 
 // FaceIDFDRFailedDetail says "FDRValidated = false: the Face ID module does not match the factory pairing data and may have been replaced or repair…"
 // in the language of msgs.
@@ -1741,7 +2053,9 @@ func (msgs Messages) FaceIDFDRFailedDetail() string {
 
 // FaceIDFDRPassed says "FDRValidated = true (matches the factory pairing data)"
 // in the language the app shows.
-func FaceIDFDRPassed() string { return In(i18n.Locale()).FaceIDFDRPassed() }
+func FaceIDFDRPassed() string {
+	return i18n.Say(func(l string) string { return In(l).FaceIDFDRPassed() })
+}
 
 // FaceIDFDRPassed says "FDRValidated = true (matches the factory pairing data)"
 // in the language of msgs.
@@ -1751,7 +2065,9 @@ func (msgs Messages) FaceIDFDRPassed() string {
 
 // FaceIDFailed says "Code {code, number, ::group-off}, test it"
 // in the language the app shows.
-func FaceIDFailed(code int) string { return In(i18n.Locale()).FaceIDFailed(code) }
+func FaceIDFailed(code int) string {
+	return i18n.Say(func(l string) string { return In(l).FaceIDFailed(code) })
+}
 
 // FaceIDFailed says "Code {code, number, ::group-off}, test it"
 // in the language of msgs.
@@ -1762,7 +2078,7 @@ func (msgs Messages) FaceIDFailed(code int) string {
 // FaceIDFailedDetail says "{key} = {code, number, ::group-off} (0 on working units). Apple does not document the code, so it is no verdict on Fa…"
 // in the language the app shows.
 func FaceIDFailedDetail(key string, code int) string {
-	return In(i18n.Locale()).FaceIDFailedDetail(key, code)
+	return i18n.Say(func(l string) string { return In(l).FaceIDFailedDetail(key, code) })
 }
 
 // FaceIDFailedDetail says "{key} = {code, number, ::group-off} (0 on working units). Apple does not document the code, so it is no verdict on Fa…"
@@ -1773,7 +2089,9 @@ func (msgs Messages) FaceIDFailedDetail(key string, code int) string {
 
 // FaceIDUnread says "This model has Face ID, but its self test could not be read; enroll a face to test it"
 // in the language the app shows.
-func FaceIDUnread() string { return In(i18n.Locale()).FaceIDUnread() }
+func FaceIDUnread() string {
+	return i18n.Say(func(l string) string { return In(l).FaceIDUnread() })
+}
 
 // FaceIDUnread says "This model has Face ID, but its self test could not be read; enroll a face to test it"
 // in the language of msgs.
@@ -1783,7 +2101,9 @@ func (msgs Messages) FaceIDUnread() string {
 
 // CheckTouchID says "Touch ID"
 // in the language the app shows.
-func CheckTouchID() string { return In(i18n.Locale()).CheckTouchID() }
+func CheckTouchID() string {
+	return i18n.Say(func(l string) string { return In(l).CheckTouchID() })
+}
 
 // CheckTouchID says "Touch ID"
 // in the language of msgs.
@@ -1793,7 +2113,9 @@ func (msgs Messages) CheckTouchID() string {
 
 // TouchIDCalibrationFDR says "Calibration from the factory pairing data (MesaCalBlobSource = FDR)"
 // in the language the app shows.
-func TouchIDCalibrationFDR() string { return In(i18n.Locale()).TouchIDCalibrationFDR() }
+func TouchIDCalibrationFDR() string {
+	return i18n.Say(func(l string) string { return In(l).TouchIDCalibrationFDR() })
+}
 
 // TouchIDCalibrationFDR says "Calibration from the factory pairing data (MesaCalBlobSource = FDR)"
 // in the language of msgs.
@@ -1803,7 +2125,9 @@ func (msgs Messages) TouchIDCalibrationFDR() string {
 
 // TouchIDSelfTestPassed says "Self test passed"
 // in the language the app shows.
-func TouchIDSelfTestPassed() string { return In(i18n.Locale()).TouchIDSelfTestPassed() }
+func TouchIDSelfTestPassed() string {
+	return i18n.Say(func(l string) string { return In(l).TouchIDSelfTestPassed() })
+}
 
 // TouchIDSelfTestPassed says "Self test passed"
 // in the language of msgs.
@@ -1814,7 +2138,7 @@ func (msgs Messages) TouchIDSelfTestPassed() string {
 // TouchIDSelfTestFailed says "Self test failed ({result})"
 // in the language the app shows.
 func TouchIDSelfTestFailed(result string) string {
-	return In(i18n.Locale()).TouchIDSelfTestFailed(result)
+	return i18n.Say(func(l string) string { return In(l).TouchIDSelfTestFailed(result) })
 }
 
 // TouchIDSelfTestFailed says "Self test failed ({result})"
@@ -1826,7 +2150,7 @@ func (msgs Messages) TouchIDSelfTestFailed(result string) string {
 // TouchIDSelfTestFailedDetail says "MesaSelfTest = {result} (OK on a working unit; no failing sample yet). Common when the Home button or its cable is da…"
 // in the language the app shows.
 func TouchIDSelfTestFailedDetail(result string) string {
-	return In(i18n.Locale()).TouchIDSelfTestFailedDetail(result)
+	return i18n.Say(func(l string) string { return In(l).TouchIDSelfTestFailedDetail(result) })
 }
 
 // TouchIDSelfTestFailedDetail says "MesaSelfTest = {result} (OK on a working unit; no failing sample yet). Common when the Home button or its cable is da…"
@@ -1837,7 +2161,9 @@ func (msgs Messages) TouchIDSelfTestFailedDetail(result string) string {
 
 // TouchIDOnline says "Sensor online"
 // in the language the app shows.
-func TouchIDOnline() string { return In(i18n.Locale()).TouchIDOnline() }
+func TouchIDOnline() string {
+	return i18n.Say(func(l string) string { return In(l).TouchIDOnline() })
+}
 
 // TouchIDOnline says "Sensor online"
 // in the language of msgs.
@@ -1847,7 +2173,9 @@ func (msgs Messages) TouchIDOnline() string {
 
 // TouchIDOnlineDetail says "The sensor is connected and reports its serial number, and its calibration comes from the factory pairing data (MesaC…"
 // in the language the app shows.
-func TouchIDOnlineDetail() string { return In(i18n.Locale()).TouchIDOnlineDetail() }
+func TouchIDOnlineDetail() string {
+	return i18n.Say(func(l string) string { return In(l).TouchIDOnlineDetail() })
+}
 
 // TouchIDOnlineDetail says "The sensor is connected and reports its serial number, and its calibration comes from the factory pairing data (MesaC…"
 // in the language of msgs.
@@ -1857,7 +2185,9 @@ func (msgs Messages) TouchIDOnlineDetail() string {
 
 // TouchIDNoSerial says "The sensor reports no serial number"
 // in the language the app shows.
-func TouchIDNoSerial() string { return In(i18n.Locale()).TouchIDNoSerial() }
+func TouchIDNoSerial() string {
+	return i18n.Say(func(l string) string { return In(l).TouchIDNoSerial() })
+}
 
 // TouchIDNoSerial says "The sensor reports no serial number"
 // in the language of msgs.
@@ -1868,7 +2198,7 @@ func (msgs Messages) TouchIDNoSerial() string {
 // TouchIDCalibrationOther says "Its calibration does not come from the factory pairing data ({source})"
 // in the language the app shows.
 func TouchIDCalibrationOther(source string) string {
-	return In(i18n.Locale()).TouchIDCalibrationOther(source)
+	return i18n.Say(func(l string) string { return In(l).TouchIDCalibrationOther(source) })
 }
 
 // TouchIDCalibrationOther says "Its calibration does not come from the factory pairing data ({source})"
@@ -1879,7 +2209,9 @@ func (msgs Messages) TouchIDCalibrationOther(source string) string {
 
 // TouchIDFound says "Sensor found"
 // in the language the app shows.
-func TouchIDFound() string { return In(i18n.Locale()).TouchIDFound() }
+func TouchIDFound() string {
+	return i18n.Say(func(l string) string { return In(l).TouchIDFound() })
+}
 
 // TouchIDFound says "Sensor found"
 // in the language of msgs.
@@ -1889,7 +2221,9 @@ func (msgs Messages) TouchIDFound() string {
 
 // TouchIDUnsure says "Its state cannot be confirmed; enroll a fingerprint to test it"
 // in the language the app shows.
-func TouchIDUnsure() string { return In(i18n.Locale()).TouchIDUnsure() }
+func TouchIDUnsure() string {
+	return i18n.Say(func(l string) string { return In(l).TouchIDUnsure() })
+}
 
 // TouchIDUnsure says "Its state cannot be confirmed; enroll a fingerprint to test it"
 // in the language of msgs.
@@ -1899,7 +2233,9 @@ func (msgs Messages) TouchIDUnsure() string {
 
 // TouchIDMissing says "No fingerprint sensor found"
 // in the language the app shows.
-func TouchIDMissing() string { return In(i18n.Locale()).TouchIDMissing() }
+func TouchIDMissing() string {
+	return i18n.Say(func(l string) string { return In(l).TouchIDMissing() })
+}
 
 // TouchIDMissing says "No fingerprint sensor found"
 // in the language of msgs.
@@ -1909,7 +2245,9 @@ func (msgs Messages) TouchIDMissing() string {
 
 // TouchIDMissingDetail says "This model has Touch ID, but the system finds no fingerprint sensor: common when the Home button or its cable is dama…"
 // in the language the app shows.
-func TouchIDMissingDetail() string { return In(i18n.Locale()).TouchIDMissingDetail() }
+func TouchIDMissingDetail() string {
+	return i18n.Say(func(l string) string { return In(l).TouchIDMissingDetail() })
+}
 
 // TouchIDMissingDetail says "This model has Touch ID, but the system finds no fingerprint sensor: common when the Home button or its cable is dama…"
 // in the language of msgs.
@@ -1919,7 +2257,9 @@ func (msgs Messages) TouchIDMissingDetail() string {
 
 // PartsUnread says "The parts could not be read; enroll a fingerprint to test it"
 // in the language the app shows.
-func PartsUnread() string { return In(i18n.Locale()).PartsUnread() }
+func PartsUnread() string {
+	return i18n.Say(func(l string) string { return In(l).PartsUnread() })
+}
 
 // PartsUnread says "The parts could not be read; enroll a fingerprint to test it"
 // in the language of msgs.
@@ -1929,7 +2269,9 @@ func (msgs Messages) PartsUnread() string {
 
 // CheckSetup says "Setup Assistant"
 // in the language the app shows.
-func CheckSetup() string { return In(i18n.Locale()).CheckSetup() }
+func CheckSetup() string {
+	return i18n.Say(func(l string) string { return In(l).CheckSetup() })
+}
 
 // CheckSetup says "Setup Assistant"
 // in the language of msgs.
@@ -1939,7 +2281,9 @@ func (msgs Messages) CheckSetup() string {
 
 // SetupUnfinished says "Not finished"
 // in the language the app shows.
-func SetupUnfinished() string { return In(i18n.Locale()).SetupUnfinished() }
+func SetupUnfinished() string {
+	return i18n.Say(func(l string) string { return In(l).SetupUnfinished() })
+}
 
 // SetupUnfinished says "Not finished"
 // in the language of msgs.
@@ -1949,7 +2293,9 @@ func (msgs Messages) SetupUnfinished() string {
 
 // SetupUnfinishedDetail says "The device is still in activation or the Setup Assistant"
 // in the language the app shows.
-func SetupUnfinishedDetail() string { return In(i18n.Locale()).SetupUnfinishedDetail() }
+func SetupUnfinishedDetail() string {
+	return i18n.Say(func(l string) string { return In(l).SetupUnfinishedDetail() })
+}
 
 // SetupUnfinishedDetail says "The device is still in activation or the Setup Assistant"
 // in the language of msgs.
@@ -1959,7 +2305,9 @@ func (msgs Messages) SetupUnfinishedDetail() string {
 
 // BioFaceOrTouch says "Face ID / Touch ID"
 // in the language the app shows.
-func BioFaceOrTouch() string { return In(i18n.Locale()).BioFaceOrTouch() }
+func BioFaceOrTouch() string {
+	return i18n.Say(func(l string) string { return In(l).BioFaceOrTouch() })
+}
 
 // BioFaceOrTouch says "Face ID / Touch ID"
 // in the language of msgs.
@@ -1969,7 +2317,9 @@ func (msgs Messages) BioFaceOrTouch() string {
 
 // BioFace says "Face ID"
 // in the language the app shows.
-func BioFace() string { return In(i18n.Locale()).BioFace() }
+func BioFace() string {
+	return i18n.Say(func(l string) string { return In(l).BioFace() })
+}
 
 // BioFace says "Face ID"
 // in the language of msgs.
@@ -1979,7 +2329,9 @@ func (msgs Messages) BioFace() string {
 
 // BioTouch says "Touch ID"
 // in the language the app shows.
-func BioTouch() string { return In(i18n.Locale()).BioTouch() }
+func BioTouch() string {
+	return i18n.Say(func(l string) string { return In(l).BioTouch() })
+}
 
 // BioTouch says "Touch ID"
 // in the language of msgs.
@@ -1989,7 +2341,9 @@ func (msgs Messages) BioTouch() string {
 
 // ManualPartsHistory says "Settings > General > About > Parts and Service History: iOS's own verdict on whether the display, battery, {bio} and …"
 // in the language the app shows.
-func ManualPartsHistory(bio string) string { return In(i18n.Locale()).ManualPartsHistory(bio) }
+func ManualPartsHistory(bio string) string {
+	return i18n.Say(func(l string) string { return In(l).ManualPartsHistory(bio) })
+}
 
 // ManualPartsHistory says "Settings > General > About > Parts and Service History: iOS's own verdict on whether the display, battery, {bio} and …"
 // in the language of msgs.
@@ -1999,7 +2353,9 @@ func (msgs Messages) ManualPartsHistory(bio string) string {
 
 // ManualBatteryHealth says "Settings > Battery > Battery Health: compare it with this report; “Service” there means the battery has aged even…"
 // in the language the app shows.
-func ManualBatteryHealth() string { return In(i18n.Locale()).ManualBatteryHealth() }
+func ManualBatteryHealth() string {
+	return i18n.Say(func(l string) string { return In(l).ManualBatteryHealth() })
+}
 
 // ManualBatteryHealth says "Settings > Battery > Battery Health: compare it with this report; “Service” there means the battery has aged even…"
 // in the language of msgs.
@@ -2009,7 +2365,9 @@ func (msgs Messages) ManualBatteryHealth() string {
 
 // ManualTrueTone says "Was the display replaced? Long-press the brightness slider in Control Center: iPhone 8 / X and later have a True Tone…"
 // in the language the app shows.
-func ManualTrueTone() string { return In(i18n.Locale()).ManualTrueTone() }
+func ManualTrueTone() string {
+	return i18n.Say(func(l string) string { return In(l).ManualTrueTone() })
+}
 
 // ManualTrueTone says "Was the display replaced? Long-press the brightness slider in Control Center: iPhone 8 / X and later have a True Tone…"
 // in the language of msgs.
@@ -2019,7 +2377,9 @@ func (msgs Messages) ManualTrueTone() string {
 
 // ManualCoverage says "Check the model, color, warranty and activation date by the serial number at checkcoverage.apple.com"
 // in the language the app shows.
-func ManualCoverage() string { return In(i18n.Locale()).ManualCoverage() }
+func ManualCoverage() string {
+	return i18n.Say(func(l string) string { return In(l).ManualCoverage() })
+}
 
 // ManualCoverage says "Check the model, color, warranty and activation date by the serial number at checkcoverage.apple.com"
 // in the language of msgs.
@@ -2029,7 +2389,9 @@ func (msgs Messages) ManualCoverage() string {
 
 // ManualCarrierLock says "Settings > General > About > Carrier Lock: it should say “No SIM restrictions”"
 // in the language the app shows.
-func ManualCarrierLock() string { return In(i18n.Locale()).ManualCarrierLock() }
+func ManualCarrierLock() string {
+	return i18n.Say(func(l string) string { return In(l).ManualCarrierLock() })
+}
 
 // ManualCarrierLock says "Settings > General > About > Carrier Lock: it should say “No SIM restrictions”"
 // in the language of msgs.
@@ -2039,7 +2401,9 @@ func (msgs Messages) ManualCarrierLock() string {
 
 // ManualFunctions says "Whether {bio}, True Tone, the cameras, speakers, microphones, buttons and vibration work"
 // in the language the app shows.
-func ManualFunctions(bio string) string { return In(i18n.Locale()).ManualFunctions(bio) }
+func ManualFunctions(bio string) string {
+	return i18n.Say(func(l string) string { return In(l).ManualFunctions(bio) })
+}
 
 // ManualFunctions says "Whether {bio}, True Tone, the cameras, speakers, microphones, buttons and vibration work"
 // in the language of msgs.
@@ -2049,7 +2413,9 @@ func (msgs Messages) ManualFunctions(bio string) string {
 
 // ManualExterior says "Exterior: frame, screen scratches, screws, gaps and liquid indicators"
 // in the language the app shows.
-func ManualExterior() string { return In(i18n.Locale()).ManualExterior() }
+func ManualExterior() string {
+	return i18n.Say(func(l string) string { return In(l).ManualExterior() })
+}
 
 // ManualExterior says "Exterior: frame, screen scratches, screws, gaps and liquid indicators"
 // in the language of msgs.
@@ -2059,7 +2425,9 @@ func (msgs Messages) ManualExterior() string {
 
 // SectionHardware says "Hardware"
 // in the language the app shows.
-func SectionHardware() string { return In(i18n.Locale()).SectionHardware() }
+func SectionHardware() string {
+	return i18n.Say(func(l string) string { return In(l).SectionHardware() })
+}
 
 // SectionHardware says "Hardware"
 // in the language of msgs.
@@ -2069,7 +2437,9 @@ func (msgs Messages) SectionHardware() string {
 
 // FieldDeviceName says "Device name"
 // in the language the app shows.
-func FieldDeviceName() string { return In(i18n.Locale()).FieldDeviceName() }
+func FieldDeviceName() string {
+	return i18n.Say(func(l string) string { return In(l).FieldDeviceName() })
+}
 
 // FieldDeviceName says "Device name"
 // in the language of msgs.
@@ -2079,7 +2449,9 @@ func (msgs Messages) FieldDeviceName() string {
 
 // FieldModel says "Model"
 // in the language the app shows.
-func FieldModel() string { return In(i18n.Locale()).FieldModel() }
+func FieldModel() string {
+	return i18n.Say(func(l string) string { return In(l).FieldModel() })
+}
 
 // FieldModel says "Model"
 // in the language of msgs.
@@ -2089,7 +2461,9 @@ func (msgs Messages) FieldModel() string {
 
 // FieldModelIdentifier says "Model identifier"
 // in the language the app shows.
-func FieldModelIdentifier() string { return In(i18n.Locale()).FieldModelIdentifier() }
+func FieldModelIdentifier() string {
+	return i18n.Say(func(l string) string { return In(l).FieldModelIdentifier() })
+}
 
 // FieldModelIdentifier says "Model identifier"
 // in the language of msgs.
@@ -2099,7 +2473,9 @@ func (msgs Messages) FieldModelIdentifier() string {
 
 // FieldBoardModel says "Board model"
 // in the language the app shows.
-func FieldBoardModel() string { return In(i18n.Locale()).FieldBoardModel() }
+func FieldBoardModel() string {
+	return i18n.Say(func(l string) string { return In(l).FieldBoardModel() })
+}
 
 // FieldBoardModel says "Board model"
 // in the language of msgs.
@@ -2109,7 +2485,9 @@ func (msgs Messages) FieldBoardModel() string {
 
 // FieldChip says "Chip"
 // in the language the app shows.
-func FieldChip() string { return In(i18n.Locale()).FieldChip() }
+func FieldChip() string {
+	return i18n.Say(func(l string) string { return In(l).FieldChip() })
+}
 
 // FieldChip says "Chip"
 // in the language of msgs.
@@ -2119,7 +2497,9 @@ func (msgs Messages) FieldChip() string {
 
 // FieldCPUArchitecture says "CPU architecture"
 // in the language the app shows.
-func FieldCPUArchitecture() string { return In(i18n.Locale()).FieldCPUArchitecture() }
+func FieldCPUArchitecture() string {
+	return i18n.Say(func(l string) string { return In(l).FieldCPUArchitecture() })
+}
 
 // FieldCPUArchitecture says "CPU architecture"
 // in the language of msgs.
@@ -2129,7 +2509,9 @@ func (msgs Messages) FieldCPUArchitecture() string {
 
 // FieldColor says "Front color"
 // in the language the app shows.
-func FieldColor() string { return In(i18n.Locale()).FieldColor() }
+func FieldColor() string {
+	return i18n.Say(func(l string) string { return In(l).FieldColor() })
+}
 
 // FieldColor says "Front color"
 // in the language of msgs.
@@ -2139,7 +2521,9 @@ func (msgs Messages) FieldColor() string {
 
 // FieldEnclosureColor says "Back color"
 // in the language the app shows.
-func FieldEnclosureColor() string { return In(i18n.Locale()).FieldEnclosureColor() }
+func FieldEnclosureColor() string {
+	return i18n.Say(func(l string) string { return In(l).FieldEnclosureColor() })
+}
 
 // FieldEnclosureColor says "Back color"
 // in the language of msgs.
@@ -2149,7 +2533,9 @@ func (msgs Messages) FieldEnclosureColor() string {
 
 // FieldAvailable says "Available"
 // in the language the app shows.
-func FieldAvailable() string { return In(i18n.Locale()).FieldAvailable() }
+func FieldAvailable() string {
+	return i18n.Say(func(l string) string { return In(l).FieldAvailable() })
+}
 
 // FieldAvailable says "Available"
 // in the language of msgs.
@@ -2159,7 +2545,9 @@ func (msgs Messages) FieldAvailable() string {
 
 // FieldPartNumber says "Model (part number)"
 // in the language the app shows.
-func FieldPartNumber() string { return In(i18n.Locale()).FieldPartNumber() }
+func FieldPartNumber() string {
+	return i18n.Say(func(l string) string { return In(l).FieldPartNumber() })
+}
 
 // FieldPartNumber says "Model (part number)"
 // in the language of msgs.
@@ -2169,7 +2557,9 @@ func (msgs Messages) FieldPartNumber() string {
 
 // FieldBoardSerial says "Logic board serial"
 // in the language the app shows.
-func FieldBoardSerial() string { return In(i18n.Locale()).FieldBoardSerial() }
+func FieldBoardSerial() string {
+	return i18n.Say(func(l string) string { return In(l).FieldBoardSerial() })
+}
 
 // FieldBoardSerial says "Logic board serial"
 // in the language of msgs.
@@ -2179,7 +2569,9 @@ func (msgs Messages) FieldBoardSerial() string {
 
 // FieldWiFiAddress says "Wi-Fi address"
 // in the language the app shows.
-func FieldWiFiAddress() string { return In(i18n.Locale()).FieldWiFiAddress() }
+func FieldWiFiAddress() string {
+	return i18n.Say(func(l string) string { return In(l).FieldWiFiAddress() })
+}
 
 // FieldWiFiAddress says "Wi-Fi address"
 // in the language of msgs.
@@ -2189,7 +2581,9 @@ func (msgs Messages) FieldWiFiAddress() string {
 
 // FieldBluetoothAddress says "Bluetooth address"
 // in the language the app shows.
-func FieldBluetoothAddress() string { return In(i18n.Locale()).FieldBluetoothAddress() }
+func FieldBluetoothAddress() string {
+	return i18n.Say(func(l string) string { return In(l).FieldBluetoothAddress() })
+}
 
 // FieldBluetoothAddress says "Bluetooth address"
 // in the language of msgs.
@@ -2199,7 +2593,9 @@ func (msgs Messages) FieldBluetoothAddress() string {
 
 // SectionSystem says "System"
 // in the language the app shows.
-func SectionSystem() string { return In(i18n.Locale()).SectionSystem() }
+func SectionSystem() string {
+	return i18n.Say(func(l string) string { return In(l).SectionSystem() })
+}
 
 // SectionSystem says "System"
 // in the language of msgs.
@@ -2209,7 +2605,9 @@ func (msgs Messages) SectionSystem() string {
 
 // FieldIOSVersion says "iOS version"
 // in the language the app shows.
-func FieldIOSVersion() string { return In(i18n.Locale()).FieldIOSVersion() }
+func FieldIOSVersion() string {
+	return i18n.Say(func(l string) string { return In(l).FieldIOSVersion() })
+}
 
 // FieldIOSVersion says "iOS version"
 // in the language of msgs.
@@ -2219,7 +2617,9 @@ func (msgs Messages) FieldIOSVersion() string {
 
 // FieldBasebandVersion says "Baseband version"
 // in the language the app shows.
-func FieldBasebandVersion() string { return In(i18n.Locale()).FieldBasebandVersion() }
+func FieldBasebandVersion() string {
+	return i18n.Say(func(l string) string { return In(l).FieldBasebandVersion() })
+}
 
 // FieldBasebandVersion says "Baseband version"
 // in the language of msgs.
@@ -2229,7 +2629,9 @@ func (msgs Messages) FieldBasebandVersion() string {
 
 // FieldIBootVersion says "iBoot version"
 // in the language the app shows.
-func FieldIBootVersion() string { return In(i18n.Locale()).FieldIBootVersion() }
+func FieldIBootVersion() string {
+	return i18n.Say(func(l string) string { return In(l).FieldIBootVersion() })
+}
 
 // FieldIBootVersion says "iBoot version"
 // in the language of msgs.
@@ -2239,7 +2641,9 @@ func (msgs Messages) FieldIBootVersion() string {
 
 // FieldPasscode says "Passcode"
 // in the language the app shows.
-func FieldPasscode() string { return In(i18n.Locale()).FieldPasscode() }
+func FieldPasscode() string {
+	return i18n.Say(func(l string) string { return In(l).FieldPasscode() })
+}
 
 // FieldPasscode says "Passcode"
 // in the language of msgs.
@@ -2249,7 +2653,9 @@ func (msgs Messages) FieldPasscode() string {
 
 // FieldEncryptedBackups says "Encrypted backups"
 // in the language the app shows.
-func FieldEncryptedBackups() string { return In(i18n.Locale()).FieldEncryptedBackups() }
+func FieldEncryptedBackups() string {
+	return i18n.Say(func(l string) string { return In(l).FieldEncryptedBackups() })
+}
 
 // FieldEncryptedBackups says "Encrypted backups"
 // in the language of msgs.
@@ -2259,7 +2665,9 @@ func (msgs Messages) FieldEncryptedBackups() string {
 
 // FieldLanguage says "Language"
 // in the language the app shows.
-func FieldLanguage() string { return In(i18n.Locale()).FieldLanguage() }
+func FieldLanguage() string {
+	return i18n.Say(func(l string) string { return In(l).FieldLanguage() })
+}
 
 // FieldLanguage says "Language"
 // in the language of msgs.
@@ -2269,7 +2677,9 @@ func (msgs Messages) FieldLanguage() string {
 
 // FieldLocale says "Region"
 // in the language the app shows.
-func FieldLocale() string { return In(i18n.Locale()).FieldLocale() }
+func FieldLocale() string {
+	return i18n.Say(func(l string) string { return In(l).FieldLocale() })
+}
 
 // FieldLocale says "Region"
 // in the language of msgs.
@@ -2279,7 +2689,9 @@ func (msgs Messages) FieldLocale() string {
 
 // FieldTimeZone says "Time zone"
 // in the language the app shows.
-func FieldTimeZone() string { return In(i18n.Locale()).FieldTimeZone() }
+func FieldTimeZone() string {
+	return i18n.Say(func(l string) string { return In(l).FieldTimeZone() })
+}
 
 // FieldTimeZone says "Time zone"
 // in the language of msgs.
@@ -2289,7 +2701,9 @@ func (msgs Messages) FieldTimeZone() string {
 
 // FieldSIMStatus says "SIM status"
 // in the language the app shows.
-func FieldSIMStatus() string { return In(i18n.Locale()).FieldSIMStatus() }
+func FieldSIMStatus() string {
+	return i18n.Say(func(l string) string { return In(l).FieldSIMStatus() })
+}
 
 // FieldSIMStatus says "SIM status"
 // in the language of msgs.
@@ -2299,7 +2713,9 @@ func (msgs Messages) FieldSIMStatus() string {
 
 // SectionParts says "Part serial numbers (current)"
 // in the language the app shows.
-func SectionParts() string { return In(i18n.Locale()).SectionParts() }
+func SectionParts() string {
+	return i18n.Say(func(l string) string { return In(l).SectionParts() })
+}
 
 // SectionParts says "Part serial numbers (current)"
 // in the language of msgs.
@@ -2309,7 +2725,9 @@ func (msgs Messages) SectionParts() string {
 
 // FieldNote says "Note"
 // in the language the app shows.
-func FieldNote() string { return In(i18n.Locale()).FieldNote() }
+func FieldNote() string {
+	return i18n.Say(func(l string) string { return In(l).FieldNote() })
+}
 
 // FieldNote says "Note"
 // in the language of msgs.
@@ -2319,7 +2737,9 @@ func (msgs Messages) FieldNote() string {
 
 // PartsNote says "The serial numbers the parts report now. Where the factory configuration could be read, the checks compare them with …"
 // in the language the app shows.
-func PartsNote() string { return In(i18n.Locale()).PartsNote() }
+func PartsNote() string {
+	return i18n.Say(func(l string) string { return In(l).PartsNote() })
+}
 
 // PartsNote says "The serial numbers the parts report now. Where the factory configuration could be read, the checks compare them with …"
 // in the language of msgs.
@@ -2329,7 +2749,9 @@ func (msgs Messages) PartsNote() string {
 
 // PartBackWide says "Rear wide camera"
 // in the language the app shows.
-func PartBackWide() string { return In(i18n.Locale()).PartBackWide() }
+func PartBackWide() string {
+	return i18n.Say(func(l string) string { return In(l).PartBackWide() })
+}
 
 // PartBackWide says "Rear wide camera"
 // in the language of msgs.
@@ -2339,7 +2761,9 @@ func (msgs Messages) PartBackWide() string {
 
 // PartBackTele says "Rear telephoto camera"
 // in the language the app shows.
-func PartBackTele() string { return In(i18n.Locale()).PartBackTele() }
+func PartBackTele() string {
+	return i18n.Say(func(l string) string { return In(l).PartBackTele() })
+}
 
 // PartBackTele says "Rear telephoto camera"
 // in the language of msgs.
@@ -2349,7 +2773,9 @@ func (msgs Messages) PartBackTele() string {
 
 // PartBackUltraWide says "Rear ultra wide camera"
 // in the language the app shows.
-func PartBackUltraWide() string { return In(i18n.Locale()).PartBackUltraWide() }
+func PartBackUltraWide() string {
+	return i18n.Say(func(l string) string { return In(l).PartBackUltraWide() })
+}
 
 // PartBackUltraWide says "Rear ultra wide camera"
 // in the language of msgs.
@@ -2359,7 +2785,9 @@ func (msgs Messages) PartBackUltraWide() string {
 
 // PartFront says "Front camera"
 // in the language the app shows.
-func PartFront() string { return In(i18n.Locale()).PartFront() }
+func PartFront() string {
+	return i18n.Say(func(l string) string { return In(l).PartFront() })
+}
 
 // PartFront says "Front camera"
 // in the language of msgs.
@@ -2369,7 +2797,9 @@ func (msgs Messages) PartFront() string {
 
 // PartFaceIDCamera says "Face ID infrared camera"
 // in the language the app shows.
-func PartFaceIDCamera() string { return In(i18n.Locale()).PartFaceIDCamera() }
+func PartFaceIDCamera() string {
+	return i18n.Say(func(l string) string { return In(l).PartFaceIDCamera() })
+}
 
 // PartFaceIDCamera says "Face ID infrared camera"
 // in the language of msgs.
@@ -2379,7 +2809,9 @@ func (msgs Messages) PartFaceIDCamera() string {
 
 // PartFaceIDProjector says "Face ID dot projector"
 // in the language the app shows.
-func PartFaceIDProjector() string { return In(i18n.Locale()).PartFaceIDProjector() }
+func PartFaceIDProjector() string {
+	return i18n.Say(func(l string) string { return In(l).PartFaceIDProjector() })
+}
 
 // PartFaceIDProjector says "Face ID dot projector"
 // in the language of msgs.
@@ -2389,7 +2821,9 @@ func (msgs Messages) PartFaceIDProjector() string {
 
 // PartCoverGlass says "Cover glass"
 // in the language the app shows.
-func PartCoverGlass() string { return In(i18n.Locale()).PartCoverGlass() }
+func PartCoverGlass() string {
+	return i18n.Say(func(l string) string { return In(l).PartCoverGlass() })
+}
 
 // PartCoverGlass says "Cover glass"
 // in the language of msgs.
@@ -2399,7 +2833,9 @@ func (msgs Messages) PartCoverGlass() string {
 
 // PartPanel says "Display panel record"
 // in the language the app shows.
-func PartPanel() string { return In(i18n.Locale()).PartPanel() }
+func PartPanel() string {
+	return i18n.Say(func(l string) string { return In(l).PartPanel() })
+}
 
 // PartPanel says "Display panel record"
 // in the language of msgs.
@@ -2409,7 +2845,9 @@ func (msgs Messages) PartPanel() string {
 
 // PartAmbientLight says "Ambient light sensor"
 // in the language the app shows.
-func PartAmbientLight() string { return In(i18n.Locale()).PartAmbientLight() }
+func PartAmbientLight() string {
+	return i18n.Say(func(l string) string { return In(l).PartAmbientLight() })
+}
 
 // PartAmbientLight says "Ambient light sensor"
 // in the language of msgs.
@@ -2419,7 +2857,9 @@ func (msgs Messages) PartAmbientLight() string {
 
 // PartBackGlass says "Back glass (compass)"
 // in the language the app shows.
-func PartBackGlass() string { return In(i18n.Locale()).PartBackGlass() }
+func PartBackGlass() string {
+	return i18n.Say(func(l string) string { return In(l).PartBackGlass() })
+}
 
 // PartBackGlass says "Back glass (compass)"
 // in the language of msgs.
@@ -2429,7 +2869,9 @@ func (msgs Messages) PartBackGlass() string {
 
 // PartTouch says "Touch module ID"
 // in the language the app shows.
-func PartTouch() string { return In(i18n.Locale()).PartTouch() }
+func PartTouch() string {
+	return i18n.Say(func(l string) string { return In(l).PartTouch() })
+}
 
 // PartTouch says "Touch module ID"
 // in the language of msgs.
@@ -2439,7 +2881,9 @@ func (msgs Messages) PartTouch() string {
 
 // PartFingerprint says "Fingerprint sensor"
 // in the language the app shows.
-func PartFingerprint() string { return In(i18n.Locale()).PartFingerprint() }
+func PartFingerprint() string {
+	return i18n.Say(func(l string) string { return In(l).PartFingerprint() })
+}
 
 // PartFingerprint says "Fingerprint sensor"
 // in the language of msgs.
@@ -2449,7 +2893,9 @@ func (msgs Messages) PartFingerprint() string {
 
 // PartStorage says "Storage chip"
 // in the language the app shows.
-func PartStorage() string { return In(i18n.Locale()).PartStorage() }
+func PartStorage() string {
+	return i18n.Say(func(l string) string { return In(l).PartStorage() })
+}
 
 // PartStorage says "Storage chip"
 // in the language of msgs.
@@ -2459,7 +2905,9 @@ func (msgs Messages) PartStorage() string {
 
 // RawPlatform says "platform"
 // in the language the app shows.
-func RawPlatform() string { return In(i18n.Locale()).RawPlatform() }
+func RawPlatform() string {
+	return i18n.Say(func(l string) string { return In(l).RawPlatform() })
+}
 
 // RawPlatform says "platform"
 // in the language of msgs.
@@ -2469,7 +2917,9 @@ func (msgs Messages) RawPlatform() string {
 
 // RawBattery says "battery"
 // in the language the app shows.
-func RawBattery() string { return In(i18n.Locale()).RawBattery() }
+func RawBattery() string {
+	return i18n.Say(func(l string) string { return In(l).RawBattery() })
+}
 
 // RawBattery says "battery"
 // in the language of msgs.
@@ -2479,7 +2929,9 @@ func (msgs Messages) RawBattery() string {
 
 // RawPart says "part · {name}"
 // in the language the app shows.
-func RawPart(name string) string { return In(i18n.Locale()).RawPart(name) }
+func RawPart(name string) string {
+	return i18n.Say(func(l string) string { return In(l).RawPart(name) })
+}
 
 // RawPart says "part · {name}"
 // in the language of msgs.
@@ -2489,7 +2941,9 @@ func (msgs Messages) RawPart(name string) string {
 
 // RawAnalyticsBattery says "Analytics log · battery"
 // in the language the app shows.
-func RawAnalyticsBattery() string { return In(i18n.Locale()).RawAnalyticsBattery() }
+func RawAnalyticsBattery() string {
+	return i18n.Say(func(l string) string { return In(l).RawAnalyticsBattery() })
+}
 
 // RawAnalyticsBattery says "Analytics log · battery"
 // in the language of msgs.
@@ -2499,7 +2953,9 @@ func (msgs Messages) RawAnalyticsBattery() string {
 
 // RawAnalyticsSearch says "Analytics log · search"
 // in the language the app shows.
-func RawAnalyticsSearch() string { return In(i18n.Locale()).RawAnalyticsSearch() }
+func RawAnalyticsSearch() string {
+	return i18n.Say(func(l string) string { return In(l).RawAnalyticsSearch() })
+}
 
 // RawAnalyticsSearch says "Analytics log · search"
 // in the language of msgs.
@@ -2509,7 +2965,9 @@ func (msgs Messages) RawAnalyticsSearch() string {
 
 // RawFile says "(file)"
 // in the language the app shows.
-func RawFile() string { return In(i18n.Locale()).RawFile() }
+func RawFile() string {
+	return i18n.Say(func(l string) string { return In(l).RawFile() })
+}
 
 // RawFile says "(file)"
 // in the language of msgs.
@@ -2519,7 +2977,9 @@ func (msgs Messages) RawFile() string {
 
 // RawDate says "(date)"
 // in the language the app shows.
-func RawDate() string { return In(i18n.Locale()).RawDate() }
+func RawDate() string {
+	return i18n.Say(func(l string) string { return In(l).RawDate() })
+}
 
 // RawDate says "(date)"
 // in the language of msgs.
@@ -2529,7 +2989,9 @@ func (msgs Messages) RawDate() string {
 
 // RawResult says "(result)"
 // in the language the app shows.
-func RawResult() string { return In(i18n.Locale()).RawResult() }
+func RawResult() string {
+	return i18n.Say(func(l string) string { return In(l).RawResult() })
+}
 
 // RawResult says "(result)"
 // in the language of msgs.
@@ -2539,7 +3001,9 @@ func (msgs Messages) RawResult() string {
 
 // RawRead says "read"
 // in the language the app shows.
-func RawRead() string { return In(i18n.Locale()).RawRead() }
+func RawRead() string {
+	return i18n.Say(func(l string) string { return In(l).RawRead() })
+}
 
 // RawRead says "read"
 // in the language of msgs.
@@ -2549,7 +3013,9 @@ func (msgs Messages) RawRead() string {
 
 // RawDirectory says "directory {dir}"
 // in the language the app shows.
-func RawDirectory(dir string) string { return In(i18n.Locale()).RawDirectory(dir) }
+func RawDirectory(dir string) string {
+	return i18n.Say(func(l string) string { return In(l).RawDirectory(dir) })
+}
 
 // RawDirectory says "directory {dir}"
 // in the language of msgs.
@@ -2560,7 +3026,7 @@ func (msgs Messages) RawDirectory(dir string) string {
 // RawDirectoryEntries says "{count, plural, one {# entry} other {# entries}}: {names}"
 // in the language the app shows.
 func RawDirectoryEntries(count int, names string) string {
-	return In(i18n.Locale()).RawDirectoryEntries(count, names)
+	return i18n.Say(func(l string) string { return In(l).RawDirectoryEntries(count, names) })
 }
 
 // RawDirectoryEntries says "{count, plural, one {# entry} other {# entries}}: {names}"
@@ -2571,7 +3037,9 @@ func (msgs Messages) RawDirectoryEntries(count int, names string) string {
 
 // RawMCCloud says "MCInstall · cloud configuration"
 // in the language the app shows.
-func RawMCCloud() string { return In(i18n.Locale()).RawMCCloud() }
+func RawMCCloud() string {
+	return i18n.Say(func(l string) string { return In(l).RawMCCloud() })
+}
 
 // RawMCCloud says "MCInstall · cloud configuration"
 // in the language of msgs.
@@ -2581,7 +3049,9 @@ func (msgs Messages) RawMCCloud() string {
 
 // RawMCProfiles says "MCInstall · profiles"
 // in the language the app shows.
-func RawMCProfiles() string { return In(i18n.Locale()).RawMCProfiles() }
+func RawMCProfiles() string {
+	return i18n.Say(func(l string) string { return In(l).RawMCProfiles() })
+}
 
 // RawMCProfiles says "MCInstall · profiles"
 // in the language of msgs.
@@ -2591,7 +3061,9 @@ func (msgs Messages) RawMCProfiles() string {
 
 // StepConnecting says "Connecting to the device"
 // in the language the app shows.
-func StepConnecting() string { return In(i18n.Locale()).StepConnecting() }
+func StepConnecting() string {
+	return i18n.Say(func(l string) string { return In(l).StepConnecting() })
+}
 
 // StepConnecting says "Connecting to the device"
 // in the language of msgs.
@@ -2601,7 +3073,9 @@ func (msgs Messages) StepConnecting() string {
 
 // StepInspecting says "Inspecting"
 // in the language the app shows.
-func StepInspecting() string { return In(i18n.Locale()).StepInspecting() }
+func StepInspecting() string {
+	return i18n.Say(func(l string) string { return In(l).StepInspecting() })
+}
 
 // StepInspecting says "Inspecting"
 // in the language of msgs.
@@ -2611,7 +3085,9 @@ func (msgs Messages) StepInspecting() string {
 
 // StepDeviceInfo says "Reading the device information"
 // in the language the app shows.
-func StepDeviceInfo() string { return In(i18n.Locale()).StepDeviceInfo() }
+func StepDeviceInfo() string {
+	return i18n.Say(func(l string) string { return In(l).StepDeviceInfo() })
+}
 
 // StepDeviceInfo says "Reading the device information"
 // in the language of msgs.
@@ -2621,7 +3097,9 @@ func (msgs Messages) StepDeviceInfo() string {
 
 // StepDiagnostics says "Reading the battery and hardware diagnostics"
 // in the language the app shows.
-func StepDiagnostics() string { return In(i18n.Locale()).StepDiagnostics() }
+func StepDiagnostics() string {
+	return i18n.Say(func(l string) string { return In(l).StepDiagnostics() })
+}
 
 // StepDiagnostics says "Reading the battery and hardware diagnostics"
 // in the language of msgs.
@@ -2631,7 +3109,9 @@ func (msgs Messages) StepDiagnostics() string {
 
 // StepAnalytics says "Reading battery records from the analytics logs"
 // in the language the app shows.
-func StepAnalytics() string { return In(i18n.Locale()).StepAnalytics() }
+func StepAnalytics() string {
+	return i18n.Say(func(l string) string { return In(l).StepAnalytics() })
+}
 
 // StepAnalytics says "Reading battery records from the analytics logs"
 // in the language of msgs.
@@ -2641,7 +3121,9 @@ func (msgs Messages) StepAnalytics() string {
 
 // StepApps says "Checking the installed apps"
 // in the language the app shows.
-func StepApps() string { return In(i18n.Locale()).StepApps() }
+func StepApps() string {
+	return i18n.Say(func(l string) string { return In(l).StepApps() })
+}
 
 // StepApps says "Checking the installed apps"
 // in the language of msgs.
@@ -2651,7 +3133,9 @@ func (msgs Messages) StepApps() string {
 
 // StepJailbreak says "Checking for jailbreak services"
 // in the language the app shows.
-func StepJailbreak() string { return In(i18n.Locale()).StepJailbreak() }
+func StepJailbreak() string {
+	return i18n.Say(func(l string) string { return In(l).StepJailbreak() })
+}
 
 // StepJailbreak says "Checking for jailbreak services"
 // in the language of msgs.
@@ -2661,7 +3145,9 @@ func (msgs Messages) StepJailbreak() string {
 
 // StepProfiles says "Checking profiles and device management"
 // in the language the app shows.
-func StepProfiles() string { return In(i18n.Locale()).StepProfiles() }
+func StepProfiles() string {
+	return i18n.Say(func(l string) string { return In(l).StepProfiles() })
+}
 
 // StepProfiles says "Checking profiles and device management"
 // in the language of msgs.
@@ -2671,7 +3157,9 @@ func (msgs Messages) StepProfiles() string {
 
 // StepReadDomain says "Reading {domain}"
 // in the language the app shows.
-func StepReadDomain(domain string) string { return In(i18n.Locale()).StepReadDomain(domain) }
+func StepReadDomain(domain string) string {
+	return i18n.Say(func(l string) string { return In(l).StepReadDomain(domain) })
+}
 
 // StepReadDomain says "Reading {domain}"
 // in the language of msgs.
@@ -2681,7 +3169,9 @@ func (msgs Messages) StepReadDomain(domain string) string {
 
 // StepReadBattery says "Reading the battery"
 // in the language the app shows.
-func StepReadBattery() string { return In(i18n.Locale()).StepReadBattery() }
+func StepReadBattery() string {
+	return i18n.Say(func(l string) string { return In(l).StepReadBattery() })
+}
 
 // StepReadBattery says "Reading the battery"
 // in the language of msgs.
@@ -2691,7 +3181,9 @@ func (msgs Messages) StepReadBattery() string {
 
 // StepStartDiagnostics says "Starting the diagnostics service"
 // in the language the app shows.
-func StepStartDiagnostics() string { return In(i18n.Locale()).StepStartDiagnostics() }
+func StepStartDiagnostics() string {
+	return i18n.Say(func(l string) string { return In(l).StepStartDiagnostics() })
+}
 
 // StepStartDiagnostics says "Starting the diagnostics service"
 // in the language of msgs.
@@ -2701,7 +3193,9 @@ func (msgs Messages) StepStartDiagnostics() string {
 
 // StepReadApps says "Reading the app list"
 // in the language the app shows.
-func StepReadApps() string { return In(i18n.Locale()).StepReadApps() }
+func StepReadApps() string {
+	return i18n.Say(func(l string) string { return In(l).StepReadApps() })
+}
 
 // StepReadApps says "Reading the app list"
 // in the language of msgs.
@@ -2711,7 +3205,9 @@ func (msgs Messages) StepReadApps() string {
 
 // StepReadProfiles says "Reading the profiles"
 // in the language the app shows.
-func StepReadProfiles() string { return In(i18n.Locale()).StepReadProfiles() }
+func StepReadProfiles() string {
+	return i18n.Say(func(l string) string { return In(l).StepReadProfiles() })
+}
 
 // StepReadProfiles says "Reading the profiles"
 // in the language of msgs.
@@ -2721,7 +3217,9 @@ func (msgs Messages) StepReadProfiles() string {
 
 // StepReconnect says "Opening a new session"
 // in the language the app shows.
-func StepReconnect() string { return In(i18n.Locale()).StepReconnect() }
+func StepReconnect() string {
+	return i18n.Say(func(l string) string { return In(l).StepReconnect() })
+}
 
 // StepReconnect says "Opening a new session"
 // in the language of msgs.
@@ -2731,7 +3229,9 @@ func (msgs Messages) StepReconnect() string {
 
 // StepFailed says "{step} failed: {error}"
 // in the language the app shows.
-func StepFailed(step string, error string) string { return In(i18n.Locale()).StepFailed(step, error) }
+func StepFailed(step string, error string) string {
+	return i18n.Say(func(l string) string { return In(l).StepFailed(step, error) })
+}
 
 // StepFailed says "{step} failed: {error}"
 // in the language of msgs.
@@ -2741,7 +3241,9 @@ func (msgs Messages) StepFailed(step string, error string) string {
 
 // ErrorNoUsbmuxd says "Cannot reach usbmuxd: install iTunes or Apple Devices (Windows), or start usbmuxd (Linux)"
 // in the language the app shows.
-func ErrorNoUsbmuxd() string { return In(i18n.Locale()).ErrorNoUsbmuxd() }
+func ErrorNoUsbmuxd() string {
+	return i18n.Say(func(l string) string { return In(l).ErrorNoUsbmuxd() })
+}
 
 // ErrorNoUsbmuxd says "Cannot reach usbmuxd: install iTunes or Apple Devices (Windows), or start usbmuxd (Linux)"
 // in the language of msgs.
@@ -2751,7 +3253,9 @@ func (msgs Messages) ErrorNoUsbmuxd() string {
 
 // ErrorPairingPending says "Tap “Trust” on the iPhone and enter its passcode"
 // in the language the app shows.
-func ErrorPairingPending() string { return In(i18n.Locale()).ErrorPairingPending() }
+func ErrorPairingPending() string {
+	return i18n.Say(func(l string) string { return In(l).ErrorPairingPending() })
+}
 
 // ErrorPairingPending says "Tap “Trust” on the iPhone and enter its passcode"
 // in the language of msgs.
@@ -2761,7 +3265,9 @@ func (msgs Messages) ErrorPairingPending() string {
 
 // ErrorPasswordLocked says "Unlock the iPhone's screen first to pair it"
 // in the language the app shows.
-func ErrorPasswordLocked() string { return In(i18n.Locale()).ErrorPasswordLocked() }
+func ErrorPasswordLocked() string {
+	return i18n.Say(func(l string) string { return In(l).ErrorPasswordLocked() })
+}
 
 // ErrorPasswordLocked says "Unlock the iPhone's screen first to pair it"
 // in the language of msgs.
@@ -2771,7 +3277,9 @@ func (msgs Messages) ErrorPasswordLocked() string {
 
 // ErrorUserDenied says "“Don't Trust” was chosen on the iPhone"
 // in the language the app shows.
-func ErrorUserDenied() string { return In(i18n.Locale()).ErrorUserDenied() }
+func ErrorUserDenied() string {
+	return i18n.Say(func(l string) string { return In(l).ErrorUserDenied() })
+}
 
 // ErrorUserDenied says "“Don't Trust” was chosen on the iPhone"
 // in the language of msgs.
@@ -2781,7 +3289,9 @@ func (msgs Messages) ErrorUserDenied() string {
 
 // ErrorNoDevice says "No device found; connect an iPhone with a cable"
 // in the language the app shows.
-func ErrorNoDevice() string { return In(i18n.Locale()).ErrorNoDevice() }
+func ErrorNoDevice() string {
+	return i18n.Say(func(l string) string { return In(l).ErrorNoDevice() })
+}
 
 // ErrorNoDevice says "No device found; connect an iPhone with a cable"
 // in the language of msgs.
@@ -2791,7 +3301,9 @@ func (msgs Messages) ErrorNoDevice() string {
 
 // ReportTitle says "iPhone Inspection Report · iDevLoupe"
 // in the language the app shows.
-func ReportTitle() string { return In(i18n.Locale()).ReportTitle() }
+func ReportTitle() string {
+	return i18n.Say(func(l string) string { return In(l).ReportTitle() })
+}
 
 // ReportTitle says "iPhone Inspection Report · iDevLoupe"
 // in the language of msgs.
@@ -2801,7 +3313,9 @@ func (msgs Messages) ReportTitle() string {
 
 // ReportTime says "Inspected: {time}"
 // in the language the app shows.
-func ReportTime(time_ string) string { return In(i18n.Locale()).ReportTime(time_) }
+func ReportTime(time_ string) string {
+	return i18n.Say(func(l string) string { return In(l).ReportTime(time_) })
+}
 
 // ReportTime says "Inspected: {time}"
 // in the language of msgs.
@@ -2812,7 +3326,7 @@ func (msgs Messages) ReportTime(time_ string) string {
 // ReportSerial says "Serial number: {serial}   iOS {ios}"
 // in the language the app shows.
 func ReportSerial(serial string, ios string) string {
-	return In(i18n.Locale()).ReportSerial(serial, ios)
+	return i18n.Say(func(l string) string { return In(l).ReportSerial(serial, ios) })
 }
 
 // ReportSerial says "Serial number: {serial}   iOS {ios}"
@@ -2824,7 +3338,7 @@ func (msgs Messages) ReportSerial(serial string, ios string) string {
 // ReportVerdict says "Verdict: {verdict} ({counts})"
 // in the language the app shows.
 func ReportVerdict(verdict string, counts string) string {
-	return In(i18n.Locale()).ReportVerdict(verdict, counts)
+	return i18n.Say(func(l string) string { return In(l).ReportVerdict(verdict, counts) })
 }
 
 // ReportVerdict says "Verdict: {verdict} ({counts})"
@@ -2835,7 +3349,9 @@ func (msgs Messages) ReportVerdict(verdict string, counts string) string {
 
 // ReportIssues says "Main issues: {issues}"
 // in the language the app shows.
-func ReportIssues(issues string) string { return In(i18n.Locale()).ReportIssues(issues) }
+func ReportIssues(issues string) string {
+	return i18n.Say(func(l string) string { return In(l).ReportIssues(issues) })
+}
 
 // ReportIssues says "Main issues: {issues}"
 // in the language of msgs.
@@ -2845,7 +3361,9 @@ func (msgs Messages) ReportIssues(issues string) string {
 
 // ReportHeading says "[{title}]"
 // in the language the app shows.
-func ReportHeading(title string) string { return In(i18n.Locale()).ReportHeading(title) }
+func ReportHeading(title string) string {
+	return i18n.Say(func(l string) string { return In(l).ReportHeading(title) })
+}
 
 // ReportHeading says "[{title}]"
 // in the language of msgs.
@@ -2855,7 +3373,9 @@ func (msgs Messages) ReportHeading(title string) string {
 
 // SectionBatteryDetails says "Battery details"
 // in the language the app shows.
-func SectionBatteryDetails() string { return In(i18n.Locale()).SectionBatteryDetails() }
+func SectionBatteryDetails() string {
+	return i18n.Say(func(l string) string { return In(l).SectionBatteryDetails() })
+}
 
 // SectionBatteryDetails says "Battery details"
 // in the language of msgs.
@@ -2865,7 +3385,9 @@ func (msgs Messages) SectionBatteryDetails() string {
 
 // FieldDesignCapacity says "Design capacity"
 // in the language the app shows.
-func FieldDesignCapacity() string { return In(i18n.Locale()).FieldDesignCapacity() }
+func FieldDesignCapacity() string {
+	return i18n.Say(func(l string) string { return In(l).FieldDesignCapacity() })
+}
 
 // FieldDesignCapacity says "Design capacity"
 // in the language of msgs.
@@ -2875,7 +3397,9 @@ func (msgs Messages) FieldDesignCapacity() string {
 
 // FieldFullChargeCapacity says "Full charge capacity"
 // in the language the app shows.
-func FieldFullChargeCapacity() string { return In(i18n.Locale()).FieldFullChargeCapacity() }
+func FieldFullChargeCapacity() string {
+	return i18n.Say(func(l string) string { return In(l).FieldFullChargeCapacity() })
+}
 
 // FieldFullChargeCapacity says "Full charge capacity"
 // in the language of msgs.
@@ -2885,7 +3409,9 @@ func (msgs Messages) FieldFullChargeCapacity() string {
 
 // FieldChargeLevel says "Charge level"
 // in the language the app shows.
-func FieldChargeLevel() string { return In(i18n.Locale()).FieldChargeLevel() }
+func FieldChargeLevel() string {
+	return i18n.Say(func(l string) string { return In(l).FieldChargeLevel() })
+}
 
 // FieldChargeLevel says "Charge level"
 // in the language of msgs.
@@ -2895,7 +3421,9 @@ func (msgs Messages) FieldChargeLevel() string {
 
 // FieldResistance says "Resistance metric"
 // in the language the app shows.
-func FieldResistance() string { return In(i18n.Locale()).FieldResistance() }
+func FieldResistance() string {
+	return i18n.Say(func(l string) string { return In(l).FieldResistance() })
+}
 
 // FieldResistance says "Resistance metric"
 // in the language of msgs.
@@ -2905,7 +3433,9 @@ func (msgs Messages) FieldResistance() string {
 
 // ResistanceValue says "{value, number, ::group-off} (BatteryHealthMetric; higher means more resistance)"
 // in the language the app shows.
-func ResistanceValue(value int) string { return In(i18n.Locale()).ResistanceValue(value) }
+func ResistanceValue(value int) string {
+	return i18n.Say(func(l string) string { return In(l).ResistanceValue(value) })
+}
 
 // ResistanceValue says "{value, number, ::group-off} (BatteryHealthMetric; higher means more resistance)"
 // in the language of msgs.
@@ -2915,7 +3445,9 @@ func (msgs Messages) ResistanceValue(value int) string {
 
 // FieldVoltage says "Voltage"
 // in the language the app shows.
-func FieldVoltage() string { return In(i18n.Locale()).FieldVoltage() }
+func FieldVoltage() string {
+	return i18n.Say(func(l string) string { return In(l).FieldVoltage() })
+}
 
 // FieldVoltage says "Voltage"
 // in the language of msgs.
@@ -2925,7 +3457,9 @@ func (msgs Messages) FieldVoltage() string {
 
 // FieldBatterySerial says "Battery serial number"
 // in the language the app shows.
-func FieldBatterySerial() string { return In(i18n.Locale()).FieldBatterySerial() }
+func FieldBatterySerial() string {
+	return i18n.Say(func(l string) string { return In(l).FieldBatterySerial() })
+}
 
 // FieldBatterySerial says "Battery serial number"
 // in the language of msgs.
@@ -2935,7 +3469,9 @@ func (msgs Messages) FieldBatterySerial() string {
 
 // SectionManual says "Check by hand"
 // in the language the app shows.
-func SectionManual() string { return In(i18n.Locale()).SectionManual() }
+func SectionManual() string {
+	return i18n.Say(func(l string) string { return In(l).SectionManual() })
+}
 
 // SectionManual says "Check by hand"
 // in the language of msgs.
@@ -2945,7 +3481,9 @@ func (msgs Messages) SectionManual() string {
 
 // SectionUnread says "Could not be read"
 // in the language the app shows.
-func SectionUnread() string { return In(i18n.Locale()).SectionUnread() }
+func SectionUnread() string {
+	return i18n.Say(func(l string) string { return In(l).SectionUnread() })
+}
 
 // SectionUnread says "Could not be read"
 // in the language of msgs.
@@ -2955,7 +3493,9 @@ func (msgs Messages) SectionUnread() string {
 
 // SidebarDevices says "Connected devices"
 // in the language the app shows.
-func SidebarDevices() string { return In(i18n.Locale()).SidebarDevices() }
+func SidebarDevices() string {
+	return i18n.Say(func(l string) string { return In(l).SidebarDevices() })
+}
 
 // SidebarDevices says "Connected devices"
 // in the language of msgs.
@@ -2965,7 +3505,9 @@ func (msgs Messages) SidebarDevices() string {
 
 // SidebarNoDevice says "No device found"
 // in the language the app shows.
-func SidebarNoDevice() string { return In(i18n.Locale()).SidebarNoDevice() }
+func SidebarNoDevice() string {
+	return i18n.Say(func(l string) string { return In(l).SidebarNoDevice() })
+}
 
 // SidebarNoDevice says "No device found"
 // in the language of msgs.
@@ -2975,7 +3517,9 @@ func (msgs Messages) SidebarNoDevice() string {
 
 // SidebarNoDeviceHint says "Connect an iPhone with a cable and it shows up here"
 // in the language the app shows.
-func SidebarNoDeviceHint() string { return In(i18n.Locale()).SidebarNoDeviceHint() }
+func SidebarNoDeviceHint() string {
+	return i18n.Say(func(l string) string { return In(l).SidebarNoDeviceHint() })
+}
 
 // SidebarNoDeviceHint says "Connect an iPhone with a cable and it shows up here"
 // in the language of msgs.
@@ -2985,7 +3529,9 @@ func (msgs Messages) SidebarNoDeviceHint() string {
 
 // SidebarNoUsbmuxd says "Cannot reach usbmuxd"
 // in the language the app shows.
-func SidebarNoUsbmuxd() string { return In(i18n.Locale()).SidebarNoUsbmuxd() }
+func SidebarNoUsbmuxd() string {
+	return i18n.Say(func(l string) string { return In(l).SidebarNoUsbmuxd() })
+}
 
 // SidebarNoUsbmuxd says "Cannot reach usbmuxd"
 // in the language of msgs.
@@ -2995,7 +3541,9 @@ func (msgs Messages) SidebarNoUsbmuxd() string {
 
 // SidebarPrivacy says "Everything runs on this computer; nothing is uploaded"
 // in the language the app shows.
-func SidebarPrivacy() string { return In(i18n.Locale()).SidebarPrivacy() }
+func SidebarPrivacy() string {
+	return i18n.Say(func(l string) string { return In(l).SidebarPrivacy() })
+}
 
 // SidebarPrivacy says "Everything runs on this computer; nothing is uploaded"
 // in the language of msgs.
@@ -3005,7 +3553,9 @@ func (msgs Messages) SidebarPrivacy() string {
 
 // PairingTitle says "Waiting for trust"
 // in the language the app shows.
-func PairingTitle() string { return In(i18n.Locale()).PairingTitle() }
+func PairingTitle() string {
+	return i18n.Say(func(l string) string { return In(l).PairingTitle() })
+}
 
 // PairingTitle says "Waiting for trust"
 // in the language of msgs.
@@ -3015,7 +3565,9 @@ func (msgs Messages) PairingTitle() string {
 
 // PairingHint says "Unlock the iPhone and choose “Trust” when it asks “Trust This Computer?”"
 // in the language the app shows.
-func PairingHint() string { return In(i18n.Locale()).PairingHint() }
+func PairingHint() string {
+	return i18n.Say(func(l string) string { return In(l).PairingHint() })
+}
 
 // PairingHint says "Unlock the iPhone and choose “Trust” when it asks “Trust This Computer?”"
 // in the language of msgs.
@@ -3025,7 +3577,9 @@ func (msgs Messages) PairingHint() string {
 
 // ErrorTitle says "Inspection not finished"
 // in the language the app shows.
-func ErrorTitle() string { return In(i18n.Locale()).ErrorTitle() }
+func ErrorTitle() string {
+	return i18n.Say(func(l string) string { return In(l).ErrorTitle() })
+}
 
 // ErrorTitle says "Inspection not finished"
 // in the language of msgs.
@@ -3035,7 +3589,9 @@ func (msgs Messages) ErrorTitle() string {
 
 // Retry says "Retry"
 // in the language the app shows.
-func Retry() string { return In(i18n.Locale()).Retry() }
+func Retry() string {
+	return i18n.Say(func(l string) string { return In(l).Retry() })
+}
 
 // Retry says "Retry"
 // in the language of msgs.
@@ -3045,7 +3601,9 @@ func (msgs Messages) Retry() string {
 
 // EmptyTitle says "Connect an iPhone"
 // in the language the app shows.
-func EmptyTitle() string { return In(i18n.Locale()).EmptyTitle() }
+func EmptyTitle() string {
+	return i18n.Say(func(l string) string { return In(l).EmptyTitle() })
+}
 
 // EmptyTitle says "Connect an iPhone"
 // in the language of msgs.
@@ -3055,7 +3613,9 @@ func (msgs Messages) EmptyTitle() string {
 
 // EmptySubtitle says "Shows the information the device reports once it is connected; Inspect checks its hardware, system and security item …"
 // in the language the app shows.
-func EmptySubtitle() string { return In(i18n.Locale()).EmptySubtitle() }
+func EmptySubtitle() string {
+	return i18n.Say(func(l string) string { return In(l).EmptySubtitle() })
+}
 
 // EmptySubtitle says "Shows the information the device reports once it is connected; Inspect checks its hardware, system and security item …"
 // in the language of msgs.
@@ -3065,7 +3625,9 @@ func (msgs Messages) EmptySubtitle() string {
 
 // EmptyStepConnect says "Connect it to the computer with a cable"
 // in the language the app shows.
-func EmptyStepConnect() string { return In(i18n.Locale()).EmptyStepConnect() }
+func EmptyStepConnect() string {
+	return i18n.Say(func(l string) string { return In(l).EmptyStepConnect() })
+}
 
 // EmptyStepConnect says "Connect it to the computer with a cable"
 // in the language of msgs.
@@ -3075,7 +3637,9 @@ func (msgs Messages) EmptyStepConnect() string {
 
 // EmptyStepTrust says "Unlock it and tap “Trust”"
 // in the language the app shows.
-func EmptyStepTrust() string { return In(i18n.Locale()).EmptyStepTrust() }
+func EmptyStepTrust() string {
+	return i18n.Say(func(l string) string { return In(l).EmptyStepTrust() })
+}
 
 // EmptyStepTrust says "Unlock it and tap “Trust”"
 // in the language of msgs.
@@ -3085,7 +3649,9 @@ func (msgs Messages) EmptyStepTrust() string {
 
 // EmptyStepDone says "Review its information, then inspect it"
 // in the language the app shows.
-func EmptyStepDone() string { return In(i18n.Locale()).EmptyStepDone() }
+func EmptyStepDone() string {
+	return i18n.Say(func(l string) string { return In(l).EmptyStepDone() })
+}
 
 // EmptyStepDone says "Review its information, then inspect it"
 // in the language of msgs.
@@ -3095,7 +3661,9 @@ func (msgs Messages) EmptyStepDone() string {
 
 // ActionInspectAgain says "Inspect again"
 // in the language the app shows.
-func ActionInspectAgain() string { return In(i18n.Locale()).ActionInspectAgain() }
+func ActionInspectAgain() string {
+	return i18n.Say(func(l string) string { return In(l).ActionInspectAgain() })
+}
 
 // ActionInspectAgain says "Inspect again"
 // in the language of msgs.
@@ -3105,7 +3673,9 @@ func (msgs Messages) ActionInspectAgain() string {
 
 // ActionCopy says "Copy"
 // in the language the app shows.
-func ActionCopy() string { return In(i18n.Locale()).ActionCopy() }
+func ActionCopy() string {
+	return i18n.Say(func(l string) string { return In(l).ActionCopy() })
+}
 
 // ActionCopy says "Copy"
 // in the language of msgs.
@@ -3115,7 +3685,9 @@ func (msgs Messages) ActionCopy() string {
 
 // ActionExport says "Export report"
 // in the language the app shows.
-func ActionExport() string { return In(i18n.Locale()).ActionExport() }
+func ActionExport() string {
+	return i18n.Say(func(l string) string { return In(l).ActionExport() })
+}
 
 // ActionExport says "Export report"
 // in the language of msgs.
@@ -3126,7 +3698,7 @@ func (msgs Messages) ActionExport() string {
 // StatusCount says "{status} {count, number, ::group-off}"
 // in the language the app shows.
 func StatusCount(status string, count int) string {
-	return In(i18n.Locale()).StatusCount(status, count)
+	return i18n.Say(func(l string) string { return In(l).StatusCount(status, count) })
 }
 
 // StatusCount says "{status} {count, number, ::group-off}"
@@ -3137,7 +3709,9 @@ func (msgs Messages) StatusCount(status string, count int) string {
 
 // IssuesTotal says "{count, number, ::group-off} in all"
 // in the language the app shows.
-func IssuesTotal(count int) string { return In(i18n.Locale()).IssuesTotal(count) }
+func IssuesTotal(count int) string {
+	return i18n.Say(func(l string) string { return In(l).IssuesTotal(count) })
+}
 
 // IssuesTotal says "{count, number, ::group-off} in all"
 // in the language of msgs.
@@ -3147,7 +3721,9 @@ func (msgs Messages) IssuesTotal(count int) string {
 
 // ManualHint says "Software cannot judge these reliably; check them on the phone"
 // in the language the app shows.
-func ManualHint() string { return In(i18n.Locale()).ManualHint() }
+func ManualHint() string {
+	return i18n.Say(func(l string) string { return In(l).ManualHint() })
+}
 
 // ManualHint says "Software cannot judge these reliably; check them on the phone"
 // in the language of msgs.
@@ -3157,7 +3733,9 @@ func (msgs Messages) ManualHint() string {
 
 // ErrorsTitle says "Items that could not be read"
 // in the language the app shows.
-func ErrorsTitle() string { return In(i18n.Locale()).ErrorsTitle() }
+func ErrorsTitle() string {
+	return i18n.Say(func(l string) string { return In(l).ErrorsTitle() })
+}
 
 // ErrorsTitle says "Items that could not be read"
 // in the language of msgs.
@@ -3167,7 +3745,9 @@ func (msgs Messages) ErrorsTitle() string {
 
 // StatTemperature says "Temperature"
 // in the language the app shows.
-func StatTemperature() string { return In(i18n.Locale()).StatTemperature() }
+func StatTemperature() string {
+	return i18n.Say(func(l string) string { return In(l).StatTemperature() })
+}
 
 // StatTemperature says "Temperature"
 // in the language of msgs.
@@ -3177,7 +3757,9 @@ func (msgs Messages) StatTemperature() string {
 
 // StatCurrent says "Current"
 // in the language the app shows.
-func StatCurrent() string { return In(i18n.Locale()).StatCurrent() }
+func StatCurrent() string {
+	return i18n.Say(func(l string) string { return In(l).StatCurrent() })
+}
 
 // StatCurrent says "Current"
 // in the language of msgs.
@@ -3187,7 +3769,9 @@ func (msgs Messages) StatCurrent() string {
 
 // StatCharging says "Charging"
 // in the language the app shows.
-func StatCharging() string { return In(i18n.Locale()).StatCharging() }
+func StatCharging() string {
+	return i18n.Say(func(l string) string { return In(l).StatCharging() })
+}
 
 // StatCharging says "Charging"
 // in the language of msgs.
@@ -3197,7 +3781,9 @@ func (msgs Messages) StatCharging() string {
 
 // ChargingNot says "Not charging"
 // in the language the app shows.
-func ChargingNot() string { return In(i18n.Locale()).ChargingNot() }
+func ChargingNot() string {
+	return i18n.Say(func(l string) string { return In(l).ChargingNot() })
+}
 
 // ChargingNot says "Not charging"
 // in the language of msgs.
@@ -3207,7 +3793,9 @@ func (msgs Messages) ChargingNot() string {
 
 // ChargingNow says "Charging"
 // in the language the app shows.
-func ChargingNow() string { return In(i18n.Locale()).ChargingNow() }
+func ChargingNow() string {
+	return i18n.Say(func(l string) string { return In(l).ChargingNow() })
+}
 
 // ChargingNow says "Charging"
 // in the language of msgs.
@@ -3217,7 +3805,9 @@ func (msgs Messages) ChargingNow() string {
 
 // ChargingPluggedIn says "Plugged in"
 // in the language the app shows.
-func ChargingPluggedIn() string { return In(i18n.Locale()).ChargingPluggedIn() }
+func ChargingPluggedIn() string {
+	return i18n.Say(func(l string) string { return In(l).ChargingPluggedIn() })
+}
 
 // ChargingPluggedIn says "Plugged in"
 // in the language of msgs.
@@ -3227,7 +3817,9 @@ func (msgs Messages) ChargingPluggedIn() string {
 
 // StatLogHealth says "Max capacity (analytics log)"
 // in the language the app shows.
-func StatLogHealth() string { return In(i18n.Locale()).StatLogHealth() }
+func StatLogHealth() string {
+	return i18n.Say(func(l string) string { return In(l).StatLogHealth() })
+}
 
 // StatLogHealth says "Max capacity (analytics log)"
 // in the language of msgs.
@@ -3237,7 +3829,9 @@ func (msgs Messages) StatLogHealth() string {
 
 // StatLogCycles says "Cycles (analytics log)"
 // in the language the app shows.
-func StatLogCycles() string { return In(i18n.Locale()).StatLogCycles() }
+func StatLogCycles() string {
+	return i18n.Say(func(l string) string { return In(l).StatLogCycles() })
+}
 
 // StatLogCycles says "Cycles (analytics log)"
 // in the language of msgs.
@@ -3247,7 +3841,9 @@ func (msgs Messages) StatLogCycles() string {
 
 // StatLogDate says "Analytics log date"
 // in the language the app shows.
-func StatLogDate() string { return In(i18n.Locale()).StatLogDate() }
+func StatLogDate() string {
+	return i18n.Say(func(l string) string { return In(l).StatLogDate() })
+}
 
 // StatLogDate says "Analytics log date"
 // in the language of msgs.
@@ -3257,7 +3853,9 @@ func (msgs Messages) StatLogDate() string {
 
 // BatteryFootnote says "Live values come from the battery's gas gauge (IORegistry AppleSmartBattery); the “analytics log” values from the…"
 // in the language the app shows.
-func BatteryFootnote() string { return In(i18n.Locale()).BatteryFootnote() }
+func BatteryFootnote() string {
+	return i18n.Say(func(l string) string { return In(l).BatteryFootnote() })
+}
 
 // BatteryFootnote says "Live values come from the battery's gas gauge (IORegistry AppleSmartBattery); the “analytics log” values from the…"
 // in the language of msgs.
@@ -3267,7 +3865,9 @@ func (msgs Messages) BatteryFootnote() string {
 
 // BatteryLogNote says "Analytics log: {note}"
 // in the language the app shows.
-func BatteryLogNote(note string) string { return In(i18n.Locale()).BatteryLogNote(note) }
+func BatteryLogNote(note string) string {
+	return i18n.Say(func(l string) string { return In(l).BatteryLogNote(note) })
+}
 
 // BatteryLogNote says "Analytics log: {note}"
 // in the language of msgs.
@@ -3277,7 +3877,9 @@ func (msgs Messages) BatteryLogNote(note string) string {
 
 // ToastCopied says "Report copied to the clipboard"
 // in the language the app shows.
-func ToastCopied() string { return In(i18n.Locale()).ToastCopied() }
+func ToastCopied() string {
+	return i18n.Say(func(l string) string { return In(l).ToastCopied() })
+}
 
 // ToastCopied says "Report copied to the clipboard"
 // in the language of msgs.
@@ -3287,7 +3889,9 @@ func (msgs Messages) ToastCopied() string {
 
 // ToastCopyFailed says "Copy failed: {error}"
 // in the language the app shows.
-func ToastCopyFailed(error string) string { return In(i18n.Locale()).ToastCopyFailed(error) }
+func ToastCopyFailed(error string) string {
+	return i18n.Say(func(l string) string { return In(l).ToastCopyFailed(error) })
+}
 
 // ToastCopyFailed says "Copy failed: {error}"
 // in the language of msgs.
@@ -3297,7 +3901,9 @@ func (msgs Messages) ToastCopyFailed(error string) string {
 
 // ToastExported says "Exported to {path}"
 // in the language the app shows.
-func ToastExported(path string) string { return In(i18n.Locale()).ToastExported(path) }
+func ToastExported(path string) string {
+	return i18n.Say(func(l string) string { return In(l).ToastExported(path) })
+}
 
 // ToastExported says "Exported to {path}"
 // in the language of msgs.
@@ -3307,7 +3913,9 @@ func (msgs Messages) ToastExported(path string) string {
 
 // ToastExportFailed says "Export failed: {error}"
 // in the language the app shows.
-func ToastExportFailed(error string) string { return In(i18n.Locale()).ToastExportFailed(error) }
+func ToastExportFailed(error string) string {
+	return i18n.Say(func(l string) string { return In(l).ToastExportFailed(error) })
+}
 
 // ToastExportFailed says "Export failed: {error}"
 // in the language of msgs.
@@ -3317,7 +3925,9 @@ func (msgs Messages) ToastExportFailed(error string) string {
 
 // ExportFileName says "inspection-report"
 // in the language the app shows.
-func ExportFileName() string { return In(i18n.Locale()).ExportFileName() }
+func ExportFileName() string {
+	return i18n.Say(func(l string) string { return In(l).ExportFileName() })
+}
 
 // ExportFileName says "inspection-report"
 // in the language of msgs.
@@ -3327,7 +3937,9 @@ func (msgs Messages) ExportFileName() string {
 
 // ExportTitle says "Export inspection report"
 // in the language the app shows.
-func ExportTitle() string { return In(i18n.Locale()).ExportTitle() }
+func ExportTitle() string {
+	return i18n.Say(func(l string) string { return In(l).ExportTitle() })
+}
 
 // ExportTitle says "Export inspection report"
 // in the language of msgs.
@@ -3337,7 +3949,9 @@ func (msgs Messages) ExportTitle() string {
 
 // ExportFilterText says "Text report"
 // in the language the app shows.
-func ExportFilterText() string { return In(i18n.Locale()).ExportFilterText() }
+func ExportFilterText() string {
+	return i18n.Say(func(l string) string { return In(l).ExportFilterText() })
+}
 
 // ExportFilterText says "Text report"
 // in the language of msgs.
@@ -3347,7 +3961,9 @@ func (msgs Messages) ExportFilterText() string {
 
 // ExportFilterJSON says "JSON (with raw data)"
 // in the language the app shows.
-func ExportFilterJSON() string { return In(i18n.Locale()).ExportFilterJSON() }
+func ExportFilterJSON() string {
+	return i18n.Say(func(l string) string { return In(l).ExportFilterJSON() })
+}
 
 // ExportFilterJSON says "JSON (with raw data)"
 // in the language of msgs.
@@ -3357,7 +3973,9 @@ func (msgs Messages) ExportFilterJSON() string {
 
 // CliList says "list the connected devices"
 // in the language the app shows.
-func CliList() string { return In(i18n.Locale()).CliList() }
+func CliList() string {
+	return i18n.Say(func(l string) string { return In(l).CliList() })
+}
 
 // CliList says "list the connected devices"
 // in the language of msgs.
@@ -3367,7 +3985,9 @@ func (msgs Messages) CliList() string {
 
 // CliReport says "print the inspection report in the terminal"
 // in the language the app shows.
-func CliReport() string { return In(i18n.Locale()).CliReport() }
+func CliReport() string {
+	return i18n.Say(func(l string) string { return In(l).CliReport() })
+}
 
 // CliReport says "print the inspection report in the terminal"
 // in the language of msgs.
@@ -3377,7 +3997,9 @@ func (msgs Messages) CliReport() string {
 
 // CliJSON says "print the inspection report as JSON, with every raw value"
 // in the language the app shows.
-func CliJSON() string { return In(i18n.Locale()).CliJSON() }
+func CliJSON() string {
+	return i18n.Say(func(l string) string { return In(l).CliJSON() })
+}
 
 // CliJSON says "print the inspection report as JSON, with every raw value"
 // in the language of msgs.
@@ -3387,7 +4009,9 @@ func (msgs Messages) CliJSON() string {
 
 // CliUDID says "the UDID of the device"
 // in the language the app shows.
-func CliUDID() string { return In(i18n.Locale()).CliUDID() }
+func CliUDID() string {
+	return i18n.Say(func(l string) string { return In(l).CliUDID() })
+}
 
 // CliUDID says "the UDID of the device"
 // in the language of msgs.
@@ -3397,7 +4021,9 @@ func (msgs Messages) CliUDID() string {
 
 // CliDump says "ask for parts' keys (lockdown, MobileGestalt) and query the IORegistry item by item, writing the replies to this file…"
 // in the language the app shows.
-func CliDump() string { return In(i18n.Locale()).CliDump() }
+func CliDump() string {
+	return i18n.Say(func(l string) string { return In(l).CliDump() })
+}
 
 // CliDump says "ask for parts' keys (lockdown, MobileGestalt) and query the IORegistry item by item, writing the replies to this file…"
 // in the language of msgs.
@@ -3407,7 +4033,9 @@ func (msgs Messages) CliDump() string {
 
 // CliLang says "the report's language: en, zh-Hans or de (default: the system's)"
 // in the language the app shows.
-func CliLang() string { return In(i18n.Locale()).CliLang() }
+func CliLang() string {
+	return i18n.Say(func(l string) string { return In(l).CliLang() })
+}
 
 // CliLang says "the report's language: en, zh-Hans or de (default: the system's)"
 // in the language of msgs.
@@ -3417,7 +4045,9 @@ func (msgs Messages) CliLang() string {
 
 // CliError says "Error: {error}"
 // in the language the app shows.
-func CliError(error string) string { return In(i18n.Locale()).CliError(error) }
+func CliError(error string) string {
+	return i18n.Say(func(l string) string { return In(l).CliError(error) })
+}
 
 // CliError says "Error: {error}"
 // in the language of msgs.
@@ -3427,7 +4057,9 @@ func (msgs Messages) CliError(error string) string {
 
 // CliPairing says "The device does not trust this computer yet; asking to pair…"
 // in the language the app shows.
-func CliPairing() string { return In(i18n.Locale()).CliPairing() }
+func CliPairing() string {
+	return i18n.Say(func(l string) string { return In(l).CliPairing() })
+}
 
 // CliPairing says "The device does not trust this computer yet; asking to pair…"
 // in the language of msgs.
@@ -3437,7 +4069,9 @@ func (msgs Messages) CliPairing() string {
 
 // CliProbing says "Querying keys and the IORegistry ({count, plural, one {# item} other {# items}})…"
 // in the language the app shows.
-func CliProbing(count int) string { return In(i18n.Locale()).CliProbing(count) }
+func CliProbing(count int) string {
+	return i18n.Say(func(l string) string { return In(l).CliProbing(count) })
+}
 
 // CliProbing says "Querying keys and the IORegistry ({count, plural, one {# item} other {# items}})…"
 // in the language of msgs.
@@ -3447,7 +4081,9 @@ func (msgs Messages) CliProbing(count int) string {
 
 // CliWrote says "Wrote {path} and {path}.txt"
 // in the language the app shows.
-func CliWrote(path string) string { return In(i18n.Locale()).CliWrote(path) }
+func CliWrote(path string) string {
+	return i18n.Say(func(l string) string { return In(l).CliWrote(path) })
+}
 
 // CliWrote says "Wrote {path} and {path}.txt"
 // in the language of msgs.
@@ -3457,7 +4093,9 @@ func (msgs Messages) CliWrote(path string) string {
 
 // RegionCH says "Mainland China"
 // in the language the app shows.
-func RegionCH() string { return In(i18n.Locale()).RegionCH() }
+func RegionCH() string {
+	return i18n.Say(func(l string) string { return In(l).RegionCH() })
+}
 
 // RegionCH says "Mainland China"
 // in the language of msgs.
@@ -3467,7 +4105,9 @@ func (msgs Messages) RegionCH() string {
 
 // RegionZP says "Hong Kong / Macao"
 // in the language the app shows.
-func RegionZP() string { return In(i18n.Locale()).RegionZP() }
+func RegionZP() string {
+	return i18n.Say(func(l string) string { return In(l).RegionZP() })
+}
 
 // RegionZP says "Hong Kong / Macao"
 // in the language of msgs.
@@ -3477,7 +4117,9 @@ func (msgs Messages) RegionZP() string {
 
 // RegionTA says "Taiwan"
 // in the language the app shows.
-func RegionTA() string { return In(i18n.Locale()).RegionTA() }
+func RegionTA() string {
+	return i18n.Say(func(l string) string { return In(l).RegionTA() })
+}
 
 // RegionTA says "Taiwan"
 // in the language of msgs.
@@ -3487,7 +4129,9 @@ func (msgs Messages) RegionTA() string {
 
 // RegionLL says "United States"
 // in the language the app shows.
-func RegionLL() string { return In(i18n.Locale()).RegionLL() }
+func RegionLL() string {
+	return i18n.Say(func(l string) string { return In(l).RegionLL() })
+}
 
 // RegionLL says "United States"
 // in the language of msgs.
@@ -3497,7 +4141,9 @@ func (msgs Messages) RegionLL() string {
 
 // RegionJ says "Japan"
 // in the language the app shows.
-func RegionJ() string { return In(i18n.Locale()).RegionJ() }
+func RegionJ() string {
+	return i18n.Say(func(l string) string { return In(l).RegionJ() })
+}
 
 // RegionJ says "Japan"
 // in the language of msgs.
@@ -3507,7 +4153,9 @@ func (msgs Messages) RegionJ() string {
 
 // RegionKH says "South Korea"
 // in the language the app shows.
-func RegionKH() string { return In(i18n.Locale()).RegionKH() }
+func RegionKH() string {
+	return i18n.Say(func(l string) string { return In(l).RegionKH() })
+}
 
 // RegionKH says "South Korea"
 // in the language of msgs.
@@ -3517,7 +4165,9 @@ func (msgs Messages) RegionKH() string {
 
 // RegionZA says "Singapore"
 // in the language the app shows.
-func RegionZA() string { return In(i18n.Locale()).RegionZA() }
+func RegionZA() string {
+	return i18n.Say(func(l string) string { return In(l).RegionZA() })
+}
 
 // RegionZA says "Singapore"
 // in the language of msgs.
@@ -3527,7 +4177,9 @@ func (msgs Messages) RegionZA() string {
 
 // RegionB says "United Kingdom / Ireland"
 // in the language the app shows.
-func RegionB() string { return In(i18n.Locale()).RegionB() }
+func RegionB() string {
+	return i18n.Say(func(l string) string { return In(l).RegionB() })
+}
 
 // RegionB says "United Kingdom / Ireland"
 // in the language of msgs.
@@ -3537,7 +4189,9 @@ func (msgs Messages) RegionB() string {
 
 // RegionC says "Canada"
 // in the language the app shows.
-func RegionC() string { return In(i18n.Locale()).RegionC() }
+func RegionC() string {
+	return i18n.Say(func(l string) string { return In(l).RegionC() })
+}
 
 // RegionC says "Canada"
 // in the language of msgs.
@@ -3547,7 +4201,9 @@ func (msgs Messages) RegionC() string {
 
 // RegionX says "Australia / New Zealand"
 // in the language the app shows.
-func RegionX() string { return In(i18n.Locale()).RegionX() }
+func RegionX() string {
+	return i18n.Say(func(l string) string { return In(l).RegionX() })
+}
 
 // RegionX says "Australia / New Zealand"
 // in the language of msgs.
@@ -3557,7 +4213,9 @@ func (msgs Messages) RegionX() string {
 
 // RegionFD says "Austria / Switzerland / Liechtenstein"
 // in the language the app shows.
-func RegionFD() string { return In(i18n.Locale()).RegionFD() }
+func RegionFD() string {
+	return i18n.Say(func(l string) string { return In(l).RegionFD() })
+}
 
 // RegionFD says "Austria / Switzerland / Liechtenstein"
 // in the language of msgs.
@@ -3567,7 +4225,9 @@ func (msgs Messages) RegionFD() string {
 
 // RegionZD says "Europe (Germany / France / Netherlands / Belgium etc.)"
 // in the language the app shows.
-func RegionZD() string { return In(i18n.Locale()).RegionZD() }
+func RegionZD() string {
+	return i18n.Say(func(l string) string { return In(l).RegionZD() })
+}
 
 // RegionZD says "Europe (Germany / France / Netherlands / Belgium etc.)"
 // in the language of msgs.
@@ -3577,7 +4237,9 @@ func (msgs Messages) RegionZD() string {
 
 // RegionT says "Italy"
 // in the language the app shows.
-func RegionT() string { return In(i18n.Locale()).RegionT() }
+func RegionT() string {
+	return i18n.Say(func(l string) string { return In(l).RegionT() })
+}
 
 // RegionT says "Italy"
 // in the language of msgs.
@@ -3587,7 +4249,9 @@ func (msgs Messages) RegionT() string {
 
 // RegionY says "Spain"
 // in the language the app shows.
-func RegionY() string { return In(i18n.Locale()).RegionY() }
+func RegionY() string {
+	return i18n.Say(func(l string) string { return In(l).RegionY() })
+}
 
 // RegionY says "Spain"
 // in the language of msgs.
@@ -3597,7 +4261,9 @@ func (msgs Messages) RegionY() string {
 
 // RegionRU says "Russia"
 // in the language the app shows.
-func RegionRU() string { return In(i18n.Locale()).RegionRU() }
+func RegionRU() string {
+	return i18n.Say(func(l string) string { return In(l).RegionRU() })
+}
 
 // RegionRU says "Russia"
 // in the language of msgs.
@@ -3607,7 +4273,9 @@ func (msgs Messages) RegionRU() string {
 
 // RegionHN says "India"
 // in the language the app shows.
-func RegionHN() string { return In(i18n.Locale()).RegionHN() }
+func RegionHN() string {
+	return i18n.Say(func(l string) string { return In(l).RegionHN() })
+}
 
 // RegionHN says "India"
 // in the language of msgs.
@@ -3617,7 +4285,9 @@ func (msgs Messages) RegionHN() string {
 
 // RegionTH says "Thailand"
 // in the language the app shows.
-func RegionTH() string { return In(i18n.Locale()).RegionTH() }
+func RegionTH() string {
+	return i18n.Say(func(l string) string { return In(l).RegionTH() })
+}
 
 // RegionTH says "Thailand"
 // in the language of msgs.
@@ -3627,7 +4297,9 @@ func (msgs Messages) RegionTH() string {
 
 // RegionMY says "Malaysia"
 // in the language the app shows.
-func RegionMY() string { return In(i18n.Locale()).RegionMY() }
+func RegionMY() string {
+	return i18n.Say(func(l string) string { return In(l).RegionMY() })
+}
 
 // RegionMY says "Malaysia"
 // in the language of msgs.
@@ -3637,7 +4309,9 @@ func (msgs Messages) RegionMY() string {
 
 // RegionPP says "Philippines"
 // in the language the app shows.
-func RegionPP() string { return In(i18n.Locale()).RegionPP() }
+func RegionPP() string {
+	return i18n.Say(func(l string) string { return In(l).RegionPP() })
+}
 
 // RegionPP says "Philippines"
 // in the language of msgs.
@@ -3647,7 +4321,9 @@ func (msgs Messages) RegionPP() string {
 
 // RegionID says "Indonesia"
 // in the language the app shows.
-func RegionID() string { return In(i18n.Locale()).RegionID() }
+func RegionID() string {
+	return i18n.Say(func(l string) string { return In(l).RegionID() })
+}
 
 // RegionID says "Indonesia"
 // in the language of msgs.
@@ -3657,7 +4333,9 @@ func (msgs Messages) RegionID() string {
 
 // RegionVN says "Vietnam"
 // in the language the app shows.
-func RegionVN() string { return In(i18n.Locale()).RegionVN() }
+func RegionVN() string {
+	return i18n.Say(func(l string) string { return In(l).RegionVN() })
+}
 
 // RegionVN says "Vietnam"
 // in the language of msgs.
@@ -3667,7 +4345,9 @@ func (msgs Messages) RegionVN() string {
 
 // RegionAE says "UAE / Saudi Arabia"
 // in the language the app shows.
-func RegionAE() string { return In(i18n.Locale()).RegionAE() }
+func RegionAE() string {
+	return i18n.Say(func(l string) string { return In(l).RegionAE() })
+}
 
 // RegionAE says "UAE / Saudi Arabia"
 // in the language of msgs.
@@ -3677,7 +4357,9 @@ func (msgs Messages) RegionAE() string {
 
 // RegionAB says "Middle East (UAE / Saudi Arabia etc.)"
 // in the language the app shows.
-func RegionAB() string { return In(i18n.Locale()).RegionAB() }
+func RegionAB() string {
+	return i18n.Say(func(l string) string { return In(l).RegionAB() })
+}
 
 // RegionAB says "Middle East (UAE / Saudi Arabia etc.)"
 // in the language of msgs.
@@ -3687,7 +4369,9 @@ func (msgs Messages) RegionAB() string {
 
 // RegionBR says "Brazil"
 // in the language the app shows.
-func RegionBR() string { return In(i18n.Locale()).RegionBR() }
+func RegionBR() string {
+	return i18n.Say(func(l string) string { return In(l).RegionBR() })
+}
 
 // RegionBR says "Brazil"
 // in the language of msgs.
@@ -3697,7 +4381,9 @@ func (msgs Messages) RegionBR() string {
 
 // RegionLZ says "Latin America (Chile / Peru etc.)"
 // in the language the app shows.
-func RegionLZ() string { return In(i18n.Locale()).RegionLZ() }
+func RegionLZ() string {
+	return i18n.Say(func(l string) string { return In(l).RegionLZ() })
+}
 
 // RegionLZ says "Latin America (Chile / Peru etc.)"
 // in the language of msgs.
@@ -3707,7 +4393,9 @@ func (msgs Messages) RegionLZ() string {
 
 // RegionE says "Mexico"
 // in the language the app shows.
-func RegionE() string { return In(i18n.Locale()).RegionE() }
+func RegionE() string {
+	return i18n.Say(func(l string) string { return In(l).RegionE() })
+}
 
 // RegionE says "Mexico"
 // in the language of msgs.
@@ -3717,7 +4405,9 @@ func (msgs Messages) RegionE() string {
 
 // RegionTU says "Turkey"
 // in the language the app shows.
-func RegionTU() string { return In(i18n.Locale()).RegionTU() }
+func RegionTU() string {
+	return i18n.Say(func(l string) string { return In(l).RegionTU() })
+}
 
 // RegionTU says "Turkey"
 // in the language of msgs.
@@ -3727,7 +4417,9 @@ func (msgs Messages) RegionTU() string {
 
 // RegionPL says "Poland"
 // in the language the app shows.
-func RegionPL() string { return In(i18n.Locale()).RegionPL() }
+func RegionPL() string {
+	return i18n.Say(func(l string) string { return In(l).RegionPL() })
+}
 
 // RegionPL says "Poland"
 // in the language of msgs.
@@ -3737,7 +4429,9 @@ func (msgs Messages) RegionPL() string {
 
 // RegionKN says "Norway"
 // in the language the app shows.
-func RegionKN() string { return In(i18n.Locale()).RegionKN() }
+func RegionKN() string {
+	return i18n.Say(func(l string) string { return In(l).RegionKN() })
+}
 
 // RegionKN says "Norway"
 // in the language of msgs.
@@ -3747,7 +4441,9 @@ func (msgs Messages) RegionKN() string {
 
 // RegionKS says "Finland / Sweden"
 // in the language the app shows.
-func RegionKS() string { return In(i18n.Locale()).RegionKS() }
+func RegionKS() string {
+	return i18n.Say(func(l string) string { return In(l).RegionKS() })
+}
 
 // RegionKS says "Finland / Sweden"
 // in the language of msgs.
@@ -3757,7 +4453,9 @@ func (msgs Messages) RegionKS() string {
 
 // FieldManufactured says "Manufactured"
 // in the language the app shows.
-func FieldManufactured() string { return In(i18n.Locale()).FieldManufactured() }
+func FieldManufactured() string {
+	return i18n.Say(func(l string) string { return In(l).FieldManufactured() })
+}
 
 // FieldManufactured says "Manufactured"
 // in the language of msgs.
@@ -3767,7 +4465,9 @@ func (msgs Messages) FieldManufactured() string {
 
 // ActionInspect says "Inspect"
 // in the language the app shows.
-func ActionInspect() string { return In(i18n.Locale()).ActionInspect() }
+func ActionInspect() string {
+	return i18n.Say(func(l string) string { return In(l).ActionInspect() })
+}
 
 // ActionInspect says "Inspect"
 // in the language of msgs.
@@ -3777,7 +4477,9 @@ func (msgs Messages) ActionInspect() string {
 
 // ActionViewReport says "View report"
 // in the language the app shows.
-func ActionViewReport() string { return In(i18n.Locale()).ActionViewReport() }
+func ActionViewReport() string {
+	return i18n.Say(func(l string) string { return In(l).ActionViewReport() })
+}
 
 // ActionViewReport says "View report"
 // in the language of msgs.
@@ -3787,7 +4489,9 @@ func (msgs Messages) ActionViewReport() string {
 
 // ActionOverview says "Overview"
 // in the language the app shows.
-func ActionOverview() string { return In(i18n.Locale()).ActionOverview() }
+func ActionOverview() string {
+	return i18n.Say(func(l string) string { return In(l).ActionOverview() })
+}
 
 // ActionOverview says "Overview"
 // in the language of msgs.
@@ -3797,7 +4501,9 @@ func (msgs Messages) ActionOverview() string {
 
 // OverviewHint says "Inspecting also reads the diagnostics, battery logs, apps and profiles, and gives a verdict on each item"
 // in the language the app shows.
-func OverviewHint() string { return In(i18n.Locale()).OverviewHint() }
+func OverviewHint() string {
+	return i18n.Say(func(l string) string { return In(l).OverviewHint() })
+}
 
 // OverviewHint says "Inspecting also reads the diagnostics, battery logs, apps and profiles, and gives a verdict on each item"
 // in the language of msgs.
@@ -3807,7 +4513,9 @@ func (msgs Messages) OverviewHint() string {
 
 // CheckPartFactory says "{part} vs. factory record"
 // in the language the app shows.
-func CheckPartFactory(part string) string { return In(i18n.Locale()).CheckPartFactory(part) }
+func CheckPartFactory(part string) string {
+	return i18n.Say(func(l string) string { return In(l).CheckPartFactory(part) })
+}
 
 // CheckPartFactory says "{part} vs. factory record"
 // in the language of msgs.
@@ -3818,7 +4526,7 @@ func (msgs Messages) CheckPartFactory(part string) string {
 // FactoryValues says "factory {factory}, now {current}"
 // in the language the app shows.
 func FactoryValues(factory string, current string) string {
-	return In(i18n.Locale()).FactoryValues(factory, current)
+	return i18n.Say(func(l string) string { return In(l).FactoryValues(factory, current) })
 }
 
 // FactoryValues says "factory {factory}, now {current}"
@@ -3830,7 +4538,7 @@ func (msgs Messages) FactoryValues(factory string, current string) string {
 // SerialWithDate says "{serial} (made about {date})"
 // in the language the app shows.
 func SerialWithDate(serial string, date string) string {
-	return In(i18n.Locale()).SerialWithDate(serial, date)
+	return i18n.Say(func(l string) string { return In(l).SerialWithDate(serial, date) })
 }
 
 // SerialWithDate says "{serial} (made about {date})"
@@ -3841,7 +4549,9 @@ func (msgs Messages) SerialWithDate(serial string, date string) string {
 
 // FactoryMatchDetail says "Repair tools can write the original serial onto a new part, so a match does not prove the part was never replaced"
 // in the language the app shows.
-func FactoryMatchDetail() string { return In(i18n.Locale()).FactoryMatchDetail() }
+func FactoryMatchDetail() string {
+	return i18n.Say(func(l string) string { return In(l).FactoryMatchDetail() })
+}
 
 // FactoryMatchDetail says "Repair tools can write the original serial onto a new part, so a match does not prove the part was never replaced"
 // in the language of msgs.
@@ -3851,7 +4561,9 @@ func (msgs Messages) FactoryMatchDetail() string {
 
 // FactoryMismatchDetail says "This is not the part fitted at the factory, so it was probably replaced; whether the replacement is genuine cannot be…"
 // in the language the app shows.
-func FactoryMismatchDetail() string { return In(i18n.Locale()).FactoryMismatchDetail() }
+func FactoryMismatchDetail() string {
+	return i18n.Say(func(l string) string { return In(l).FactoryMismatchDetail() })
+}
 
 // FactoryMismatchDetail says "This is not the part fitted at the factory, so it was probably replaced; whether the replacement is genuine cannot be…"
 // in the language of msgs.
@@ -3862,7 +4574,7 @@ func (msgs Messages) FactoryMismatchDetail() string {
 // FactoryCurrentUnread says "The factory record has {factory}, but the part's current serial number was not read"
 // in the language the app shows.
 func FactoryCurrentUnread(factory string) string {
-	return In(i18n.Locale()).FactoryCurrentUnread(factory)
+	return i18n.Say(func(l string) string { return In(l).FactoryCurrentUnread(factory) })
 }
 
 // FactoryCurrentUnread says "The factory record has {factory}, but the part's current serial number was not read"
@@ -3873,7 +4585,9 @@ func (msgs Messages) FactoryCurrentUnread(factory string) string {
 
 // CheckFactoryRecord says "Factory record of parts"
 // in the language the app shows.
-func CheckFactoryRecord() string { return In(i18n.Locale()).CheckFactoryRecord() }
+func CheckFactoryRecord() string {
+	return i18n.Say(func(l string) string { return In(l).CheckFactoryRecord() })
+}
 
 // CheckFactoryRecord says "Factory record of parts"
 // in the language of msgs.
@@ -3883,7 +4597,9 @@ func (msgs Messages) CheckFactoryRecord() string {
 
 // FactoryUnread says "The factory configuration (SysCfg) was not read, so parts cannot be compared with the factory record; check Settings …"
 // in the language the app shows.
-func FactoryUnread() string { return In(i18n.Locale()).FactoryUnread() }
+func FactoryUnread() string {
+	return i18n.Say(func(l string) string { return In(l).FactoryUnread() })
+}
 
 // FactoryUnread says "The factory configuration (SysCfg) was not read, so parts cannot be compared with the factory record; check Settings …"
 // in the language of msgs.
@@ -3893,7 +4609,9 @@ func (msgs Messages) FactoryUnread() string {
 
 // PartBattery says "Battery"
 // in the language the app shows.
-func PartBattery() string { return In(i18n.Locale()).PartBattery() }
+func PartBattery() string {
+	return i18n.Say(func(l string) string { return In(l).PartBattery() })
+}
 
 // PartBattery says "Battery"
 // in the language of msgs.
@@ -3903,7 +4621,9 @@ func (msgs Messages) PartBattery() string {
 
 // PartDisplayPanel says "Display panel"
 // in the language the app shows.
-func PartDisplayPanel() string { return In(i18n.Locale()).PartDisplayPanel() }
+func PartDisplayPanel() string {
+	return i18n.Say(func(l string) string { return In(l).PartDisplayPanel() })
+}
 
 // PartDisplayPanel says "Display panel"
 // in the language of msgs.
@@ -3913,7 +4633,9 @@ func (msgs Messages) PartDisplayPanel() string {
 
 // FactorySame says "factory and now {serial}"
 // in the language the app shows.
-func FactorySame(serial string) string { return In(i18n.Locale()).FactorySame(serial) }
+func FactorySame(serial string) string {
+	return i18n.Say(func(l string) string { return In(l).FactorySame(serial) })
+}
 
 // FactorySame says "factory and now {serial}"
 // in the language of msgs.
@@ -3923,7 +4645,9 @@ func (msgs Messages) FactorySame(serial string) string {
 
 // ColorNamed says "{name} (code {code})"
 // in the language the app shows.
-func ColorNamed(name string, code string) string { return In(i18n.Locale()).ColorNamed(name, code) }
+func ColorNamed(name string, code string) string {
+	return i18n.Say(func(l string) string { return In(l).ColorNamed(name, code) })
+}
 
 // ColorNamed says "{name} (code {code})"
 // in the language of msgs.
@@ -3933,7 +4657,9 @@ func (msgs Messages) ColorNamed(name string, code string) string {
 
 // ColorCode says "code {code}"
 // in the language the app shows.
-func ColorCode(code string) string { return In(i18n.Locale()).ColorCode(code) }
+func ColorCode(code string) string {
+	return i18n.Say(func(l string) string { return In(l).ColorCode(code) })
+}
 
 // ColorCode says "code {code}"
 // in the language of msgs.
@@ -3943,7 +4669,9 @@ func (msgs Messages) ColorCode(code string) string {
 
 // FieldRegulatoryModel says "Regulatory model"
 // in the language the app shows.
-func FieldRegulatoryModel() string { return In(i18n.Locale()).FieldRegulatoryModel() }
+func FieldRegulatoryModel() string {
+	return i18n.Say(func(l string) string { return In(l).FieldRegulatoryModel() })
+}
 
 // FieldRegulatoryModel says "Regulatory model"
 // in the language of msgs.
@@ -3953,7 +4681,9 @@ func (msgs Messages) FieldRegulatoryModel() string {
 
 // FieldCellularAddress says "Cellular address"
 // in the language the app shows.
-func FieldCellularAddress() string { return In(i18n.Locale()).FieldCellularAddress() }
+func FieldCellularAddress() string {
+	return i18n.Say(func(l string) string { return In(l).FieldCellularAddress() })
+}
 
 // FieldCellularAddress says "Cellular address"
 // in the language of msgs.
@@ -3963,7 +4693,9 @@ func (msgs Messages) FieldCellularAddress() string {
 
 // AddressMismatchDetail says "The logic board or the radio may have been replaced, or the address written over"
 // in the language the app shows.
-func AddressMismatchDetail() string { return In(i18n.Locale()).AddressMismatchDetail() }
+func AddressMismatchDetail() string {
+	return i18n.Say(func(l string) string { return In(l).AddressMismatchDetail() })
+}
 
 // AddressMismatchDetail says "The logic board or the radio may have been replaced, or the address written over"
 // in the language of msgs.
@@ -3973,7 +4705,9 @@ func (msgs Messages) AddressMismatchDetail() string {
 
 // FactoryScreenMatchDetail says "A screen's serial is often written onto a new screen during repair, so a match does not show the screen was never rep…"
 // in the language the app shows.
-func FactoryScreenMatchDetail() string { return In(i18n.Locale()).FactoryScreenMatchDetail() }
+func FactoryScreenMatchDetail() string {
+	return i18n.Say(func(l string) string { return In(l).FactoryScreenMatchDetail() })
+}
 
 // FactoryScreenMatchDetail says "A screen's serial is often written onto a new screen during repair, so a match does not show the screen was never rep…"
 // in the language of msgs.
@@ -3983,7 +4717,9 @@ func (msgs Messages) FactoryScreenMatchDetail() string {
 
 // CheckPartDates says "Parts' manufacture dates"
 // in the language the app shows.
-func CheckPartDates() string { return In(i18n.Locale()).CheckPartDates() }
+func CheckPartDates() string {
+	return i18n.Say(func(l string) string { return In(l).CheckPartDates() })
+}
 
 // CheckPartDates says "Parts' manufacture dates"
 // in the language of msgs.
@@ -3993,7 +4729,9 @@ func (msgs Messages) CheckPartDates() string {
 
 // PartsNewer says "{count, plural, one {# part made after the device} other {# parts made after the device}}"
 // in the language the app shows.
-func PartsNewer(count int) string { return In(i18n.Locale()).PartsNewer(count) }
+func PartsNewer(count int) string {
+	return i18n.Say(func(l string) string { return In(l).PartsNewer(count) })
+}
 
 // PartsNewer says "{count, plural, one {# part made after the device} other {# parts made after the device}}"
 // in the language of msgs.
@@ -4003,7 +4741,9 @@ func (msgs Messages) PartsNewer(count int) string {
 
 // DeviceMadeOn says "The device was made about {date}"
 // in the language the app shows.
-func DeviceMadeOn(date string) string { return In(i18n.Locale()).DeviceMadeOn(date) }
+func DeviceMadeOn(date string) string {
+	return i18n.Say(func(l string) string { return In(l).DeviceMadeOn(date) })
+}
 
 // DeviceMadeOn says "The device was made about {date}"
 // in the language of msgs.
@@ -4013,7 +4753,9 @@ func (msgs Messages) DeviceMadeOn(date string) string {
 
 // PartsNewerDetail says "A part fitted at the factory cannot be newer than the device, so these were fitted later; whether they are genuine ca…"
 // in the language the app shows.
-func PartsNewerDetail() string { return In(i18n.Locale()).PartsNewerDetail() }
+func PartsNewerDetail() string {
+	return i18n.Say(func(l string) string { return In(l).PartsNewerDetail() })
+}
 
 // PartsNewerDetail says "A part fitted at the factory cannot be newer than the device, so these were fitted later; whether they are genuine ca…"
 // in the language of msgs.
@@ -4023,7 +4765,9 @@ func (msgs Messages) PartsNewerDetail() string {
 
 // PartsNotNewer says "None made after the device"
 // in the language the app shows.
-func PartsNotNewer() string { return In(i18n.Locale()).PartsNotNewer() }
+func PartsNotNewer() string {
+	return i18n.Say(func(l string) string { return In(l).PartsNotNewer() })
+}
 
 // PartsNotNewer says "None made after the device"
 // in the language of msgs.
@@ -4034,7 +4778,7 @@ func (msgs Messages) PartsNotNewer() string {
 // PartsNotNewerDetail says "By their serial numbers, {count, plural, one {# part was} other {# parts were}} made before the device (about {date})…"
 // in the language the app shows.
 func PartsNotNewerDetail(count int, date string) string {
-	return In(i18n.Locale()).PartsNotNewerDetail(count, date)
+	return i18n.Say(func(l string) string { return In(l).PartsNotNewerDetail(count, date) })
 }
 
 // PartsNotNewerDetail says "By their serial numbers, {count, plural, one {# part was} other {# parts were}} made before the device (about {date})…"
@@ -4046,7 +4790,7 @@ func (msgs Messages) PartsNotNewerDetail(count int, date string) string {
 // BatteryNewer says "the battery's serial number dates it to about {made}, after the device (about {device}), so it was fitted later"
 // in the language the app shows.
 func BatteryNewer(made string, device string) string {
-	return In(i18n.Locale()).BatteryNewer(made, device)
+	return i18n.Say(func(l string) string { return In(l).BatteryNewer(made, device) })
 }
 
 // BatteryNewer says "the battery's serial number dates it to about {made}, after the device (about {device}), so it was fitted later"
@@ -4057,7 +4801,9 @@ func (msgs Messages) BatteryNewer(made string, device string) string {
 
 // FieldProcessor says "Processor"
 // in the language the app shows.
-func FieldProcessor() string { return In(i18n.Locale()).FieldProcessor() }
+func FieldProcessor() string {
+	return i18n.Say(func(l string) string { return In(l).FieldProcessor() })
+}
 
 // FieldProcessor says "Processor"
 // in the language of msgs.
@@ -4067,7 +4813,9 @@ func (msgs Messages) FieldProcessor() string {
 
 // FieldScreen says "Screen"
 // in the language the app shows.
-func FieldScreen() string { return In(i18n.Locale()).FieldScreen() }
+func FieldScreen() string {
+	return i18n.Say(func(l string) string { return In(l).FieldScreen() })
+}
 
 // FieldScreen says "Screen"
 // in the language of msgs.
@@ -4077,7 +4825,9 @@ func (msgs Messages) FieldScreen() string {
 
 // FieldReleaseDate says "Released"
 // in the language the app shows.
-func FieldReleaseDate() string { return In(i18n.Locale()).FieldReleaseDate() }
+func FieldReleaseDate() string {
+	return i18n.Say(func(l string) string { return In(l).FieldReleaseDate() })
+}
 
 // FieldReleaseDate says "Released"
 // in the language of msgs.
@@ -4087,7 +4837,9 @@ func (msgs Messages) FieldReleaseDate() string {
 
 // FieldBatteryMaker says "Battery maker"
 // in the language the app shows.
-func FieldBatteryMaker() string { return In(i18n.Locale()).FieldBatteryMaker() }
+func FieldBatteryMaker() string {
+	return i18n.Say(func(l string) string { return In(l).FieldBatteryMaker() })
+}
 
 // FieldBatteryMaker says "Battery maker"
 // in the language of msgs.
@@ -4098,7 +4850,7 @@ func (msgs Messages) FieldBatteryMaker() string {
 // ChargingWatts says "{state} · {watts, number, ::.0} W"
 // in the language the app shows.
 func ChargingWatts(state string, watts float64) string {
-	return In(i18n.Locale()).ChargingWatts(state, watts)
+	return i18n.Say(func(l string) string { return In(l).ChargingWatts(state, watts) })
 }
 
 // ChargingWatts says "{state} · {watts, number, ::.0} W"
@@ -4109,7 +4861,9 @@ func (msgs Messages) ChargingWatts(state string, watts float64) string {
 
 // ValueWatts says "{watts, number, ::.0} W"
 // in the language the app shows.
-func ValueWatts(watts float64) string { return In(i18n.Locale()).ValueWatts(watts) }
+func ValueWatts(watts float64) string {
+	return i18n.Say(func(l string) string { return In(l).ValueWatts(watts) })
+}
 
 // ValueWatts says "{watts, number, ::.0} W"
 // in the language of msgs.
@@ -4119,7 +4873,9 @@ func (msgs Messages) ValueWatts(watts float64) string {
 
 // InspectCardTitle says "Inspection"
 // in the language the app shows.
-func InspectCardTitle() string { return In(i18n.Locale()).InspectCardTitle() }
+func InspectCardTitle() string {
+	return i18n.Say(func(l string) string { return In(l).InspectCardTitle() })
+}
 
 // InspectCardTitle says "Inspection"
 // in the language of msgs.
@@ -4129,7 +4885,9 @@ func (msgs Messages) InspectCardTitle() string {
 
 // ActionDetails says "Device details"
 // in the language the app shows.
-func ActionDetails() string { return In(i18n.Locale()).ActionDetails() }
+func ActionDetails() string {
+	return i18n.Say(func(l string) string { return In(l).ActionDetails() })
+}
 
 // ActionDetails says "Device details"
 // in the language of msgs.
@@ -4139,7 +4897,9 @@ func (msgs Messages) ActionDetails() string {
 
 // ActionClose says "Close"
 // in the language the app shows.
-func ActionClose() string { return In(i18n.Locale()).ActionClose() }
+func ActionClose() string {
+	return i18n.Say(func(l string) string { return In(l).ActionClose() })
+}
 
 // ActionClose says "Close"
 // in the language of msgs.
@@ -4149,7 +4909,9 @@ func (msgs Messages) ActionClose() string {
 
 // BatteryCardNoHealth says "Health not reported"
 // in the language the app shows.
-func BatteryCardNoHealth() string { return In(i18n.Locale()).BatteryCardNoHealth() }
+func BatteryCardNoHealth() string {
+	return i18n.Say(func(l string) string { return In(l).BatteryCardNoHealth() })
+}
 
 // BatteryCardNoHealth says "Health not reported"
 // in the language of msgs.
@@ -4159,7 +4921,9 @@ func (msgs Messages) BatteryCardNoHealth() string {
 
 // ActionCheckWarranty says "Check online"
 // in the language the app shows.
-func ActionCheckWarranty() string { return In(i18n.Locale()).ActionCheckWarranty() }
+func ActionCheckWarranty() string {
+	return i18n.Say(func(l string) string { return In(l).ActionCheckWarranty() })
+}
 
 // ActionCheckWarranty says "Check online"
 // in the language of msgs.
@@ -4169,7 +4933,9 @@ func (msgs Messages) ActionCheckWarranty() string {
 
 // FieldWarranty says "Warranty"
 // in the language the app shows.
-func FieldWarranty() string { return In(i18n.Locale()).FieldWarranty() }
+func FieldWarranty() string {
+	return i18n.Say(func(l string) string { return In(l).FieldWarranty() })
+}
 
 // FieldWarranty says "Warranty"
 // in the language of msgs.
@@ -4179,7 +4945,9 @@ func (msgs Messages) FieldWarranty() string {
 
 // ToastWarrantySerialCopied says "Serial number copied. Paste it on Apple's page to see the warranty."
 // in the language the app shows.
-func ToastWarrantySerialCopied() string { return In(i18n.Locale()).ToastWarrantySerialCopied() }
+func ToastWarrantySerialCopied() string {
+	return i18n.Say(func(l string) string { return In(l).ToastWarrantySerialCopied() })
+}
 
 // ToastWarrantySerialCopied says "Serial number copied. Paste it on Apple's page to see the warranty."
 // in the language of msgs.
@@ -4189,7 +4957,9 @@ func (msgs Messages) ToastWarrantySerialCopied() string {
 
 // FieldCPUCores says "CPU cores"
 // in the language the app shows.
-func FieldCPUCores() string { return In(i18n.Locale()).FieldCPUCores() }
+func FieldCPUCores() string {
+	return i18n.Say(func(l string) string { return In(l).FieldCPUCores() })
+}
 
 // FieldCPUCores says "CPU cores"
 // in the language of msgs.
@@ -4199,7 +4969,9 @@ func (msgs Messages) FieldCPUCores() string {
 
 // FieldCallCapability says "Calls"
 // in the language the app shows.
-func FieldCallCapability() string { return In(i18n.Locale()).FieldCallCapability() }
+func FieldCallCapability() string {
+	return i18n.Say(func(l string) string { return In(l).FieldCallCapability() })
+}
 
 // FieldCallCapability says "Calls"
 // in the language of msgs.
@@ -4209,7 +4981,9 @@ func (msgs Messages) FieldCallCapability() string {
 
 // FieldBasebandStatus says "Baseband status"
 // in the language the app shows.
-func FieldBasebandStatus() string { return In(i18n.Locale()).FieldBasebandStatus() }
+func FieldBasebandStatus() string {
+	return i18n.Say(func(l string) string { return In(l).FieldBasebandStatus() })
+}
 
 // FieldBasebandStatus says "Baseband status"
 // in the language of msgs.
@@ -4219,7 +4993,9 @@ func (msgs Messages) FieldBasebandStatus() string {
 
 // FieldBasebandSerial says "Baseband serial number"
 // in the language the app shows.
-func FieldBasebandSerial() string { return In(i18n.Locale()).FieldBasebandSerial() }
+func FieldBasebandSerial() string {
+	return i18n.Say(func(l string) string { return In(l).FieldBasebandSerial() })
+}
 
 // FieldBasebandSerial says "Baseband serial number"
 // in the language of msgs.
@@ -4229,7 +5005,9 @@ func (msgs Messages) FieldBasebandSerial() string {
 
 // FieldSIMTray says "SIM tray"
 // in the language the app shows.
-func FieldSIMTray() string { return In(i18n.Locale()).FieldSIMTray() }
+func FieldSIMTray() string {
+	return i18n.Say(func(l string) string { return In(l).FieldSIMTray() })
+}
 
 // FieldSIMTray says "SIM tray"
 // in the language of msgs.
@@ -4239,7 +5017,9 @@ func (msgs Messages) FieldSIMTray() string {
 
 // ActionBatteryDetails says "Details"
 // in the language the app shows.
-func ActionBatteryDetails() string { return In(i18n.Locale()).ActionBatteryDetails() }
+func ActionBatteryDetails() string {
+	return i18n.Say(func(l string) string { return In(l).ActionBatteryDetails() })
+}
 
 // ActionBatteryDetails says "Details"
 // in the language of msgs.
@@ -4249,7 +5029,9 @@ func (msgs Messages) ActionBatteryDetails() string {
 
 // BatteryDetailsTitle says "Battery details"
 // in the language the app shows.
-func BatteryDetailsTitle() string { return In(i18n.Locale()).BatteryDetailsTitle() }
+func BatteryDetailsTitle() string {
+	return i18n.Say(func(l string) string { return In(l).BatteryDetailsTitle() })
+}
 
 // BatteryDetailsTitle says "Battery details"
 // in the language of msgs.
@@ -4259,7 +5041,9 @@ func (msgs Messages) BatteryDetailsTitle() string {
 
 // FieldCurrentCapacity says "Current capacity"
 // in the language the app shows.
-func FieldCurrentCapacity() string { return In(i18n.Locale()).FieldCurrentCapacity() }
+func FieldCurrentCapacity() string {
+	return i18n.Say(func(l string) string { return In(l).FieldCurrentCapacity() })
+}
 
 // FieldCurrentCapacity says "Current capacity"
 // in the language of msgs.
@@ -4269,7 +5053,9 @@ func (msgs Messages) FieldCurrentCapacity() string {
 
 // FieldBootVoltage says "Boot voltage"
 // in the language the app shows.
-func FieldBootVoltage() string { return In(i18n.Locale()).FieldBootVoltage() }
+func FieldBootVoltage() string {
+	return i18n.Say(func(l string) string { return In(l).FieldBootVoltage() })
+}
 
 // FieldBootVoltage says "Boot voltage"
 // in the language of msgs.
@@ -4279,7 +5065,9 @@ func (msgs Messages) FieldBootVoltage() string {
 
 // FieldAtWarnLevel says "At warning level"
 // in the language the app shows.
-func FieldAtWarnLevel() string { return In(i18n.Locale()).FieldAtWarnLevel() }
+func FieldAtWarnLevel() string {
+	return i18n.Say(func(l string) string { return In(l).FieldAtWarnLevel() })
+}
 
 // FieldAtWarnLevel says "At warning level"
 // in the language of msgs.
@@ -4289,7 +5077,9 @@ func (msgs Messages) FieldAtWarnLevel() string {
 
 // FieldAtCriticalLevel says "At critical level"
 // in the language the app shows.
-func FieldAtCriticalLevel() string { return In(i18n.Locale()).FieldAtCriticalLevel() }
+func FieldAtCriticalLevel() string {
+	return i18n.Say(func(l string) string { return In(l).FieldAtCriticalLevel() })
+}
 
 // FieldAtCriticalLevel says "At critical level"
 // in the language of msgs.
@@ -4299,7 +5089,9 @@ func (msgs Messages) FieldAtCriticalLevel() string {
 
 // FieldHealthRating says "Rating"
 // in the language the app shows.
-func FieldHealthRating() string { return In(i18n.Locale()).FieldHealthRating() }
+func FieldHealthRating() string {
+	return i18n.Say(func(l string) string { return In(l).FieldHealthRating() })
+}
 
 // FieldHealthRating says "Rating"
 // in the language of msgs.
@@ -4309,7 +5101,9 @@ func (msgs Messages) FieldHealthRating() string {
 
 // RatingGood says "Good"
 // in the language the app shows.
-func RatingGood() string { return In(i18n.Locale()).RatingGood() }
+func RatingGood() string {
+	return i18n.Say(func(l string) string { return In(l).RatingGood() })
+}
 
 // RatingGood says "Good"
 // in the language of msgs.
@@ -4319,7 +5113,9 @@ func (msgs Messages) RatingGood() string {
 
 // RatingWorn says "Worn"
 // in the language the app shows.
-func RatingWorn() string { return In(i18n.Locale()).RatingWorn() }
+func RatingWorn() string {
+	return i18n.Say(func(l string) string { return In(l).RatingWorn() })
+}
 
 // RatingWorn says "Worn"
 // in the language of msgs.
@@ -4329,7 +5125,9 @@ func (msgs Messages) RatingWorn() string {
 
 // ValueVolts says "{volts, number, ::.00} V"
 // in the language the app shows.
-func ValueVolts(volts float64) string { return In(i18n.Locale()).ValueVolts(volts) }
+func ValueVolts(volts float64) string {
+	return i18n.Say(func(l string) string { return In(l).ValueVolts(volts) })
+}
 
 // ValueVolts says "{volts, number, ::.00} V"
 // in the language of msgs.
@@ -4339,7 +5137,9 @@ func (msgs Messages) ValueVolts(volts float64) string {
 
 // ActionStorageDetails says "Details"
 // in the language the app shows.
-func ActionStorageDetails() string { return In(i18n.Locale()).ActionStorageDetails() }
+func ActionStorageDetails() string {
+	return i18n.Say(func(l string) string { return In(l).ActionStorageDetails() })
+}
 
 // ActionStorageDetails says "Details"
 // in the language of msgs.
@@ -4349,7 +5149,9 @@ func (msgs Messages) ActionStorageDetails() string {
 
 // StorageDetailsTitle says "Storage details"
 // in the language the app shows.
-func StorageDetailsTitle() string { return In(i18n.Locale()).StorageDetailsTitle() }
+func StorageDetailsTitle() string {
+	return i18n.Say(func(l string) string { return In(l).StorageDetailsTitle() })
+}
 
 // StorageDetailsTitle says "Storage details"
 // in the language of msgs.
@@ -4359,7 +5161,9 @@ func (msgs Messages) StorageDetailsTitle() string {
 
 // StorageVendor says "Vendor"
 // in the language the app shows.
-func StorageVendor() string { return In(i18n.Locale()).StorageVendor() }
+func StorageVendor() string {
+	return i18n.Say(func(l string) string { return In(l).StorageVendor() })
+}
 
 // StorageVendor says "Vendor"
 // in the language of msgs.
@@ -4369,7 +5173,9 @@ func (msgs Messages) StorageVendor() string {
 
 // StorageCellType says "Storage type"
 // in the language the app shows.
-func StorageCellType() string { return In(i18n.Locale()).StorageCellType() }
+func StorageCellType() string {
+	return i18n.Say(func(l string) string { return In(l).StorageCellType() })
+}
 
 // StorageCellType says "Storage type"
 // in the language of msgs.
@@ -4379,7 +5185,9 @@ func (msgs Messages) StorageCellType() string {
 
 // StorageModel says "Storage model"
 // in the language the app shows.
-func StorageModel() string { return In(i18n.Locale()).StorageModel() }
+func StorageModel() string {
+	return i18n.Say(func(l string) string { return In(l).StorageModel() })
+}
 
 // StorageModel says "Storage model"
 // in the language of msgs.
@@ -4389,7 +5197,9 @@ func (msgs Messages) StorageModel() string {
 
 // StorageChip says "Controller chip"
 // in the language the app shows.
-func StorageChip() string { return In(i18n.Locale()).StorageChip() }
+func StorageChip() string {
+	return i18n.Say(func(l string) string { return In(l).StorageChip() })
+}
 
 // StorageChip says "Controller chip"
 // in the language of msgs.
@@ -4399,7 +5209,9 @@ func (msgs Messages) StorageChip() string {
 
 // StorageFirmware says "Firmware version"
 // in the language the app shows.
-func StorageFirmware() string { return In(i18n.Locale()).StorageFirmware() }
+func StorageFirmware() string {
+	return i18n.Say(func(l string) string { return In(l).StorageFirmware() })
+}
 
 // StorageFirmware says "Firmware version"
 // in the language of msgs.
@@ -4409,7 +5221,9 @@ func (msgs Messages) StorageFirmware() string {
 
 // StorageNANDName says "NAND flash name"
 // in the language the app shows.
-func StorageNANDName() string { return In(i18n.Locale()).StorageNANDName() }
+func StorageNANDName() string {
+	return i18n.Say(func(l string) string { return In(l).StorageNANDName() })
+}
 
 // StorageNANDName says "NAND flash name"
 // in the language of msgs.
@@ -4419,7 +5233,9 @@ func (msgs Messages) StorageNANDName() string {
 
 // StorageMSPVersion says "MSP version"
 // in the language the app shows.
-func StorageMSPVersion() string { return In(i18n.Locale()).StorageMSPVersion() }
+func StorageMSPVersion() string {
+	return i18n.Say(func(l string) string { return In(l).StorageMSPVersion() })
+}
 
 // StorageMSPVersion says "MSP version"
 // in the language of msgs.
@@ -4429,7 +5245,9 @@ func (msgs Messages) StorageMSPVersion() string {
 
 // StorageEncryption says "Encryption"
 // in the language the app shows.
-func StorageEncryption() string { return In(i18n.Locale()).StorageEncryption() }
+func StorageEncryption() string {
+	return i18n.Say(func(l string) string { return In(l).StorageEncryption() })
+}
 
 // StorageEncryption says "Encryption"
 // in the language of msgs.
@@ -4439,7 +5257,9 @@ func (msgs Messages) StorageEncryption() string {
 
 // StorageSystem says "System"
 // in the language the app shows.
-func StorageSystem() string { return In(i18n.Locale()).StorageSystem() }
+func StorageSystem() string {
+	return i18n.Say(func(l string) string { return In(l).StorageSystem() })
+}
 
 // StorageSystem says "System"
 // in the language of msgs.
@@ -4449,7 +5269,9 @@ func (msgs Messages) StorageSystem() string {
 
 // StorageApps says "Apps"
 // in the language the app shows.
-func StorageApps() string { return In(i18n.Locale()).StorageApps() }
+func StorageApps() string {
+	return i18n.Say(func(l string) string { return In(l).StorageApps() })
+}
 
 // StorageApps says "Apps"
 // in the language of msgs.
@@ -4459,7 +5281,9 @@ func (msgs Messages) StorageApps() string {
 
 // StoragePhotos says "Photos"
 // in the language the app shows.
-func StoragePhotos() string { return In(i18n.Locale()).StoragePhotos() }
+func StoragePhotos() string {
+	return i18n.Say(func(l string) string { return In(l).StoragePhotos() })
+}
 
 // StoragePhotos says "Photos"
 // in the language of msgs.
@@ -4469,7 +5293,9 @@ func (msgs Messages) StoragePhotos() string {
 
 // StorageOther says "Other"
 // in the language the app shows.
-func StorageOther() string { return In(i18n.Locale()).StorageOther() }
+func StorageOther() string {
+	return i18n.Say(func(l string) string { return In(l).StorageOther() })
+}
 
 // StorageOther says "Other"
 // in the language of msgs.
@@ -4479,7 +5305,9 @@ func (msgs Messages) StorageOther() string {
 
 // StorageFree says "Free"
 // in the language the app shows.
-func StorageFree() string { return In(i18n.Locale()).StorageFree() }
+func StorageFree() string {
+	return i18n.Say(func(l string) string { return In(l).StorageFree() })
+}
 
 // StorageFree says "Free"
 // in the language of msgs.
@@ -4489,7 +5317,9 @@ func (msgs Messages) StorageFree() string {
 
 // StorageAppsAfterInspect says "App usage is shown after an inspection; until then it counts as Other."
 // in the language the app shows.
-func StorageAppsAfterInspect() string { return In(i18n.Locale()).StorageAppsAfterInspect() }
+func StorageAppsAfterInspect() string {
+	return i18n.Say(func(l string) string { return In(l).StorageAppsAfterInspect() })
+}
 
 // StorageAppsAfterInspect says "App usage is shown after an inspection; until then it counts as Other."
 // in the language of msgs.
@@ -4499,7 +5329,9 @@ func (msgs Messages) StorageAppsAfterInspect() string {
 
 // StorageInfoTitle says "Storage chip"
 // in the language the app shows.
-func StorageInfoTitle() string { return In(i18n.Locale()).StorageInfoTitle() }
+func StorageInfoTitle() string {
+	return i18n.Say(func(l string) string { return In(l).StorageInfoTitle() })
+}
 
 // StorageInfoTitle says "Storage chip"
 // in the language of msgs.
@@ -4509,7 +5341,9 @@ func (msgs Messages) StorageInfoTitle() string {
 
 // StorageLimitsTitle says "Transfer limits"
 // in the language the app shows.
-func StorageLimitsTitle() string { return In(i18n.Locale()).StorageLimitsTitle() }
+func StorageLimitsTitle() string {
+	return i18n.Say(func(l string) string { return In(l).StorageLimitsTitle() })
+}
 
 // StorageLimitsTitle says "Transfer limits"
 // in the language of msgs.
@@ -4519,7 +5353,9 @@ func (msgs Messages) StorageLimitsTitle() string {
 
 // ValueMB says "{mb, number, ::.00} MB"
 // in the language the app shows.
-func ValueMB(mb float64) string { return In(i18n.Locale()).ValueMB(mb) }
+func ValueMB(mb float64) string {
+	return i18n.Say(func(l string) string { return In(l).ValueMB(mb) })
+}
 
 // ValueMB says "{mb, number, ::.00} MB"
 // in the language of msgs.
@@ -4529,7 +5365,9 @@ func (msgs Messages) ValueMB(mb float64) string {
 
 // BatteryCardTitle says "Battery"
 // in the language the app shows.
-func BatteryCardTitle() string { return In(i18n.Locale()).BatteryCardTitle() }
+func BatteryCardTitle() string {
+	return i18n.Say(func(l string) string { return In(l).BatteryCardTitle() })
+}
 
 // BatteryCardTitle says "Battery"
 // in the language of msgs.
@@ -4539,7 +5377,9 @@ func (msgs Messages) BatteryCardTitle() string {
 
 // StorageUsed says "Used"
 // in the language the app shows.
-func StorageUsed() string { return In(i18n.Locale()).StorageUsed() }
+func StorageUsed() string {
+	return i18n.Say(func(l string) string { return In(l).StorageUsed() })
+}
 
 // StorageUsed says "Used"
 // in the language of msgs.
@@ -4550,7 +5390,7 @@ func (msgs Messages) StorageUsed() string {
 // ValueWithPercent says "{value} ({percent, number, ::group-off}%)"
 // in the language the app shows.
 func ValueWithPercent(value string, percent int) string {
-	return In(i18n.Locale()).ValueWithPercent(value, percent)
+	return i18n.Say(func(l string) string { return In(l).ValueWithPercent(value, percent) })
 }
 
 // ValueWithPercent says "{value} ({percent, number, ::group-off}%)"
@@ -4561,7 +5401,9 @@ func (msgs Messages) ValueWithPercent(value string, percent int) string {
 
 // ICloudContacts says "Contacts"
 // in the language the app shows.
-func ICloudContacts() string { return In(i18n.Locale()).ICloudContacts() }
+func ICloudContacts() string {
+	return i18n.Say(func(l string) string { return In(l).ICloudContacts() })
+}
 
 // ICloudContacts says "Contacts"
 // in the language of msgs.
@@ -4571,7 +5413,9 @@ func (msgs Messages) ICloudContacts() string {
 
 // ICloudCalendars says "Calendars"
 // in the language the app shows.
-func ICloudCalendars() string { return In(i18n.Locale()).ICloudCalendars() }
+func ICloudCalendars() string {
+	return i18n.Say(func(l string) string { return In(l).ICloudCalendars() })
+}
 
 // ICloudCalendars says "Calendars"
 // in the language of msgs.
@@ -4581,7 +5425,9 @@ func (msgs Messages) ICloudCalendars() string {
 
 // ICloudSafari says "Safari"
 // in the language the app shows.
-func ICloudSafari() string { return In(i18n.Locale()).ICloudSafari() }
+func ICloudSafari() string {
+	return i18n.Say(func(l string) string { return In(l).ICloudSafari() })
+}
 
 // ICloudSafari says "Safari"
 // in the language of msgs.
@@ -4591,7 +5437,9 @@ func (msgs Messages) ICloudSafari() string {
 
 // ICloudNotes says "Notes"
 // in the language the app shows.
-func ICloudNotes() string { return In(i18n.Locale()).ICloudNotes() }
+func ICloudNotes() string {
+	return i18n.Say(func(l string) string { return In(l).ICloudNotes() })
+}
 
 // ICloudNotes says "Notes"
 // in the language of msgs.
@@ -4601,7 +5449,9 @@ func (msgs Messages) ICloudNotes() string {
 
 // ICloudBackup says "iCloud Backup"
 // in the language the app shows.
-func ICloudBackup() string { return In(i18n.Locale()).ICloudBackup() }
+func ICloudBackup() string {
+	return i18n.Say(func(l string) string { return In(l).ICloudBackup() })
+}
 
 // ICloudBackup says "iCloud Backup"
 // in the language of msgs.
@@ -4611,7 +5461,9 @@ func (msgs Messages) ICloudBackup() string {
 
 // ICloudLastBackup says "Last backup"
 // in the language the app shows.
-func ICloudLastBackup() string { return In(i18n.Locale()).ICloudLastBackup() }
+func ICloudLastBackup() string {
+	return i18n.Say(func(l string) string { return In(l).ICloudLastBackup() })
+}
 
 // ICloudLastBackup says "Last backup"
 // in the language of msgs.
@@ -4621,7 +5473,9 @@ func (msgs Messages) ICloudLastBackup() string {
 
 // ICloudDetailsTitle says "iCloud details"
 // in the language the app shows.
-func ICloudDetailsTitle() string { return In(i18n.Locale()).ICloudDetailsTitle() }
+func ICloudDetailsTitle() string {
+	return i18n.Say(func(l string) string { return In(l).ICloudDetailsTitle() })
+}
 
 // ICloudDetailsTitle says "iCloud details"
 // in the language of msgs.
@@ -4631,7 +5485,9 @@ func (msgs Messages) ICloudDetailsTitle() string {
 
 // ICloudLabel says "iCloud"
 // in the language the app shows.
-func ICloudLabel() string { return In(i18n.Locale()).ICloudLabel() }
+func ICloudLabel() string {
+	return i18n.Say(func(l string) string { return In(l).ICloudLabel() })
+}
 
 // ICloudLabel says "iCloud"
 // in the language of msgs.
@@ -4641,7 +5497,9 @@ func (msgs Messages) ICloudLabel() string {
 
 // ICloudSyncTitle says "Synced with iCloud"
 // in the language the app shows.
-func ICloudSyncTitle() string { return In(i18n.Locale()).ICloudSyncTitle() }
+func ICloudSyncTitle() string {
+	return i18n.Say(func(l string) string { return In(l).ICloudSyncTitle() })
+}
 
 // ICloudSyncTitle says "Synced with iCloud"
 // in the language of msgs.
@@ -4651,7 +5509,9 @@ func (msgs Messages) ICloudSyncTitle() string {
 
 // ICloudSyncNote says "Reminders, Photos and other apps are not reported over USB."
 // in the language the app shows.
-func ICloudSyncNote() string { return In(i18n.Locale()).ICloudSyncNote() }
+func ICloudSyncNote() string {
+	return i18n.Say(func(l string) string { return In(l).ICloudSyncNote() })
+}
 
 // ICloudSyncNote says "Reminders, Photos and other apps are not reported over USB."
 // in the language of msgs.
@@ -4661,7 +5521,9 @@ func (msgs Messages) ICloudSyncNote() string {
 
 // ValueUnread says "Not reported"
 // in the language the app shows.
-func ValueUnread() string { return In(i18n.Locale()).ValueUnread() }
+func ValueUnread() string {
+	return i18n.Say(func(l string) string { return In(l).ValueUnread() })
+}
 
 // ValueUnread says "Not reported"
 // in the language of msgs.
@@ -4671,7 +5533,9 @@ func (msgs Messages) ValueUnread() string {
 
 // ActionICloudDetails says "Details"
 // in the language the app shows.
-func ActionICloudDetails() string { return In(i18n.Locale()).ActionICloudDetails() }
+func ActionICloudDetails() string {
+	return i18n.Say(func(l string) string { return In(l).ActionICloudDetails() })
+}
 
 // ActionICloudDetails says "Details"
 // in the language of msgs.
@@ -4681,7 +5545,9 @@ func (msgs Messages) ActionICloudDetails() string {
 
 // ActionHideIdentifiers says "Hide serial numbers"
 // in the language the app shows.
-func ActionHideIdentifiers() string { return In(i18n.Locale()).ActionHideIdentifiers() }
+func ActionHideIdentifiers() string {
+	return i18n.Say(func(l string) string { return In(l).ActionHideIdentifiers() })
+}
 
 // ActionHideIdentifiers says "Hide serial numbers"
 // in the language of msgs.
@@ -4691,7 +5557,9 @@ func (msgs Messages) ActionHideIdentifiers() string {
 
 // ReportFactsTitle says "Device information"
 // in the language the app shows.
-func ReportFactsTitle() string { return In(i18n.Locale()).ReportFactsTitle() }
+func ReportFactsTitle() string {
+	return i18n.Say(func(l string) string { return In(l).ReportFactsTitle() })
+}
 
 // ReportFactsTitle says "Device information"
 // in the language of msgs.
@@ -4701,7 +5569,9 @@ func (msgs Messages) ReportFactsTitle() string {
 
 // ReportColumnItem says "Check"
 // in the language the app shows.
-func ReportColumnItem() string { return In(i18n.Locale()).ReportColumnItem() }
+func ReportColumnItem() string {
+	return i18n.Say(func(l string) string { return In(l).ReportColumnItem() })
+}
 
 // ReportColumnItem says "Check"
 // in the language of msgs.
@@ -4711,7 +5581,9 @@ func (msgs Messages) ReportColumnItem() string {
 
 // ReportColumnFactory says "Factory value"
 // in the language the app shows.
-func ReportColumnFactory() string { return In(i18n.Locale()).ReportColumnFactory() }
+func ReportColumnFactory() string {
+	return i18n.Say(func(l string) string { return In(l).ReportColumnFactory() })
+}
 
 // ReportColumnFactory says "Factory value"
 // in the language of msgs.
@@ -4721,7 +5593,9 @@ func (msgs Messages) ReportColumnFactory() string {
 
 // ReportColumnRead says "Read value"
 // in the language the app shows.
-func ReportColumnRead() string { return In(i18n.Locale()).ReportColumnRead() }
+func ReportColumnRead() string {
+	return i18n.Say(func(l string) string { return In(l).ReportColumnRead() })
+}
 
 // ReportColumnRead says "Read value"
 // in the language of msgs.
@@ -4731,7 +5605,9 @@ func (msgs Messages) ReportColumnRead() string {
 
 // ReportColumnResult says "Result"
 // in the language the app shows.
-func ReportColumnResult() string { return In(i18n.Locale()).ReportColumnResult() }
+func ReportColumnResult() string {
+	return i18n.Say(func(l string) string { return In(l).ReportColumnResult() })
+}
 
 // ReportColumnResult says "Result"
 // in the language of msgs.

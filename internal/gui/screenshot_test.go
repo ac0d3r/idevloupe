@@ -21,15 +21,17 @@ func TestScreenshots(t *testing.T) {
 		raw.Root["DeviceName"] = l.name
 
 		home := testApp()
-		h := &devState{dev: dev, phase: phaseReady, info: raw, infoTime: testTime}
+		h := newDevState(dev)
+		h.phase, h.info, h.infoTime = phaseReady, raw, testTime
 		h.basic.DeviceName = l.name
-		home.devices, home.selected = []*devState{h}, dev.UDID
+		home.show(dev.UDID, h)
 		shotIn(t, home, "screenshot-home-"+l.suffix, false, l.lang)
 
 		a := testApp()
-		d := &devState{dev: dev, phase: phaseDone, raw: raw, time: testTime}
+		d := newDevState(dev)
+		d.phase, d.raw, d.time = phaseDone, raw, testTime
 		d.basic.DeviceName = l.name
-		a.devices, a.selected = []*devState{d}, dev.UDID
+		a.show(dev.UDID, d)
 		shotIn(t, a, "screenshot-"+l.suffix, false, l.lang)
 	}
 }

@@ -12,6 +12,7 @@ import (
 	"github.com/egoist/mygo/ui"
 
 	"github.com/ac0d3r/idevloupe/internal/inspect"
+	"github.com/ac0d3r/idevloupe/internal/locales"
 	"github.com/ac0d3r/idevloupe/pkg/lockdown"
 	"github.com/ac0d3r/idevloupe/pkg/services"
 	"github.com/ac0d3r/idevloupe/pkg/usbmux"
@@ -89,10 +90,22 @@ func iphoneXRaw() *inspect.RawData {
 	return raw
 }
 
+func testDev(id int, udid string, p phase) *devState {
+	d := newDevState(usbmux.Device{DeviceID: id, UDID: udid, ConnectionType: "USB"})
+	d.phase = p
+	return d
+}
+
+func (a *App) show(udid string, devs ...*devState) {
+	a.devices.Set(devs)
+	a.selected.Set(udid)
+}
+
 func TestPartsAndBatteryInUI(t *testing.T) {
 	a := testApp()
-	d := &devState{dev: usbmux.Device{DeviceID: 3, UDID: "x", ConnectionType: "USB"}, phase: phaseDone, raw: iphoneXRaw(), time: testTime}
-	a.devices, a.selected = []*devState{d}, "x"
+	d := testDev(3, "x", phaseDone)
+	d.raw, d.time = iphoneXRaw(), testTime
+	a.show("x", d)
 	tt := shot(t, a, "x-report", false)
 	texts := strings.Join(tt.Texts(), "\n")
 	for _, w := range []string{"面容 ID 自检", "返回代码 8，请实测", "电池健康", "76%", "1575 次", "需人工核对", "原彩显示", "检测项", "出厂值", "读取值", "结果"} {
@@ -100,7 +113,7 @@ func TestPartsAndBatteryInUI(t *testing.T) {
 			t.Errorf("report lacks %q", w)
 		}
 	}
-	tt.Wheel(700, 500, 0, -3000)
+	tt.Wheel(ui.Point{X: 700, Y: 500}, 0, -3000, false, 0)
 	tt.Frame()
 	if dir := os.Getenv("SHOT_DIR"); dir != "" {
 		f, err := os.Create(filepath.Join(dir, "x-report-bottom.png"))
@@ -130,10 +143,10 @@ func TestTouchIDInUI(t *testing.T) {
 		AFC2: &f, MC: &services.MCInfo{},
 	}
 	a := testApp()
-	d := &devState{dev: usbmux.Device{DeviceID: 5, UDID: "8", ConnectionType: "USB"}, phase: phaseDone,
-		raw: raw, time: testTime}
+	d := testDev(5, "8", phaseDone)
+	d.raw, d.time = raw, testTime
 	d.basic.DeviceName = "iPhone 8"
-	a.devices, a.selected = []*devState{d}, "8"
+	a.show("8", d)
 	if got := d.subtitle("zh-Hans"); got != "iPhone 8" {
 		t.Errorf("subtitle %q: no separator without a capacity", got)
 	}
@@ -147,11 +160,15 @@ func TestTouchIDInUI(t *testing.T) {
 	if strings.Contains(texts, "面容 ID") {
 		t.Error("report shows Face ID on a Touch ID model")
 	}
-	a.hideIDs = true
-	texts = strings.Join(shot(t, a, "8-report-hidden", false).Texts(), "\n")
+	// The check box hides the identifiers in place.
+	if err := tt.Click("隐藏序列号"); err != nil {
+		t.Fatal(err)
+	}
+	texts = strings.Join(tt.Texts(), "\n")
 	if strings.Contains(texts, "FFNZM42CJC6C") || !strings.Contains(texts, "FFN***C6C") {
 		t.Errorf("serial not hidden in\n%s", texts)
 	}
+	saveShot(t, tt, "8-report-hidden")
 }
 
 var testTime = time.Date(2026, 11, 5, 12, 0, 0, 0, time.Local)
@@ -161,22 +178,47 @@ func shot(t *testing.T, a *App, name string, dark bool) *ui.Tester {
 }
 
 func shotIn(t *testing.T, a *App, name string, dark bool, lang string) *ui.Tester {
+	t.Helper()
 	tt := ui.NewTester(a.View, 1180, 780)
 	tt.SetLocale(lang)
 	tt.SetDark(dark)
 	tt.SetScale(2)
 	tt.Frame()
-	if dir := os.Getenv("SHOT_DIR"); dir != "" {
-		f, err := os.Create(filepath.Join(dir, name+".png"))
-		if err != nil {
-			t.Fatal(err)
-		}
-		defer f.Close()
-		if err := png.Encode(f, tt.Image()); err != nil {
-			t.Fatal(err)
-		}
-	}
+	checkReactive(t, tt)
+	saveShot(t, tt, name)
 	return tt
+}
+
+// checkReactive fails on the mistakes of the 1.0 model the tester sees:
+// signals read once where they should be followed, effects that follow
+// nothing, and signals written while the view is made.
+func checkReactive(t *testing.T, tt *ui.Tester) {
+	t.Helper()
+	if u := tt.Untracked(); len(u) > 0 {
+		t.Errorf("untracked signal reads: %v", u)
+	}
+	if e := tt.StaticEffects(); len(e) > 0 {
+		t.Errorf("effects following nothing: %v", e)
+	}
+	if w := tt.OwnedWrites(); len(w) > 0 {
+		t.Errorf("signals written while the view is made: %v", w)
+	}
+}
+
+func saveShot(t *testing.T, tt *ui.Tester, name string) {
+	t.Helper()
+	dir := os.Getenv("SHOT_DIR")
+	if dir == "" {
+		return
+	}
+	f, err := os.Create(filepath.Join(dir, name+".png"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer f.Close()
+	if err := png.Encode(f, tt.Image()); err != nil {
+		t.Fatal(err)
+	}
 }
 
 func testApp() *App {
@@ -192,27 +234,28 @@ func TestViews(t *testing.T) {
 		t.Errorf("empty state texts %q", tt.Texts())
 	}
 
-	dev := usbmux.Device{DeviceID: 1, UDID: "00008110-001A2B3C4D5E6F70", ConnectionType: "USB"}
-	d := &devState{dev: dev, phase: phaseDone, raw: sampleRaw(), time: testTime}
+	d := testDev(1, "00008110-001A2B3C4D5E6F70", phaseDone)
+	d.raw, d.time = sampleRaw(), testTime
 	d.basic.DeviceName = "Ada 的 iPhone"
-	pair := &devState{dev: usbmux.Device{DeviceID: 2, UDID: "x2", ConnectionType: "USB"}, phase: phasePairing, step: errorStep(lockdown.ErrPairingPending)}
+	pair := testDev(2, "x2", phasePairing)
+	pair.step = errorStep(lockdown.ErrPairingPending)
 	pair.basic.ProductType = "iPhone17,1"
-	a.devices = []*devState{d, pair}
-	a.selected = d.dev.UDID
+	a.show(d.dev.UDID, d, pair)
 	tt = shot(t, a, "report", false)
 	shot(t, a, "report-dark", true)
 	if !tt.HasText("检测项") {
 		t.Error("checks table missing")
 	}
-	a.selected = "x2"
+	a.selected.Set("x2")
 	shot(t, a, "pairing", false)
 }
 
 func TestOverview(t *testing.T) {
 	a := testApp()
-	d := &devState{dev: usbmux.Device{DeviceID: 1, UDID: "u", ConnectionType: "USB"}, phase: phaseReady, info: sampleRaw(), infoTime: testTime}
-	a.devices, a.selected = []*devState{d}, "u"
-	a.detailsOpen = true
+	d := testDev(1, "u", phaseReady)
+	d.info, d.infoTime = sampleRaw(), testTime
+	a.show("u", d)
+	a.detailsOpen.Set(true)
 	tt := shot(t, a, "overview", false)
 	texts := strings.Join(tt.Texts(), "\n")
 	for _, w := range []string{"iPhone 13 Pro", "验机", "已激活", "激活锁", "已开启", "H4K2L9QXWT", "电池健康", "84%", "612 次", "100.00 GB", "156.00 GB（61%）", "设备详情", "硬件", "电池信息", "76%", "--"} {
@@ -231,7 +274,7 @@ func TestOverview(t *testing.T) {
 	}
 	t.Setenv("USBMUXD_SOCKET_ADDRESS", "tcp://127.0.0.1:1")
 	a.update = func(func()) {}
-	a.detailsOpen = false
+	a.detailsOpen.Set(false)
 	tt = shot(t, a, "overview", false)
 	if err := tt.Click("验机"); err != nil {
 		t.Fatal(err)
@@ -239,12 +282,16 @@ func TestOverview(t *testing.T) {
 	if d.phase != phaseInspecting || d.info == nil {
 		t.Errorf("phase %v, info %v after clicking Inspect", d.phase, d.info != nil)
 	}
+	if !tt.HasText("正在检测") {
+		t.Errorf("no progress after clicking Inspect in %q", tt.Texts())
+	}
 }
 
 func TestLanguagesInUI(t *testing.T) {
 	a := testApp()
-	d := &devState{dev: usbmux.Device{DeviceID: 3, UDID: "x", ConnectionType: "USB"}, phase: phaseDone, raw: iphoneXRaw(), time: testTime}
-	a.devices, a.selected = []*devState{d}, "x"
+	d := testDev(3, "x", phaseDone)
+	d.raw, d.time = iphoneXRaw(), testTime
+	a.show("x", d)
 	for lang, want := range map[string][]string{
 		"en": {"Some items need attention", "Factory value", "Face ID self test", "Code 8, test it", "Battery health", "Export report", "Connected devices", "English"},
 		"de": {"Einige Punkte erfordern Aufmerksamkeit", "Werkswert", "Face ID-Selbsttest", "Code 8, bitte testen", "Batteriezustand", "Bericht exportieren", "Verbundene Geräte", "Deutsch"},
@@ -267,7 +314,7 @@ func TestLanguagesInUI(t *testing.T) {
 		}
 	}
 	shotIn(t, a, "en-empty", false, "en")
-	a.devices = nil
+	a.devices.Set(nil)
 	shotIn(t, a, "de-empty", false, "de")
 }
 
@@ -289,12 +336,14 @@ func TestLanguagePicker(t *testing.T) {
 	if got != "de" {
 		t.Errorf("chose %q, want de", got)
 	}
+	checkReactive(t, tt)
 }
 
 func TestHomeInspected(t *testing.T) {
 	a := testApp()
-	d := &devState{dev: usbmux.Device{DeviceID: 3, UDID: "x", ConnectionType: "USB"}, phase: phaseReady, raw: iphoneXRaw(), time: testTime}
-	a.devices, a.selected = []*devState{d}, "x"
+	d := testDev(3, "x", phaseReady)
+	d.raw, d.time = iphoneXRaw(), testTime
+	a.show("x", d)
 	tt := shot(t, a, "home-inspected", false)
 	texts := strings.Join(tt.Texts(), "\n")
 	for _, w := range []string{"存在需要注意的项目", "查看报告", "部件", "注意"} {
@@ -305,11 +354,11 @@ func TestHomeInspected(t *testing.T) {
 	if err := tt.Click("查看报告"); err != nil {
 		t.Fatal(err)
 	}
-	if d.phase != phaseDone {
-		t.Errorf("phase %v after View report", d.phase)
+	if d.phase != phaseDone || !tt.HasText("检测项") {
+		t.Errorf("phase %v after View report, texts %q", d.phase, tt.Texts())
 	}
-	d.phase = phaseReady
-	a.detailsOpen = true
+	d.setPhase(phaseReady)
+	a.detailsOpen.Set(true)
 	tt = shot(t, a, "home-details", false)
 	if !tt.HasText("关闭") || !tt.HasText("硬件") {
 		t.Errorf("details modal texts %q", tt.Texts())
@@ -317,7 +366,53 @@ func TestHomeInspected(t *testing.T) {
 	if err := tt.Click("关闭"); err != nil {
 		t.Fatal(err)
 	}
-	if a.detailsOpen {
+	if a.detailsOpen.Peek() || tt.HasText("硬件") {
 		t.Error("Close left the details open")
 	}
+}
+
+// TestLiveUpdates checks that the views follow what changes while the
+// window is open: devices coming and going, their progress, and the language.
+func TestLiveUpdates(t *testing.T) {
+	a := testApp()
+	tt := shot(t, a, "live-empty", false)
+	if !tt.HasText("连接你的 iPhone") {
+		t.Fatalf("empty state texts %q", tt.Texts())
+	}
+
+	d := testDev(7, "live", phaseConnecting)
+	d.basic.DeviceName = "Ada 的 iPhone"
+	d.step = stepOf(locales.Messages.StepConnecting)
+	a.show("live", d)
+	tt.Frame()
+	if !tt.HasText("Ada 的 iPhone") || tt.HasText("连接你的 iPhone") {
+		t.Fatalf("attached device not shown in %q", tt.Texts())
+	}
+	step := locales.In("zh-Hans").StepDeviceInfo()
+	d.step = stepOf(locales.Messages.StepDeviceInfo)
+	d.changed()
+	tt.Frame()
+	if !tt.HasText(step + "…") {
+		t.Errorf("step %q not shown in %q", step, tt.Texts())
+	}
+
+	d.info, d.infoTime, d.phase = sampleRaw(), testTime, phaseReady
+	d.changed()
+	tt.Frame()
+	if !tt.HasText("H4K2L9QXWT") {
+		t.Errorf("overview not shown when ready in %q", tt.Texts())
+	}
+
+	tt.SetLocale("en")
+	tt.Frame()
+	if !tt.HasText("Connected devices") || !tt.HasText("Inspect") {
+		t.Errorf("language change not shown in %q", tt.Texts())
+	}
+
+	a.devices.Set(nil)
+	tt.Frame()
+	if !tt.HasText("Connect an iPhone") {
+		t.Errorf("detached device still shown in %q", tt.Texts())
+	}
+	checkReactive(t, tt)
 }

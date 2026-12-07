@@ -4,6 +4,7 @@ import (
 	"runtime"
 
 	"github.com/egoist/mygo/i18n"
+	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
 	"github.com/ac0d3r/idevloupe/internal/inspect"
@@ -22,24 +23,24 @@ var monoFont = func() string {
 	return "monospace"
 }()
 
-var infoBlue = ui.Hex("#3b82f6")
+var infoBlue = s.Hex("#3b82f6")
 
-func statusColor(t *ui.Theme, s inspect.Status) ui.Color {
-	switch s {
+func statusColor(st inspect.Status) s.Color {
+	switch st {
 	case inspect.Pass:
-		return t.Success
+		return s.Palette.Success
 	case inspect.Info:
 		return infoBlue
 	case inspect.Warn:
-		return t.Warning
+		return s.Palette.Warning
 	case inspect.Fail:
-		return t.Danger
+		return s.Palette.Danger
 	}
-	return t.TextMuted
+	return s.Palette.TextMuted
 }
 
-func statusIcon(s inspect.Status) *ui.SVG {
-	switch s {
+func statusIcon(st inspect.Status) *ui.SVG {
+	switch st {
 	case inspect.Pass:
 		return icCheck
 	case inspect.Info:
@@ -52,233 +53,265 @@ func statusIcon(s inspect.Status) *ui.SVG {
 	return icHelp
 }
 
-func sidebarBg(t *ui.Theme) ui.Color { return t.Background.Mix(t.Text, 0.035) }
+// sidebarBg mixes the themes' own colors: those of the palette are resolved
+// as they paint and cannot be mixed.
+var sidebarBg = s.LightDark(sidebarTint(ui.LightTheme()), sidebarTint(ui.DarkTheme()))
 
-func card(c *ui.Context) ui.Element {
-	t := c.Theme()
-	return ui.Column(c).Radius(10).Background(t.Background).Border(1, t.Border).
-		Shadow(0, 1, 2, 0, ui.RGBA(0, 0, 0, 0.04))
+func sidebarTint(t *ui.Theme) s.Color { return t.Background.Mix(t.Text, 0.035) }
+
+var (
+	cardStyle = s.Of(s.Radius(10), s.Background(s.Palette.Background), s.BorderWidth(1), s.BorderColor(s.Palette.Border),
+		s.Shadow(s.BoxShadow{Y: 1, Blur: 2, Color: s.RGBA(0, 0, 0, 0.04)}))
+	mutedStyle = s.Of(s.FontSize(12), s.TextColor(s.Palette.TextMuted))
+	centerBoth = s.Of(s.Align(s.Center), s.Justify(s.Center))
+	bold       = s.FontWeight(s.Bold)
+	oneLine    = s.SingleLine(true)
+)
+
+func card() ui.Element { return ui.Column().Style(cardStyle) }
+
+func muted[V ui.StringValue](v V) ui.Element { return ui.Text(v).Style(mutedStyle) }
+
+func circle(size float32, bg s.Color) ui.Element {
+	return ui.Box().Style(s.Width(size), s.Height(size), s.Radius(size/2), centerBoth, s.Background(bg))
 }
 
-func muted(c *ui.Context, s string) ui.Element {
-	return ui.Text(c, s).FontSize(12).TextColor(c.Theme().TextMuted)
-}
-
-func (a *App) View(c *ui.Context) {
-	t := *c.Theme()
-	t.Radius = 7
-	c.SetTheme(&t)
-	if a.toast != "" {
-		c.Toast(a.toast)
-		a.toast = ""
-	}
-	for _, d := range a.devices {
-		d.overviewIn(c.Locale())
-		d.reportIn(c.Locale())
-	}
-	ui.Row(c).Fill().AlignItems(ui.Stretch).Children(func() {
-		a.sidebar(c)
-		ui.Column(c).Grow(1).MinWidth(0).Children(func() {
-			a.mainPane(c)
-		})
+func (a *App) View() {
+	c := ui.Current()
+	light, dark := *ui.LightTheme(), *ui.DarkTheme()
+	light.Radius, dark.Radius = 7, 7
+	c.SetThemes(&light, &dark)
+	ui.Row().Style(s.Width(s.Fill), s.Height(s.Fill), s.Align(s.Stretch)).Children(func() {
+		a.sidebar()
+		ui.Column().Style(s.Grow(1), s.MinWidth(0)).Children(a.mainPane)
 	})
 }
 
-func (a *App) sidebar(c *ui.Context) {
-	t := c.Theme()
+func (a *App) sidebar() {
+	c := ui.Current()
 	m := locales.In(c.Locale())
-	ui.Column(c).Width(248).Background(sidebarBg(t)).BorderWidth(0, 1, 0, 0).BorderColor(t.Border).
-		Padding(18, 12).Gap(6).Children(func() {
-		ui.Row(c).Gap(10).Padding(0, 6, 14, 6).Children(func() {
-			logo(c, 34, 9, 20)
-			ui.Column(c).Gap(1).Children(func() {
-				ui.Text(c, "iDevLoupe").FontSize(15).Bold()
-				muted(c, m.AppTagline())
+	ui.Column().Style(s.Width(248), s.Background(sidebarBg), s.BorderWidth(0, 1, 0, 0), s.BorderColor(s.Palette.Border),
+		s.Padding(18, 12), s.Gap(6)).Children(func() {
+		ui.Row().Style(s.Gap(10), s.Padding(0, 6, 14, 6)).Children(func() {
+			logo(34, 9, 20)
+			ui.Column().Style(s.Gap(1)).Children(func() {
+				ui.Text("iDevLoupe").Style(s.FontSize(15), bold)
+				muted(m.AppTagline())
 			})
 		})
-		muted(c, m.SidebarDevices()).Padding(4, 8).FontWeight(600)
-		if len(a.devices) == 0 {
-			ui.Column(c).Padding(10, 8).Gap(4).Children(func() {
-				ui.Text(c, m.SidebarNoDevice()).FontSize(13)
-				muted(c, m.SidebarNoDeviceHint()).Wrap()
+		muted(m.SidebarDevices()).Style(s.Padding(4, 8), s.FontWeight(s.Semibold))
+		ui.Show(func() bool { return len(a.devices.Get()) == 0 }, func() {
+			ui.Column().Style(s.Padding(10, 8), s.Gap(4)).Children(func() {
+				ui.Text(m.SidebarNoDevice()).Style(s.FontSize(13))
+				muted(m.SidebarNoDeviceHint())
 			})
-		}
-		cur := a.current()
-		for _, d := range a.devices {
-			a.deviceItem(c.Key(d.dev.UDID), d, d == cur)
-		}
-		if a.muxErr != nil {
-			ui.Column(c).Margin(8, 0).Padding(10).Gap(4).Radius(8).Background(t.Danger.Alpha(0.1)).Children(func() {
-				ui.Text(c, m.SidebarNoUsbmuxd()).FontSize(12).Bold().TextColor(t.Danger)
-				muted(c, inspect.ErrorText(c.Locale(), a.muxErr)).Wrap()
+		})
+		ui.For(a.devices, func(d *devState) string { return d.dev.UDID }, a.deviceItem)
+		ui.Show(func() bool { return a.muxErr.Get() != nil }, func() {
+			ui.Column().Style(s.Margin(8, 0), s.Padding(10), s.Gap(4), s.Radius(8), s.Background(s.Palette.Danger.Alpha(0.1))).Children(func() {
+				ui.Text(m.SidebarNoUsbmuxd()).Style(s.FontSize(12), bold, s.TextColor(s.Palette.Danger))
+				muted(func() string {
+					if err := a.muxErr.Get(); err != nil {
+						return inspect.ErrorText(c.Locale(), err)
+					}
+					return ""
+				})
 			})
-		}
-		ui.Spacer(c)
-		a.languagePicker(c)
-		muted(c, m.SidebarPrivacy()).Padding(0, 8).Wrap()
+		})
+		ui.Spacer()
+		a.languagePicker()
+		muted(m.SidebarPrivacy()).Style(s.Padding(0, 8))
 	})
 }
 
-func (a *App) languagePicker(c *ui.Context) {
-	lang := c.Locale()
+func (a *App) languagePicker() {
+	c := ui.Current()
 	names := make([]string, len(languages))
-	chosen := ""
 	for i, tag := range languages {
 		names[i] = i18n.Autonym(tag)
-		if i18n.Match([]string{lang}, []string{tag}) == tag {
-			chosen = names[i]
-		}
 	}
-	ui.Row(c).Gap(8).Padding(0, 8, 4, 8).Children(func() {
-		ui.Icon(c, icGlobe).TextColor(c.Theme().TextMuted)
-		if ui.Select(c, &chosen, names).Grow(1).Label(locales.In(lang).FieldLanguage()).Changed() {
+	chosen := ui.NewSignal("")
+	ui.Watch(c.Locale, func(lang, _ string) {
+		for i, tag := range languages {
+			if i18n.Match([]string{lang}, []string{tag}) == tag {
+				chosen.Set(names[i])
+			}
+		}
+	})
+	ui.Row().Style(s.Gap(8), s.Padding(0, 8, 4, 8)).Children(func() {
+		ui.Icon(icGlobe).Style(s.TextColor(s.Palette.TextMuted))
+		ui.Select(chosen, names).Label(locales.In(c.Locale()).FieldLanguage()).OnChange(func() {
 			for i, n := range names {
-				if n == chosen {
+				if n == chosen.Peek() {
 					a.setLocale(languages[i])
 				}
 			}
-		}
+		}).Style(s.Grow(1))
 	})
 }
 
-func (a *App) deviceItem(c *ui.Context, d *devState, selected bool) {
-	t := c.Theme()
-	lang := c.Locale()
-	item := ui.Row(c).Gap(10).Padding(9, 10).Radius(8).Cursor(ui.CursorPointer).Label(d.title(lang))
-	if selected {
-		item.Background(t.Accent.Alpha(0.14))
-	} else if item.Hovered() {
-		item.Background(t.Text.Alpha(0.05))
-	}
-	if item.Clicked() {
-		a.selected = d.dev.UDID
-	}
-	var dot ui.Color
-	switch {
-	case d.report != nil && (d.phase == phaseDone || d.phase == phaseReady):
-		_, st := d.report.Verdict()
-		dot = statusColor(t, st)
-	case d.phase == phaseReady:
-		dot = t.Accent
-	}
+func (d *devState) dot() s.Color {
 	switch d.phase {
 	case phaseDone, phaseReady:
+		if d.report != nil {
+			_, st := d.report.Verdict()
+			return statusColor(st)
+		}
+		if d.phase == phaseReady {
+			return s.Palette.Accent
+		}
+		return s.Transparent
 	case phaseError:
-		dot = t.Danger
+		return s.Palette.Danger
 	case phasePairing:
-		dot = t.Warning
-	default:
-		dot = infoBlue
+		return s.Palette.Warning
 	}
-	item.Children(func() {
-		ui.Icon(c, icPhone).FontSize(20).TextColor(t.TextMuted)
-		ui.Column(c).Grow(1).MinWidth(0).Gap(1).Children(func() {
-			ui.Text(c, d.title(lang)).FontSize(13).FontWeight(600).SingleLine()
-			sub := d.subtitle(lang)
-			if d.dev.ConnectionType == "Network" {
-				sub += " · Wi-Fi"
-			}
-			muted(c, sub).SingleLine()
+	return infoBlue
+}
+
+func (a *App) deviceItem(d *devState) {
+	c := ui.Current()
+	title := func() string { d.track(); return d.title(c.Locale()) }
+	ui.Row().Style(s.Gap(10), s.Padding(9, 10), s.Radius(8), s.Cursor(s.CursorPointer), s.Dynamic(func() s.Attr {
+		if a.current() == d {
+			return s.Background(s.Palette.Accent.Alpha(0.14))
+		}
+		return s.Hover(s.Background(s.Palette.Text.Alpha(0.05)))
+	})).Label(title).OnClick(func() { a.selected.Set(d.dev.UDID) }).Children(func() {
+		ui.Icon(icPhone).Style(s.FontSize(20), s.TextColor(s.Palette.TextMuted))
+		ui.Column().Style(s.Grow(1), s.MinWidth(0), s.Gap(1)).Children(func() {
+			ui.Text(title).Style(s.FontSize(13), s.FontWeight(s.Semibold), oneLine)
+			muted(func() string {
+				d.track()
+				sub := d.subtitle(c.Locale())
+				if d.dev.ConnectionType == "Network" {
+					sub += " · Wi-Fi"
+				}
+				return sub
+			}).Style(oneLine)
 		})
-		ui.Box(c).Size(8, 8).Radius(4).Background(dot)
+		ui.Box().Style(s.Width(8), s.Height(8), s.Radius(4), s.Background(func() s.Color { d.track(); return d.dot() }))
 	})
 }
 
-func (a *App) mainPane(c *ui.Context) {
-	d := a.current()
-	if d == nil {
-		a.emptyState(c)
-		return
-	}
-	lang := c.Locale()
+// paneKey is what decides what the main pane shows: it is made anew as it
+// changes, and follows what changes within it in bindings.
+type paneKey struct {
+	udid  string
+	phase phase
+	lang  string
+}
+
+func (a *App) mainPane() {
+	c := ui.Current()
+	ui.DynamicOn(func() paneKey {
+		lang := c.Locale()
+		d := a.current()
+		if d == nil {
+			return paneKey{lang: lang}
+		}
+		d.track()
+		return paneKey{d.dev.UDID, d.phase, lang}
+	}, func(k paneKey) {
+		d := a.find(k.udid)
+		if d == nil {
+			a.emptyState(k.lang)
+			return
+		}
+		a.devicePane(d, k.lang)
+	})
+}
+
+func (a *App) devicePane(d *devState, lang string) {
+	c := ui.Current()
 	m := locales.In(lang)
-	step := ""
-	if d.step != nil {
-		step = d.step(lang)
+	step := func() string {
+		d.track()
+		if d.step == nil {
+			return ""
+		}
+		return d.step(c.Locale())
 	}
 	switch d.phase {
 	case phaseReady:
-		a.overviewView(c, d)
+		a.overviewView(d, lang)
 	case phaseDone:
-		a.reportView(c, d)
+		a.reportView(d, lang)
 	case phasePairing:
-		centered(c, func() {
-			ui.Box(c).Size(72, 72).Radius(36).Center().Background(c.Theme().Warning.Alpha(0.14)).Children(func() {
-				ui.Icon(c, icHand).FontSize(34).TextColor(c.Theme().Warning)
+		centered(func() {
+			circle(72, s.Palette.Warning.Alpha(0.14)).Children(func() {
+				ui.Icon(icHand).Style(s.FontSize(34), s.TextColor(s.Palette.Warning))
 			})
-			ui.Text(c, m.PairingTitle()).FontSize(20).Bold()
-			ui.Text(c, step).TextColor(c.Theme().TextMuted).TextAlign(ui.Center)
-			muted(c, m.PairingHint()).TextAlign(ui.Center)
-			ui.Spinner(c).Margin(6, 0, 0, 0)
+			ui.Text(m.PairingTitle()).Style(s.FontSize(20), bold)
+			ui.Text(step).Style(s.TextColor(s.Palette.TextMuted), s.TextAlign(s.Center))
+			muted(m.PairingHint()).Style(s.TextAlign(s.Center))
+			ui.Spinner().Style(s.Margin(6, 0, 0, 0))
 		})
 	case phaseError:
-		centered(c, func() {
-			ui.Box(c).Size(72, 72).Radius(36).Center().Background(c.Theme().Danger.Alpha(0.12)).Children(func() {
-				ui.Icon(c, icAlert).FontSize(32).TextColor(c.Theme().Danger)
+		centered(func() {
+			circle(72, s.Palette.Danger.Alpha(0.12)).Children(func() {
+				ui.Icon(icAlert).Style(s.FontSize(32), s.TextColor(s.Palette.Danger))
 			})
-			ui.Text(c, m.ErrorTitle()).FontSize(20).Bold()
+			ui.Text(m.ErrorTitle()).Style(s.FontSize(20), bold)
 			if d.err != nil {
-				ui.Text(c, inspect.ErrorText(lang, d.err)).TextColor(c.Theme().TextMuted).TextAlign(ui.Center).Selectable().MaxWidth(520).Wrap()
+				ui.Text(inspect.ErrorText(lang, d.err)).Selectable().Style(s.TextColor(s.Palette.TextMuted), s.TextAlign(s.Center), s.MaxWidth(520))
 			}
-			if ui.PrimaryButton(c, m.Retry()).Margin(6, 0, 0, 0).Clicked() {
+			ui.PrimaryButton(m.Retry()).Style(s.Margin(6, 0, 0, 0)).OnClick(func() {
 				if d.info != nil {
 					a.inspectDevice(d)
 				} else {
 					a.start(d)
 				}
-			}
+			})
 		})
 	default:
-		centered(c, func() {
-			ui.Spinner(c).Size(36, 36)
-			ui.Text(c, d.title(lang)).FontSize(20).Bold()
-			if s := d.subtitle(lang); s != "" {
-				muted(c, s)
-			}
-			ui.Text(c, step+"…").TextColor(c.Theme().TextMuted)
+		subtitle := func() string { d.track(); return d.subtitle(c.Locale()) }
+		centered(func() {
+			ui.Spinner().Style(s.Width(36), s.Height(36))
+			ui.Text(func() string { d.track(); return d.title(c.Locale()) }).Style(s.FontSize(20), bold)
+			ui.Show(func() bool { return subtitle() != "" }, func() { muted(subtitle) })
+			ui.Text(func() string { return step() + "…" }).Style(s.TextColor(s.Palette.TextMuted))
 		})
 	}
 }
 
-func centered(c *ui.Context, fn func()) {
-	ui.Column(c).Fill().Center().Gap(10).Padding(32).Children(fn)
+func centered(fn func()) {
+	ui.Column().Style(s.Width(s.Fill), s.Height(s.Fill), centerBoth, s.Gap(10), s.Padding(32)).Children(fn)
 }
 
-func (a *App) emptyState(c *ui.Context) {
-	t := c.Theme()
-	m := locales.In(c.Locale())
-	centered(c, func() {
-		ui.Box(c).Size(88, 88).Radius(44).Center().Background(t.Accent.Alpha(0.1)).Children(func() {
-			ui.Icon(c, icPlug).FontSize(40).TextColor(t.Accent)
+func (a *App) emptyState(lang string) {
+	m := locales.In(lang)
+	centered(func() {
+		circle(88, s.Palette.Accent.Alpha(0.1)).Children(func() {
+			ui.Icon(icPlug).Style(s.FontSize(40), s.TextColor(s.Palette.Accent))
 		})
-		ui.Text(c, m.EmptyTitle()).FontSize(22).Bold().Margin(6, 0, 0, 0)
-		muted(c, m.EmptySubtitle()).FontSize(13).TextAlign(ui.Center).MaxWidth(560).Wrap()
-		ui.Row(c).Gap(12).Margin(18, 0, 0, 0).AlignItems(ui.Stretch).Children(func() {
-			for i, s := range []string{m.EmptyStepConnect(), m.EmptyStepTrust(), m.EmptyStepDone()} {
-				card(c).Width(180).Padding(14).Gap(6).Children(func() {
-					ui.Box(c).Size(24, 24).Radius(12).Center().Background(t.Accent).Children(func() {
-						ui.Textf(c, "%d", i+1).FontSize(12).Bold().TextColor(t.AccentText)
+		ui.Text(m.EmptyTitle()).Style(s.FontSize(22), bold, s.Margin(6, 0, 0, 0))
+		muted(m.EmptySubtitle()).Style(s.FontSize(13), s.TextAlign(s.Center), s.MaxWidth(560))
+		ui.Row().Style(s.Gap(12), s.Margin(18, 0, 0, 0), s.Align(s.Stretch)).Children(func() {
+			for i, step := range []string{m.EmptyStepConnect(), m.EmptyStepTrust(), m.EmptyStepDone()} {
+				card().Style(s.Width(180), s.Padding(14), s.Gap(6)).Children(func() {
+					circle(24, s.Palette.Accent).Children(func() {
+						ui.Textf("%d", i+1).Style(s.FontSize(12), bold, s.TextColor(s.Palette.AccentText))
 					})
-					ui.Text(c, s).FontSize(13).Wrap()
+					ui.Text(step).Style(s.FontSize(13))
 				})
 			}
 		})
 	})
 }
 
-func sectionsGrid(c *ui.Context, secs []inspect.Section, columns int) {
-	t := c.Theme()
-	ui.Grid(c).Columns(columns).Gap(16).AlignItems(ui.Start).Children(func() {
+func sectionsGrid(secs []inspect.Section, columns func() s.TrackList) {
+	ui.Box().Style(s.Columns(columns), s.Gap(16), s.Align(s.Start)).Children(func() {
 		for _, sec := range secs {
-			card(c.Key(sec.Title)).Padding(14, 16).Gap(10).Children(func() {
-				ui.Text(c, sec.Title).FontSize(13).Bold()
+			card().Style(s.Padding(14, 16), s.Gap(10)).Children(func() {
+				ui.Text(sec.Title).Style(s.FontSize(13), bold)
 				if sec.Note != "" {
-					muted(c, sec.Note).Wrap()
+					muted(sec.Note)
 				}
-				ui.Grid(c).ColumnTracks(ui.Fixed(150), ui.Fr(1)).GapX(12).GapY(8).Selectable().Children(func() {
+				ui.Box().Selectable().Style(s.Columns(s.Tracks(s.Fixed(150), s.Fr(1))), s.GapX(12), s.GapY(8)).Children(func() {
 					for _, f := range sec.Fields {
-						ui.Text(c, f.Label).FontSize(13).TextColor(t.TextMuted).Wrap()
-						ui.Text(c, f.Value).FontSize(13).Wrap()
+						ui.Text(f.Label).Style(s.FontSize(13), s.TextColor(s.Palette.TextMuted))
+						ui.Text(f.Value).Style(s.FontSize(13))
 					}
 				})
 			})

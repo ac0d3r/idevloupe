@@ -1,6 +1,9 @@
 package gui
 
-import "github.com/egoist/mygo/ui"
+import (
+	s "github.com/egoist/mygo/style"
+	"github.com/egoist/mygo/ui"
+)
 
 func icon(paths string) *ui.SVG {
 	return ui.MustParseSVG([]byte(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">` + paths + `</svg>`))
@@ -26,9 +29,9 @@ var (
 	icPlug     = icon(`<path d="M9 2v6"/><path d="M15 2v6"/><path d="M6 8h12v3a6 6 0 0 1-12 0V8z"/><path d="M12 17v5"/>`)
 )
 
-var logoGradient = ui.LinearGradient{Stops: []ui.GradientStop{{Color: ui.Hex("#a855f7"), At: 0}, {Color: ui.Hex("#6d28d9"), At: 1}}, Angle: 135}
+var logoGradient = ui.LinearGradient{Stops: []ui.GradientStop{{Color: s.Hex("#a855f7"), At: 0}, {Color: s.Hex("#6d28d9"), At: 1}}, Angle: 135}
 
-func logo(c *ui.Context, size, radius, glyph float32) {
-	ui.Box(c).Size(size, size).Radius(radius).Center().LinearGradient(logoGradient).
-		Children(func() { ui.Icon(c, icLoupe).FontSize(glyph).TextColor(ui.Hex("#ffffff")) })
+func logo(side, radius, glyph float32) {
+	ui.Box().Style(size(side, side), s.Radius(radius), centerBoth, ui.GradientFill(logoGradient)).
+		Children(func() { ui.Icon(icLoupe).Style(s.FontSize(glyph), s.TextColor(s.Hex("#ffffff"))) })
 }
