@@ -64,16 +64,7 @@ func parseStorage(m locales.Messages, raw *RawData) *Storage {
 			cell = strconv.FormatInt(n, 10)
 		}
 	}
-	keep := func(fields ...Field) []Field {
-		var out []Field
-		for _, f := range fields {
-			if f.Value != "" {
-				out = append(out, f)
-			}
-		}
-		return out
-	}
-	s.Info = keep(
+	s.Info = filled(
 		Field{m.StorageVendor(), text(chars, "vendor-name")},
 		Field{m.StorageCellType(), cell},
 		Field{m.StorageModel(), text(node, "Model Number")},
@@ -84,7 +75,7 @@ func parseStorage(m locales.Messages, raw *RawData) *Storage {
 		Field{m.StorageMSPVersion(), text(chars, "msp-version")},
 		Field{m.StorageEncryption(), text(chars, "Encryption Type")},
 	)
-	s.Limits = keep(
+	s.Limits = filled(
 		Field{"Max Read Bytes", text(node, "IOMaximumSegmentByteCountRead")},
 		Field{"Max Write Bytes", text(node, "IOMaximumSegmentByteCountWrite")},
 		Field{"Max Read Count", text(node, "IOMaximumSegmentCountRead")},

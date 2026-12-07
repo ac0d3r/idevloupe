@@ -255,23 +255,14 @@ func (s *session) close() {
 func CollectInfo(open Opener) (*RawData, error) {
 	ss := &session{open: open}
 	defer ss.close()
-	raw := &RawData{Domains: map[string]map[string]any{}}
-	if err := raw.readLockdown(ss); err != nil {
+	raw, err := readLockdown(ss)
+	if err != nil {
 		return nil, err
 	}
-	err := ss.do(func(l *lockdown.Client) error {
-		diag, err := services.OpenDiagnostics(l)
-		if err != nil {
-			return err
-		}
-		defer diag.Close()
+	raw.diagnostics(ss, func(diag *services.DiagnosticsClient) {
 		raw.readBattery(diag)
 		raw.Parts = readParts(diag, "storage")
-		return nil
 	})
-	if err != nil {
-		raw.fail(StepStartDiagnostics, "", err)
-	}
 	raw.scrub()
 	return raw, nil
 }
@@ -286,20 +277,15 @@ func Collect(open Opener, progress func(Step)) (*RawData, error) {
 	}
 	ss := &session{open: open}
 	defer ss.close()
-	raw := &RawData{Domains: map[string]map[string]any{}}
 
 	say(StepDeviceInfo)
-	if err := raw.readLockdown(ss); err != nil {
+	raw, err := readLockdown(ss)
+	if err != nil {
 		return nil, err
 	}
 
 	say(StepDiagnostics)
-	err := ss.do(func(l *lockdown.Client) error {
-		diag, err := services.OpenDiagnostics(l)
-		if err != nil {
-			return err
-		}
-		defer diag.Close()
+	raw.diagnostics(ss, func(diag *services.DiagnosticsClient) {
 		raw.readBattery(diag)
 		if reg, err := diag.IORegistry("", "", "IOPlatformExpertDevice"); err == nil {
 			raw.PlatformReg = reg
@@ -310,11 +296,7 @@ func Collect(open Opener, progress func(Step)) (*RawData, error) {
 		raw.Parts = readParts(diag)
 		raw.Gestalt, raw.GestaltErr = diag.MobileGestalt(gestaltKeys...)
 		raw.readSysCfg()
-		return nil
 	})
-	if err != nil {
-		raw.fail(StepStartDiagnostics, "", err)
-	}
 
 	say(StepAnalytics)
 	raw.AnalyticsErr = ss.do(func(l *lockdown.Client) error {
@@ -355,7 +337,8 @@ func Collect(open Opener, progress func(Step)) (*RawData, error) {
 	return raw, nil
 }
 
-func (raw *RawData) readLockdown(ss *session) error {
+func readLockdown(ss *session) (*RawData, error) {
+	raw := &RawData{Domains: map[string]map[string]any{}}
 	err := ss.do(func(l *lockdown.Client) error {
 		raw.UDID = l.Device().UDID
 		root, err := l.GetDomain("")
@@ -366,7 +349,7 @@ func (raw *RawData) readLockdown(ss *session) error {
 		return nil
 	})
 	if err != nil {
-		return &StepError{Step: StepDeviceInfo, Err: err}
+		return nil, &StepError{Step: StepDeviceInfo, Err: err}
 	}
 	for _, k := range rootKeys {
 		if _, ok := raw.Root[k]; ok {
@@ -395,7 +378,23 @@ func (raw *RawData) readLockdown(ss *session) error {
 			raw.fail(StepReadDomain, d, err)
 		}
 	}
-	return nil
+	return raw, nil
+}
+
+// diagnostics runs fn on a diagnostics_relay connection, recording a failure to open one.
+func (raw *RawData) diagnostics(ss *session, fn func(*services.DiagnosticsClient)) {
+	err := ss.do(func(l *lockdown.Client) error {
+		diag, err := services.OpenDiagnostics(l)
+		if err != nil {
+			return err
+		}
+		defer diag.Close()
+		fn(diag)
+		return nil
+	})
+	if err != nil {
+		raw.fail(StepStartDiagnostics, "", err)
+	}
 }
 
 func (raw *RawData) readBattery(diag *services.DiagnosticsClient) {

@@ -118,7 +118,7 @@ func cli(lang, udid string, asJSON bool) error {
 	if err != nil {
 		return err
 	}
-	raw, err := inspect.Collect(inspect.Reuse(l, func() (*lockdown.Client, error) { return device.Open(dev) }), func(s inspect.Step) {
+	raw, err := inspect.Collect(inspect.Reuse(l, device.Opener(dev)), func(s inspect.Step) {
 		fmt.Fprintln(os.Stderr, "·", s.Text(lang, ""))
 	})
 	if err != nil {

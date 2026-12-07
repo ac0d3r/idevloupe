@@ -351,7 +351,7 @@ func (a *App) connect(ctx context.Context, set func(func()), d *devState, dev us
 	}
 
 	set(func() { d.phase, d.step = phaseConnecting, stepOf(locales.Messages.StepDeviceInfo) })
-	info, err := inspect.CollectInfo(inspect.Reuse(l, func() (*lockdown.Client, error) { return device.Open(dev) }))
+	info, err := inspect.CollectInfo(inspect.Reuse(l, device.Opener(dev)))
 	if err != nil {
 		fail(err)
 		return
@@ -369,7 +369,7 @@ func (a *App) inspect(set func(func()), d *devState, dev usbmux.Device) {
 		set(func() { d.phase, d.err = phaseError, err })
 		return
 	}
-	raw, err := inspect.Collect(inspect.Reuse(l, func() (*lockdown.Client, error) { return device.Open(dev) }), func(step inspect.Step) {
+	raw, err := inspect.Collect(inspect.Reuse(l, device.Opener(dev)), func(step inspect.Step) {
 		set(func() { d.step = func(lang string) string { return step.Text(lang, "") } })
 	})
 	if err != nil {

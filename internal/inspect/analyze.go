@@ -330,20 +330,22 @@ func (a *analysis) security() {
 }
 
 func (a *analysis) activation() {
-	m, v := a.m, a.v
-	sec := m.CategorySecurity()
-	switch st := v.str("ActivationState"); st {
+	value, st, detail := activationState(a.m, a.v.str("ActivationState"))
+	a.add(a.m.CategorySecurity(), a.m.CheckActivation(), value, st, detail)
+}
+
+func activationState(m locales.Messages, state string) (value string, st Status, detail string) {
+	switch state {
 	case "":
-		a.add(sec, m.CheckActivation(), "", Unknown, "")
+		return "", Unknown, ""
 	case "Activated":
-		a.add(sec, m.CheckActivation(), m.ActivationActivated(), Pass, "")
+		return m.ActivationActivated(), Pass, ""
 	case "Unactivated":
-		a.add(sec, m.CheckActivation(), m.ActivationUnactivated(), Info, m.ActivationUnactivatedDetail())
+		return m.ActivationUnactivated(), Info, m.ActivationUnactivatedDetail()
 	case "FactoryActivated":
-		a.add(sec, m.CheckActivation(), m.ActivationFactory(), Warn, m.ActivationFactoryDetail())
-	default:
-		a.add(sec, m.CheckActivation(), st, Warn, m.ActivationOtherDetail())
+		return m.ActivationFactory(), Warn, m.ActivationFactoryDetail()
 	}
+	return state, Warn, m.ActivationOtherDetail()
 }
 
 func (a *analysis) findMy() {
