@@ -1,17 +1,14 @@
 name: Build
 
-# macOS builds every platform (the .dmg needs hdiutil). Tag vX.Y.Z releases.
+# macOS packages every platform (the .dmg needs hdiutil). A vX.Y.Z tag publishes
+# the packages as a release; a manual run keeps them as an artifact.
 on:
   push:
-    branches: [main]
     tags: ["v*"]
-    paths-ignore:
-      - "docs/**"
-      - "**.md"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 env:
   GOWORK: "off"
@@ -49,24 +46,14 @@ jobs:
           done
           (cd dist && shasum -a 256 * > SHA256SUMS)
           ls -l dist
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes
       - uses: actions/upload-artifact@v4
+        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
         with:
           name: idevloupe-${{ github.sha }}
           path: dist/
           if-no-files-found: error
-
-  release:
-    if: startsWith(github.ref, 'refs/tags/')
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: idevloupe-${{ github.sha }}
-          path: dist
-      - name: Publish release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes
