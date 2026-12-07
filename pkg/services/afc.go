@@ -108,7 +108,7 @@ func (a *AFC) exchange(op uint64, hdr []byte) (hdrOut, payloadOut []byte, err er
 
 func cstrings(b []byte) []string {
 	var out []string
-	for _, p := range bytes.Split(b, []byte{0}) {
+	for p := range bytes.SplitSeq(b, []byte{0}) {
 		if len(p) > 0 {
 			out = append(out, string(p))
 		}
