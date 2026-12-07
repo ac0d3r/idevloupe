@@ -3,14 +3,13 @@ package inspect
 import "time"
 
 type Overview struct {
-	Lang                      string
-	Summary                   Summary
-	Fields                    []Field
-	StorageTotal, StorageFree int64
-	Battery                   *Battery
-	Storage                   *Storage
-	ICloud                    *ICloud
-	Sections                  []Section
+	Lang     string
+	Summary  Summary
+	Fields   []Field
+	Battery  *Battery
+	Storage  *Storage
+	ICloud   *ICloud
+	Sections []Section
 }
 
 func Describe(raw *RawData, now time.Time, lang string) *Overview {
@@ -22,20 +21,10 @@ func Describe(raw *RawData, now time.Time, lang string) *Overview {
 	m, v, s := a.m, a.v, a.r.Summary
 	o := &Overview{Lang: lang, Summary: s, Battery: parseBattery(raw)}
 	o.Sections = buildSections(a, o.Battery)
-	o.StorageTotal, _ = v.domainNum("com.apple.disk_usage", "TotalDiskCapacity")
-	o.StorageFree, _ = v.domainNum("com.apple.disk_usage", "AmountDataAvailable")
 	o.Storage = parseStorage(m, raw)
 	o.ICloud = parseICloud(m, raw)
 
-	activation := v.str("ActivationState")
-	switch activation {
-	case "Activated":
-		activation = m.ActivationActivated()
-	case "Unactivated":
-		activation = m.ActivationUnactivated()
-	case "FactoryActivated":
-		activation = m.ActivationFactory()
-	}
+	activation, _, _ := activationState(m, v.str("ActivationState"))
 	findMy := ""
 	if on, ok, _ := a.findMyState(); ok {
 		findMy = m.ValueOff()

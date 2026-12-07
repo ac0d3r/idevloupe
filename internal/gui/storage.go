@@ -73,7 +73,7 @@ func storageBar(total int64, parts []usage) {
 func legendItem(m locales.Messages, u usage) {
 	ui.Column().Style(s.Gap(2)).Children(func() {
 		ui.Row().Style(s.Gap(6)).Children(func() {
-			ui.Box().Style(size(8, 8), s.Radius(4), s.Background(u.color))
+			circle(8, u.color)
 			muted(u.label).Style(oneLine)
 		})
 		ui.Text(bytesText(m, u.bytes)).Style(s.FontSize(13), s.Margin(0, 0, 0, 14), oneLine)

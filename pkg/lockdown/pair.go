@@ -71,8 +71,7 @@ func (l *Client) Pair(p *Pairing) (*usbmux.PairRecord, error) {
 		"PairingOptions": map[string]any{"ExtendedPairingErrors": true},
 	})
 	if err != nil {
-		var le *Error
-		if errors.As(err, &le) {
+		if le, ok := errors.AsType[*Error](err); ok {
 			switch le.Code {
 			case "PairingDialogResponsePending":
 				return nil, ErrPairingPending

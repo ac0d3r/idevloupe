@@ -96,7 +96,7 @@ func TestPairAndInspect(t *testing.T) {
 	if err != nil {
 		t.Fatalf("open after pairing: %v", err)
 	}
-	info, err := inspect.CollectInfo(inspect.Reuse(l, func() (*lockdown.Client, error) { return device.Open(dev) }))
+	info, err := inspect.CollectInfo(inspect.Reuse(l, device.Opener(dev)))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -116,15 +116,15 @@ func TestPairAndInspect(t *testing.T) {
 	for _, f := range o.Fields {
 		fields[f.Label] = f.Value
 	}
-	if o.Battery == nil || o.Battery.Health() != 96 || fields["Activation Lock"] != "Off" || fields["Activation"] != "Activated" || o.StorageTotal != 512e9 {
-		t.Errorf("overview fields %v storage %d", fields, o.StorageTotal)
+	if o.Battery == nil || o.Battery.Health() != 96 || fields["Activation Lock"] != "Off" || fields["Activation"] != "Activated" || o.Storage == nil || o.Storage.Total != 512e9 {
+		t.Errorf("overview fields %v storage %+v", fields, o.Storage)
 	}
 
 	l, err = device.Open(dev)
 	if err != nil {
 		t.Fatal(err)
 	}
-	raw, err := inspect.Collect(inspect.Reuse(l, func() (*lockdown.Client, error) { return device.Open(dev) }), nil)
+	raw, err := inspect.Collect(inspect.Reuse(l, device.Opener(dev)), nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -201,7 +201,7 @@ func TestLateReplyDoesNotShiftAnswers(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	raw, err := inspect.Collect(inspect.Reuse(l, func() (*lockdown.Client, error) { return device.Open(devs[0]) }), nil)
+	raw, err := inspect.Collect(inspect.Reuse(l, device.Opener(devs[0])), nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -268,7 +268,7 @@ func TestDiagnosticsRefusedThenAccepted(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	raw, err := inspect.Collect(inspect.Reuse(l, func() (*lockdown.Client, error) { return device.Open(devs[0]) }), nil)
+	raw, err := inspect.Collect(inspect.Reuse(l, device.Opener(devs[0])), nil)
 	if err != nil {
 		t.Fatal(err)
 	}

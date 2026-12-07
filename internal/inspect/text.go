@@ -2,6 +2,8 @@ package inspect
 
 import (
 	"errors"
+	"slices"
+	"strings"
 
 	"github.com/ac0d3r/idevloupe/internal/locales"
 	"github.com/ac0d3r/idevloupe/pkg/lockdown"
@@ -21,6 +23,11 @@ func joinWith(join func(first, next string) string, parts ...string) string {
 		}
 	}
 	return out
+}
+
+// filled keeps the fields that have a value.
+func filled(fields ...Field) []Field {
+	return slices.DeleteFunc(fields, func(f Field) bool { return strings.TrimSpace(f.Value) == "" })
 }
 
 func ErrorText(lang string, err error) string {

@@ -12,6 +12,7 @@ linters:
     - gocritic
     - intrange
     - misspell
+    - modernize
     - nilerr
     - unconvert
     - unparam

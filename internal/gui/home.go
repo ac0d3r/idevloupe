@@ -227,17 +227,16 @@ func levelBadge(m locales.Messages, b *inspect.Battery) {
 
 func (a *App) storageCard(o *inspect.Overview) {
 	m := locales.In(o.Lang)
-	total, free := o.StorageTotal, o.StorageFree
-	if total <= 0 {
+	st := o.Storage
+	if st == nil || st.Total <= 0 {
 		return
 	}
+	total, free := st.Total, st.Free
 	card().Style(s.Padding(14, 16), s.Gap(6)).Children(func() {
 		ui.Row().Children(func() {
 			ui.Text(joinDot(m.CheckStorage(), o.Summary.Capacity)).Style(s.FontSize(13), bold, oneLine)
 			ui.Spacer()
-			if o.Storage != nil {
-				ui.Button(m.ActionStorageDetails()).OnClick(func() { a.storageOpen.Set(true) })
-			}
+			ui.Button(m.ActionStorageDetails()).OnClick(func() { a.storageOpen.Set(true) })
 		})
 		if free <= 0 || free > total {
 			return
@@ -257,7 +256,7 @@ func (a *App) storageCard(o *inspect.Overview) {
 
 func storageAmount(label, value string, col s.Color) {
 	ui.Row().Style(s.Gap(6)).Tooltip(label).Label(label).Children(func() {
-		ui.Box().Style(size(8, 8), s.Radius(4), s.Background(col))
+		circle(8, col)
 		ui.Text(value).Style(s.FontSize(13), oneLine)
 	})
 }

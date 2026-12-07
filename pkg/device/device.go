@@ -63,6 +63,11 @@ func Open(dev usbmux.Device) (*lockdown.Client, error) {
 	return l, nil
 }
 
+// Opener opens a new trusted session with dev each time it is called.
+func Opener(dev usbmux.Device) func() (*lockdown.Client, error) {
+	return func() (*lockdown.Client, error) { return Open(dev) }
+}
+
 func Pair(dev usbmux.Device, p *lockdown.Pairing) error {
 	l, err := lockdown.Connect(dev)
 	if err != nil {

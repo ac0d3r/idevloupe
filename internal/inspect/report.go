@@ -3,8 +3,8 @@
 package inspect
 
 import (
+	"cmp"
 	"slices"
-	"sort"
 	"time"
 
 	"github.com/ac0d3r/idevloupe/internal/locales"
@@ -298,17 +298,10 @@ func (r *Report) Issues() []Check {
 		}
 		return len(ranks)
 	}
-	var out []Check
-	for _, st := range []Status{Fail, Warn} {
-		var level []Check
-		for _, c := range r.Checks {
-			if c.Status == st {
-				level = append(level, c)
-			}
-		}
-		sort.SliceStable(level, func(i, j int) bool { return rank(level[i]) < rank(level[j]) })
-		out = append(out, level...)
-	}
+	out := slices.DeleteFunc(slices.Clone(r.Checks), func(c Check) bool { return c.Status != Fail && c.Status != Warn })
+	slices.SortStableFunc(out, func(a, b Check) int {
+		return cmp.Or(cmp.Compare(severity[b.Status], severity[a.Status]), cmp.Compare(rank(a), rank(b)))
+	})
 	return out
 }
 

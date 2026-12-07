@@ -3,7 +3,8 @@ package inspect
 import (
 	"cmp"
 	"fmt"
-	"sort"
+	"maps"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -17,16 +18,11 @@ func buildSections(a *analysis, b *Battery) []Section {
 	var secs []Section
 	front, back := v.colors()
 	model, _ := Table.Model(s.ProductType)
-	processor := joinWith(func(a, b string) string { return a + " · " + b }, model.Chip.In(lang), model.Frequency)
-	screen := joinWith(func(a, b string) string { return a + " · " + b }, model.ScreenSize.In(lang), model.Resolution)
+	dot := func(a, b string) string { return a + " · " + b }
+	processor := joinWith(dot, model.Chip.In(lang), model.Frequency)
+	screen := joinWith(dot, model.ScreenSize.In(lang), model.Resolution)
 	sec := func(title string, fields ...Field) {
-		var keep []Field
-		for _, f := range fields {
-			if strings.TrimSpace(f.Value) != "" {
-				keep = append(keep, f)
-			}
-		}
-		if len(keep) > 0 {
+		if keep := filled(fields...); len(keep) > 0 {
 			secs = append(secs, Section{Title: title, Fields: keep})
 		}
 	}
@@ -158,24 +154,14 @@ func buildRaw(lang string, raw *RawData) []RawGroup {
 		if len(m) == 0 {
 			return
 		}
-		keys := make([]string, 0, len(m))
-		for k := range m {
-			keys = append(keys, k)
-		}
-		sort.Strings(keys)
 		g := RawGroup{Source: name}
-		for _, k := range keys {
+		for _, k := range slices.Sorted(maps.Keys(m)) {
 			g.Items = append(g.Items, Field{k, FormatValue(m[k])})
 		}
 		out = append(out, g)
 	}
 	group("lockdown", raw.Root)
-	ds := make([]string, 0, len(raw.Domains))
-	for d := range raw.Domains {
-		ds = append(ds, d)
-	}
-	sort.Strings(ds)
-	for _, d := range ds {
+	for _, d := range slices.Sorted(maps.Keys(raw.Domains)) {
 		group(d, raw.Domains[d])
 	}
 	group("IORegistry · "+m.RawBattery(), raw.BatteryReg)
@@ -189,12 +175,7 @@ func buildRaw(lang string, raw *RawData) []RawGroup {
 		group("SysCfg", vals)
 	}
 	group("diagnostics · All", raw.DiagAll)
-	partKeys := make([]string, 0, len(raw.Parts))
-	for k := range raw.Parts {
-		partKeys = append(partKeys, k)
-	}
-	sort.Strings(partKeys)
-	for _, k := range partKeys {
+	for _, k := range slices.Sorted(maps.Keys(raw.Parts)) {
 		group("IORegistry · "+m.RawPart(k), raw.Parts[k])
 	}
 	if a := raw.Analytics; a != nil {
@@ -248,13 +229,8 @@ func FormatValue(x any) string {
 		}
 		return fmt.Sprintf("%x", t)
 	case map[string]any:
-		keys := make([]string, 0, len(t))
-		for k := range t {
-			keys = append(keys, k)
-		}
-		sort.Strings(keys)
 		var parts []string
-		for _, k := range keys {
+		for _, k := range slices.Sorted(maps.Keys(t)) {
 			parts = append(parts, k+": "+FormatValue(t[k]))
 		}
 		return truncate("{"+strings.Join(parts, ", ")+"}", 4000)
