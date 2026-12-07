@@ -21,7 +21,7 @@ installed on the phone, and nothing goes online.
 | lockdown, root and other domains | Model, serial, IMEI, region, activation, Find My, supervision, battery, storage, iCloud backup and sync |
 | MobileGestalt | Colors, model and other values, and SysCfg, the factory record; not readable from iOS 17.4 |
 | IORegistry (diagnostics_relay) | The battery's gas gauge, the serials and self tests the parts report now, the storage controller |
-| Analytics log | Battery cycle counts and health iOS logged before |
+| Analytics log | Battery cycle counts and health as iOS logged them in the past |
 | installation_proxy / MCInstall / AFC | Installed apps (jailbreak apps), configuration profiles, the afc2 service |
 
 The phone number, ICCID and IMSI are dropped as soon as they are read and never reach a report. For iCloud
@@ -40,9 +40,9 @@ configuration profiles.
   reports now. A difference means a replacement. A match means only that the two agree, not that the part is
   original: a new screen often has the original's serial written onto it, so a matching screen is only a hint.
 - Dates of manufacture: a part's serial encodes the year, week and weekday it was made, after the supplier
-  code. A part made after the device (dated by its legacy serial) cannot have been fitted at the factory. This
-  needs no factory record, so it holds on every iOS version, but it cannot find a part taken from an older
-  device.
+  code. The device is dated by its legacy serial; a part made after it cannot have been fitted at the factory.
+  This needs no factory record, so it holds on every iOS version, but it cannot find a part taken from an
+  older device.
 - Face ID self test: code 0 from the Pearl driver passes; any other code asks for a test by hand.
 - Touch ID: a sensor reporting its serial with factory pairing data passes; a self test, when there is one,
   decides.
@@ -58,8 +58,8 @@ a retail unit does not have.
 
 **Battery**: health is weighed against 80% (Apple's service threshold) and the rated cycles (1000 from the
 iPhone 15 on, 500 before). Evidence of a replacement: a cycle count lower than one logged before, or a cell
-made after the device. No evidence is not proof of a genuine battery: iOS's own verdict on its parts (Parts
-and Service History) cannot be read over the cable.
+made after the device. No evidence of a replacement is not proof of a genuine battery: iOS's own verdict on
+its parts (Parts and Service History) cannot be read over the cable.
 
 ## Colors and model data
 

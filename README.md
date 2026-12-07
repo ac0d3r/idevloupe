@@ -18,9 +18,11 @@ How each check decides, and the code layout: [docs/inspection.md](docs/inspectio
 
 ## Download
 
-[GitHub Releases](https://github.com/ac0d3r/idevloupe/releases/latest) for macOS, Windows and Linux.
-Needs usbmuxd: built into macOS; on Windows install Apple Devices or iTunes; on Linux install `usbmuxd`.
-Linux also needs GTK 4.14 or later (from Ubuntu 24.04 and Debian 13).
+[GitHub Releases](https://github.com/ac0d3r/idevloupe/releases/latest) for macOS, Windows and Linux. What to install first:
+
+- **macOS**: nothing.
+- **Windows**: Apple Devices (Microsoft Store) or iTunes.
+- **Linux**: `usbmuxd`, and GTK 4.14 or later (from Ubuntu 24.04 and Debian 13).
 
 ## Development
 
