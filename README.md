@@ -30,7 +30,7 @@ make build        # package for this platform, into build/<os>-<arch>/
 make dist         # package for every platform; PLATFORMS=windows/amd64 picks some
 make i18n         # regenerate after editing internal/locales/*.json
 make screenshots  # regenerate the download page's screenshots
-go run ./cmd/idevloupe -report   # print an inspection report (-json / -list / -lang)
+go run . -report  # print an inspection report (-json / -list / -lang)
 ```
 
 ## License
