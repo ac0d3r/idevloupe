@@ -1,17 +1,18 @@
 # iDevLoupe
 
 A native desktop iPhone manager written in Go with [MyGo](https://github.com/egoist/mygo).
-For now it inspects: connect an iPhone by cable and it judges what the phone reports about itself,
-item by item and on evidence alone.
+For now it checks an iPhone before you buy it: connect it by cable, and iDevLoupe judges what the phone
+reports about itself, item by item and on evidence alone.
 
 ![The device home of iDevLoupe](docs/screenshot-home-en.png)
 
 - **Locks and management**: Activation Lock, supervision, MDM, configuration profiles.
 - **Parts**: serials against the factory record, parts made after the device, Face ID and Touch ID self tests.
 - **Identity**: model, region, unit type, and whether every source agrees on serial and model.
+- **System**: jailbreak apps, the afc2 service, boot arguments, internal or beta builds, baseband and SIM.
 - **Battery**: health against Apple's 80% and rated cycles, evidence of a replacement.
-- **Private**: offline; the phone number and SIM numbers never reach a report.
-- **Readable**: English, Simplified Chinese and German; export as text or JSON.
+- **Privacy**: offline; the phone number and SIM numbers never reach a report.
+- **Languages and export**: English, Simplified Chinese and German; export as text or JSON.
 
 How each check decides, and the code layout: [docs/inspection.md](docs/inspection.md).
 
@@ -19,6 +20,7 @@ How each check decides, and the code layout: [docs/inspection.md](docs/inspectio
 
 [GitHub Releases](https://github.com/ac0d3r/idevloupe/releases/latest) for macOS, Windows and Linux.
 Needs usbmuxd: built into macOS; on Windows install Apple Devices or iTunes; on Linux install `usbmuxd`.
+Linux also needs GTK 4.14 or later (from Ubuntu 24.04 and Debian 13).
 
 ## Development
 
@@ -37,5 +39,5 @@ go run . -report  # print an inspection report (-json / -list / -lang)
 
 Copyright © 2026 ac0d3r. Licensed under the [GNU General Public License v3.0](LICENSE).
 
-iDevLoupe is not affiliated with or endorsed by Apple Inc. iPhone, iPad and iOS are trademarks of Apple Inc.
+iDevLoupe is not affiliated with or endorsed by Apple Inc. iPhone and iOS are trademarks of Apple Inc.
 Inspection results are for reference only.

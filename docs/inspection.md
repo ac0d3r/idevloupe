@@ -19,13 +19,14 @@ installed on the phone, and nothing goes online.
 | Source | What it gives |
 |---|---|
 | lockdown, root and other domains | Model, serial, IMEI, region, activation, Find My, supervision, battery, storage, iCloud backup and sync |
-| MobileGestalt | Colors, model and other values, and the factory record, SysCfg (gone from iOS 17.4) |
+| MobileGestalt | Colors, model and other values, and SysCfg, the factory record; not readable from iOS 17.4 |
 | IORegistry (diagnostics_relay) | The battery's gas gauge, the serials and self tests the parts report now, the storage controller |
 | Analytics log | Battery cycle counts and health iOS logged before |
 | installation_proxy / MCInstall / AFC | Installed apps (jailbreak apps), configuration profiles, the afc2 service |
 
-The phone number, ICCID and IMSI are dropped as soon as they are read and never reach a report; of iCloud
-sync only whether an account is iCloud is kept, never the account's name.
+The phone number, ICCID and IMSI are dropped as soon as they are read and never reach a report. For iCloud
+sync, only whether each account is iCloud is kept; other accounts' names, which can be email addresses,
+are not.
 
 ## Checks
 
