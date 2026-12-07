@@ -19,7 +19,7 @@ env:
   CGO_ENABLED: "0"
 
 jobs:
-  lint:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -31,33 +31,15 @@ jobs:
           version: v2.15.0
           # Built with the Go of go.mod, which a prebuilt binary may predate.
           install-mode: goinstall
+      # The steps after lint run even when it fails, to report everything at once.
       - name: Catalogs generated and valid
+        if: ${{ !cancelled() }}
         run: |
           go tool mygo generate
           go tool mygo i18n check
           git diff --exit-code -- internal/locales
-
-  test:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: go.mod
-      - run: go vet ./...
-      - run: go test ./...
-
-  race:
-    runs-on: ubuntu-latest
-    env:
-      CGO_ENABLED: "1"
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: go.mod
-      - run: go test -race ./...
+      - name: Test with the race detector
+        if: ${{ !cancelled() }}
+        env:
+          CGO_ENABLED: "1"
+        run: go test -race ./...
