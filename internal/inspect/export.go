@@ -11,7 +11,10 @@ import (
 func (r *Report) Text() string {
 	m := locales.In(r.Lang)
 	var b strings.Builder
-	line := func(s string) { b.WriteString(s + "\n") }
+	line := func(s string) {
+		b.WriteString(s)
+		b.WriteByte('\n')
+	}
 	heading := func(title string) { line("\n" + m.ReportHeading(title)) }
 	field := func(label, value string) { line("  " + m.LabelValue(label, value)) }
 
