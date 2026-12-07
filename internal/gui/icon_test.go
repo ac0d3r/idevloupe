@@ -5,6 +5,7 @@ import (
 	"os"
 	"testing"
 
+	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 )
 
@@ -14,13 +15,14 @@ func TestIcon(t *testing.T) {
 	if out == "" {
 		t.Skip("ICON_OUT not set")
 	}
-	view := func(c *ui.Context) {
+	view := func() {
+		c := ui.Current()
 		t := *c.Theme()
-		t.Background = ui.Transparent
+		t.Background = s.Transparent
 		c.SetTheme(&t)
 		// macOS icon grid: an 824-point rounded square in a 1024 canvas.
-		ui.Box(c).Fill().Center().Children(func() {
-			logo(c, 412, 92, 250)
+		ui.Box().Style(s.Width(s.Fill), s.Height(s.Fill), s.Align(s.Center), s.Justify(s.Center)).Children(func() {
+			logo(412, 92, 250)
 		})
 	}
 	tt := ui.NewTester(view, 512, 512)

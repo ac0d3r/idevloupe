@@ -1,6 +1,7 @@
 package gui
 
 import (
+	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
 	"github.com/ac0d3r/idevloupe/internal/inspect"
@@ -10,61 +11,50 @@ import (
 type usage struct {
 	label string
 	bytes int64
-	color ui.Color
+	color s.Color
 }
 
-func (a *App) storageModal(c *ui.Context, o *inspect.Overview) {
-	s := o.Storage
-	if s == nil {
+func (a *App) storageModal(o *inspect.Overview) {
+	st := o.Storage
+	if st == nil {
 		return
 	}
-	t := c.Theme()
 	m := locales.In(o.Lang)
 	parts := []usage{
-		{m.StorageSystem(), s.System, ui.Hex("#8e8e93")},
-		{m.StorageApps(), s.Apps, t.Accent},
-		{m.StoragePhotos(), s.Photos, ui.Hex("#ff9f0a")},
-		{m.StorageOther(), s.Other(), ui.Hex("#af52de")},
+		{m.StorageSystem(), st.System, s.Hex("#8e8e93")},
+		{m.StorageApps(), st.Apps, s.Palette.Accent},
+		{m.StoragePhotos(), st.Photos, s.Hex("#ff9f0a")},
+		{m.StorageOther(), st.Other(), s.Hex("#af52de")},
 	}
-	if !s.HasApps {
+	if !st.HasApps {
 		parts = append(parts[:1], parts[2:]...)
 	}
-	free := usage{m.StorageFree(), s.Free, t.Text.Alpha(0.1)}
-	ui.Modal(c, &a.storageOpen, func() {
-		ui.Column(c).Width(760).Gap(14).Children(func() {
-			ui.Row(c).Children(func() {
-				ui.Text(c, joinDot(m.StorageDetailsTitle(), o.Summary.Capacity)).FontSize(15).Bold()
-				ui.Spacer(c)
-				if ui.Button(c, m.ActionClose()).Clicked() {
-					a.storageOpen = false
-				}
-			})
-			if s.Total > 0 {
-				card(c.Key("usage")).Padding(18, 20).Gap(14).Children(func() {
-					storageBar(c, s.Total, parts)
-					ui.Row(c).Gap(28).Wrap().Children(func() {
-						for _, p := range append(parts, free) {
-							legendItem(c, m, p)
-						}
-					})
-					if !s.HasApps {
-						muted(c, m.StorageAppsAfterInspect()).Wrap()
+	free := usage{m.StorageFree(), st.Free, s.Palette.Text.Alpha(0.1)}
+	dialog(a.storageOpen, joinDot(m.StorageDetailsTitle(), o.Summary.Capacity), m.ActionClose(), s.Of(s.Width(760), s.MaxWidth(760), s.Gap(14)), func() {
+		if st.Total > 0 {
+			card().Style(s.Padding(18, 20), s.Gap(14)).Children(func() {
+				storageBar(st.Total, parts)
+				ui.Row().Style(s.Gap(28), s.Wrap(true)).Children(func() {
+					for _, p := range append(parts, free) {
+						legendItem(m, p)
 					}
 				})
-			}
-			ui.Row(c).Gap(12).AlignItems(ui.Stretch).Children(func() {
-				fieldsCard(c, "info", m.StorageInfoTitle(), s.Info, false)
-				fieldsCard(c, "limits", m.StorageLimitsTitle(), s.Limits, true)
+				if !st.HasApps {
+					muted(m.StorageAppsAfterInspect())
+				}
 			})
+		}
+		ui.Row().Style(s.Gap(12), s.Align(s.Stretch)).Children(func() {
+			fieldsCard(m.StorageInfoTitle(), st.Info, false)
+			fieldsCard(m.StorageLimitsTitle(), st.Limits, true)
 		})
 	})
 }
 
-func storageBar(c *ui.Context, total int64, parts []usage) {
-	t := c.Theme()
-	ui.Box(c).Height(22).Draw(func(p *ui.Painter, r ui.Rect) {
+func storageBar(total int64, parts []usage) {
+	ui.Box().Style(s.Height(22)).Draw(func(p *ui.Painter, r ui.Rect) {
 		const radius = 11
-		p.Fill(r, t.Text.Alpha(0.08), radius)
+		p.Fill(r, s.Palette.Text.Alpha(0.08), radius)
 		p.Clip(r, radius, func() {
 			x := r.X
 			for _, u := range parts {
@@ -80,13 +70,13 @@ func storageBar(c *ui.Context, total int64, parts []usage) {
 	})
 }
 
-func legendItem(c *ui.Context, m locales.Messages, u usage) {
-	ui.Column(c.Key(u.label)).Gap(2).Children(func() {
-		ui.Row(c).Gap(6).Children(func() {
-			ui.Box(c).Size(8, 8).Radius(4).Background(u.color)
-			muted(c, u.label).FontSize(12).SingleLine()
+func legendItem(m locales.Messages, u usage) {
+	ui.Column().Style(s.Gap(2)).Children(func() {
+		ui.Row().Style(s.Gap(6)).Children(func() {
+			ui.Box().Style(size(8, 8), s.Radius(4), s.Background(u.color))
+			muted(u.label).Style(oneLine)
 		})
-		ui.Text(c, bytesText(m, u.bytes)).FontSize(13).Margin(0, 0, 0, 14).SingleLine()
+		ui.Text(bytesText(m, u.bytes)).Style(s.FontSize(13), s.Margin(0, 0, 0, 14), oneLine)
 	})
 }
 
@@ -97,19 +87,19 @@ func bytesText(m locales.Messages, n int64) string {
 	return m.ValueGB(float64(n) / 1e9)
 }
 
-func fieldsCard(c *ui.Context, key, title string, fields []inspect.Field, mono bool) {
+func fieldsCard(title string, fields []inspect.Field, mono bool) {
 	if len(fields) == 0 {
 		return
 	}
-	card(c.Key(key)).Grow(1).Basis(0).MinWidth(0).Padding(12, 18).Selectable().Children(func() {
-		ui.Text(c, title).FontSize(13).Bold().Margin(0, 0, 4, 0)
+	card().Selectable().Style(s.Grow(1), s.Basis(0), s.MinWidth(0), s.Padding(12, 18)).Children(func() {
+		ui.Text(title).Style(s.FontSize(13), bold, s.Margin(0, 0, 4, 0))
 		for _, f := range fields {
-			ui.Row(c.Key(f.Label)).Gap(12).Padding(5, 0).Children(func() {
-				muted(c, f.Label).FontSize(13).SingleLine()
-				ui.Spacer(c)
-				v := ui.Text(c, f.Value).FontSize(13).TextAlign(ui.End).SingleLine()
+			ui.Row().Style(s.Gap(12), s.Padding(5, 0)).Children(func() {
+				muted(f.Label).Style(s.FontSize(13), oneLine)
+				ui.Spacer()
+				v := ui.Text(f.Value).Style(s.FontSize(13), s.TextAlign(s.End), oneLine)
 				if mono {
-					v.Font(monoFont)
+					v.Style(s.Font(monoFont))
 				}
 			})
 		}

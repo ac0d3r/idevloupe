@@ -6,7 +6,7 @@ PLATFORMS ?= darwin/universal,windows/amd64,windows/arm64,linux/amd64,linux/arm6
 .PHONY: run test lint build dist i18n icon screenshots clean
 
 run:
-	go run ./cmd/idevloupe
+	go run .
 
 test:
 	go vet ./...

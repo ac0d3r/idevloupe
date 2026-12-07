@@ -3,6 +3,7 @@ package gui
 import (
 	"strings"
 
+	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
 	"github.com/ac0d3r/idevloupe/internal/inspect"
@@ -14,72 +15,71 @@ const (
 	resultColumn = 84
 )
 
-func (a *App) reportView(c *ui.Context, d *devState) {
-	r := d.reportIn(c.Locale())
+// masker gives a text that hides the device's identifiers while the
+// person asks it to: a function, which the text follows.
+type masker func(string) func() string
+
+func (a *App) reportView(d *devState, lang string) {
+	r := d.reportIn(lang)
 	m := locales.In(r.Lang)
-	mask := a.masker(r)
-	ui.Column(c).Fill().Children(func() {
-		a.reportBar(c, d, r)
-		ui.Divider(c)
-		ui.Scroll(c).Grow(1).Padding(20, 28, 28, 28).Children(func() {
-			ui.Row(c).Gap(16).AlignItems(ui.Start).Children(func() {
-				ui.Column(c).Width(220).Gap(16).Children(func() {
-					verdictCard(c, r)
-					reportFacts(c, r, mask)
+	mask := a.maskerFor(r)
+	ui.Column().Style(fill).Children(func() {
+		a.reportBar(d, r)
+		ui.Divider()
+		ui.ScrollView().Style(s.Grow(1), s.Padding(20, 28, 28, 28)).Children(func() {
+			ui.Row().Style(s.Gap(16), s.Align(s.Start)).Children(func() {
+				ui.Column().Style(s.Width(220), s.Gap(16)).Children(func() {
+					verdictCard(r)
+					reportFacts(r, mask)
 				})
-				ui.Column(c).Grow(1).MinWidth(0).Gap(16).Children(func() {
-					reportBanner(c, r)
-					checksTable(c, r, mask)
-					manualCard(c, m, r.Manual)
-					errorsCard(c, m, r.Errors)
+				ui.Column().Style(s.Grow(1), s.MinWidth(0), s.Gap(16)).Children(func() {
+					reportBanner(r)
+					checksTable(r, mask)
+					manualCard(m, r.Manual)
+					errorsCard(m, r.Errors)
 				})
 			})
 		})
 	})
 }
 
-func (a *App) reportBar(c *ui.Context, d *devState, r *inspect.Report) {
+func (a *App) reportBar(d *devState, r *inspect.Report) {
 	m := locales.In(r.Lang)
-	ui.Row(c).Padding(12, 28).Gap(8).Children(func() {
-		if ui.Button(c, "").Tooltip(m.ActionOverview()).Label(m.ActionOverview()).Children(func() {
-			ui.Icon(c, icPhone)
-		}).Clicked() {
-			d.phase = phaseReady
-		}
-		ui.Text(c, joinDot(r.Summary.Marketing, r.Summary.Capacity)).FontSize(15).Bold().SingleLine().Margin(0, 0, 0, 4)
-		ui.Spacer(c)
-		ui.Checkbox(c, &a.hideIDs, m.ActionHideIdentifiers())
-		if ui.Button(c, "").Tooltip(m.ActionInspectAgain()).Children(func() {
-			ui.Icon(c, icRefresh)
-			ui.Text(c, m.ActionInspectAgain()).SingleLine()
-		}).Clicked() {
-			a.inspectDevice(d)
-		}
-		if ui.Button(c, "").Children(func() {
-			ui.Icon(c, icCopy)
-			ui.Text(c, m.ActionCopy()).SingleLine()
-		}).Clicked() {
-			a.copyReport(r)
-		}
-		if ui.PrimaryButton(c, "").Children(func() {
-			ui.Icon(c, icSave)
-			ui.Text(c, m.ActionExport()).SingleLine()
-		}).Clicked() {
-			a.exportReport(r)
-		}
+	ui.Row().Style(s.Padding(12, 28), s.Gap(8)).Children(func() {
+		ui.Button("").Tooltip(m.ActionOverview()).Label(m.ActionOverview()).OnClick(func() { d.setPhase(phaseReady) }).
+			Children(func() { ui.Icon(icPhone) })
+		ui.Text(joinDot(r.Summary.Marketing, r.Summary.Capacity)).Style(s.FontSize(15), bold, oneLine, s.Margin(0, 0, 0, 4))
+		ui.Spacer()
+		ui.Checkbox(a.hideIDs, m.ActionHideIdentifiers())
+		ui.Button("").Tooltip(m.ActionInspectAgain()).OnClick(func() { a.inspectDevice(d) }).Children(func() {
+			ui.Icon(icRefresh)
+			ui.Text(m.ActionInspectAgain()).Style(oneLine)
+		})
+		ui.Button("").OnClick(func() { a.copyReport(r) }).Children(func() {
+			ui.Icon(icCopy)
+			ui.Text(m.ActionCopy()).Style(oneLine)
+		})
+		ui.PrimaryButton("").OnClick(func() { a.exportReport(r) }).Children(func() {
+			ui.Icon(icSave)
+			ui.Text(m.ActionExport()).Style(oneLine)
+		})
 	})
 }
 
-func (a *App) masker(r *inspect.Report) func(string) string {
-	if !a.hideIDs {
-		return func(s string) string { return s }
-	}
+func (a *App) maskerFor(r *inspect.Report) masker {
 	var pairs []string
 	for _, id := range r.Identifiers() {
 		pairs = append(pairs, id, maskID(id))
 	}
 	rep := strings.NewReplacer(pairs...)
-	return rep.Replace
+	return func(v string) func() string {
+		return func() string {
+			if a.hideIDs.Get() {
+				return rep.Replace(v)
+			}
+			return v
+		}
+	}
 }
 
 // Keeps enough to tell IDs apart: a network address but its fourth octet,
@@ -95,20 +95,19 @@ func maskID(id string) string {
 	return id[:3] + "***" + id[len(id)-3:]
 }
 
-func verdictCard(c *ui.Context, r *inspect.Report) {
-	t := c.Theme()
+func verdictCard(r *inspect.Report) {
 	m := locales.In(r.Lang)
 	verdict, vst := r.Verdict()
-	col := statusColor(t, vst)
+	col := statusColor(vst)
 	cnt := r.Counts()
-	card(c.Key("verdict")).Padding(16, 18).Gap(12).Children(func() {
-		ui.Row(c).Gap(12).Children(func() {
-			ui.Box(c).Size(40, 40).Radius(20).Center().Background(col).Children(func() {
-				ui.Icon(c, statusIcon(vst)).FontSize(22).TextColor(ui.Hex("#ffffff"))
+	card().Style(s.Padding(16, 18), s.Gap(12)).Children(func() {
+		ui.Row().Style(s.Gap(12)).Children(func() {
+			circle(40, col).Children(func() {
+				ui.Icon(statusIcon(vst)).Style(s.FontSize(22), s.TextColor(s.Hex("#ffffff")))
 			})
-			ui.Text(c, verdict).FontSize(14).Bold().TextColor(col).Grow(1).MinWidth(0).Wrap()
+			ui.Text(verdict).Style(s.FontSize(14), bold, s.TextColor(col), s.Grow(1), s.MinWidth(0))
 		})
-		ui.Row(c).Gap(12).Wrap().Children(func() {
+		ui.Row().Style(s.Gap(12), s.Wrap(true)).Children(func() {
 			for _, p := range []struct {
 				n  int
 				st inspect.Status
@@ -116,14 +115,13 @@ func verdictCard(c *ui.Context, r *inspect.Report) {
 				if p.n == 0 && p.st != inspect.Pass {
 					continue
 				}
-				ui.Text(c, m.StatusCount(p.st.Label(r.Lang), p.n)).FontSize(12).FontWeight(600).TextColor(statusColor(t, p.st)).SingleLine()
+				ui.Text(m.StatusCount(p.st.Label(r.Lang), p.n)).Style(s.FontSize(12), s.FontWeight(s.Semibold), s.TextColor(statusColor(p.st)), oneLine)
 			}
 		})
 	})
 }
 
-func reportFacts(c *ui.Context, r *inspect.Report, mask func(string) string) {
-	t := c.Theme()
+func reportFacts(r *inspect.Report, mask masker) {
 	m := locales.In(r.Lang)
 	value := func(title string) string {
 		for _, ch := range r.Checks {
@@ -144,53 +142,51 @@ func reportFacts(c *ui.Context, r *inspect.Report, mask func(string) string) {
 		{Label: m.CheckBatteryHealth(), Value: value(m.CheckBatteryHealth())},
 		{Label: m.CheckCycles(), Value: value(m.CheckCycles())},
 	}
-	card(c.Key("facts")).Padding(14, 18).Gap(4).Selectable().Children(func() {
-		ui.Text(c, m.ReportFactsTitle()).FontSize(13).Bold().Margin(0, 0, 4, 0)
+	card().Selectable().Style(s.Padding(14, 18), s.Gap(4)).Children(func() {
+		ui.Text(m.ReportFactsTitle()).Style(s.FontSize(13), bold, s.Margin(0, 0, 4, 0))
 		for _, f := range facts {
-			ui.Row(c.Key(f.Label)).Gap(10).Padding(4, 0).AlignItems(ui.Start).Children(func() {
-				ui.Text(c, f.Label).FontSize(12).TextColor(t.TextMuted).Width(76).Wrap()
+			ui.Row().Style(s.Gap(10), s.Padding(4, 0), s.Align(s.Start)).Children(func() {
+				ui.Text(f.Label).Style(s.FontSize(12), s.TextColor(s.Palette.TextMuted), s.Width(76))
 				if f.Value == "" {
-					muted(c, "--").FontSize(12)
+					muted("--")
 					return
 				}
-				ui.Text(c, mask(f.Value)).FontSize(12).Grow(1).MinWidth(0).Wrap()
+				ui.Text(mask(f.Value)).Style(s.FontSize(12), s.Grow(1), s.MinWidth(0))
 			})
 		}
 	})
 }
 
-func reportBanner(c *ui.Context, r *inspect.Report) {
-	t := c.Theme()
+func reportBanner(r *inspect.Report) {
 	m := locales.In(r.Lang)
 	verdict, vst := r.Verdict()
-	col := statusColor(t, vst)
+	col := statusColor(vst)
 	const shown = 3
 	issues := r.Issues()
-	ui.Row(c.Key("banner")).Padding(10, 14).Gap(10).Radius(8).Background(col.Alpha(0.12)).Border(1, col.Alpha(0.3)).Children(func() {
-		ui.Icon(c, statusIcon(vst)).TextColor(col)
-		ui.Row(c).Grow(1).MinWidth(0).Gap(6).Wrap().Children(func() {
+	ui.Row().Style(s.Padding(10, 14), s.Gap(10), s.Radius(8), s.Background(col.Alpha(0.12)), s.BorderWidth(1), s.BorderColor(col.Alpha(0.3))).Children(func() {
+		ui.Icon(statusIcon(vst)).Style(s.TextColor(col))
+		ui.Row().Style(s.Grow(1), s.MinWidth(0), s.Gap(6), s.Wrap(true)).Children(func() {
 			if len(issues) == 0 {
-				ui.Text(c, verdict).FontSize(13).FontWeight(600).TextColor(col)
+				ui.Text(verdict).Style(s.FontSize(13), s.FontWeight(s.Semibold), s.TextColor(col))
 				return
 			}
 			for i, is := range issues[:min(len(issues), shown)] {
 				if i > 0 {
-					muted(c, "·").FontSize(13)
+					muted("·").Style(s.FontSize(13))
 				}
-				ui.Text(c, is.Headline()).FontSize(13).FontWeight(600).TextColor(statusColor(t, is.Status))
+				ui.Text(is.Headline()).Style(s.FontSize(13), s.FontWeight(s.Semibold), s.TextColor(statusColor(is.Status)))
 			}
 			if more := len(issues) - shown; more > 0 {
-				muted(c, m.IssuesTotal(len(issues))).FontSize(13)
+				muted(m.IssuesTotal(len(issues))).Style(s.FontSize(13))
 			}
 		})
 		if !r.Time.IsZero() {
-			muted(c, r.Time.Local().Format("2006-01-02 15:04:05")).FontSize(12).SingleLine()
+			muted(r.Time.Local().Format("2006-01-02 15:04:05")).Style(oneLine)
 		}
 	})
 }
 
-func checksTable(c *ui.Context, r *inspect.Report, mask func(string) string) {
-	t := c.Theme()
+func checksTable(r *inspect.Report, mask masker) {
 	m := locales.In(r.Lang)
 	var cats []string
 	by := map[string][]inspect.Check{}
@@ -200,109 +196,110 @@ func checksTable(c *ui.Context, r *inspect.Report, mask func(string) string) {
 		}
 		by[ch.Category] = append(by[ch.Category], ch)
 	}
-	card(c.Key("checks")).Padding(8, 12, 12, 12).Children(func() {
-		ui.Row(c).Gap(12).Padding(10, 12).Children(func() {
-			head := func(s string) ui.Element { return ui.Text(c, s).FontSize(12).Bold().SingleLine() }
-			head(m.ReportColumnItem()).Width(itemColumn)
-			head(m.ReportColumnFactory()).Grow(1).Basis(0).MinWidth(0)
-			head(m.ReportColumnRead()).Grow(1).Basis(0).MinWidth(0)
-			head(m.ReportColumnResult()).Width(resultColumn)
+	card().Style(s.Padding(8, 12, 12, 12)).Children(func() {
+		ui.Row().Style(s.Gap(12), s.Padding(10, 12)).Children(func() {
+			head := func(label string, width s.Attr) {
+				ui.Text(label).Style(s.FontSize(12), bold, oneLine, width)
+			}
+			head(m.ReportColumnItem(), s.Width(itemColumn))
+			head(m.ReportColumnFactory(), shareColumn)
+			head(m.ReportColumnRead(), shareColumn)
+			head(m.ReportColumnResult(), s.Width(resultColumn))
 		})
-		ui.Column(c).Selectable().Children(func() {
+		ui.Column().Selectable().Children(func() {
 			for _, cat := range cats {
-				ui.Text(c.Key("cat/"+cat), cat).FontSize(12).Bold().TextColor(t.TextMuted).Padding(12, 12, 4, 12)
+				ui.Text(cat).Style(s.FontSize(12), bold, s.TextColor(s.Palette.TextMuted), s.Padding(12, 12, 4, 12))
 				for i, ch := range by[cat] {
-					checkLine(c.Key(cat+"/"+ch.Title), m, ch, i%2 == 0, mask)
+					checkLine(r.Lang, ch, i%2 == 0, mask)
 				}
 			}
 		})
 	})
 }
 
-func checkLine(c *ui.Context, m locales.Messages, ch inspect.Check, striped bool, mask func(string) string) {
-	t := c.Theme()
-	row := ui.Column(c).Padding(8, 12).Gap(4).Radius(6)
+// shareColumn is a column of the checks table sharing the room left equally.
+var shareColumn = s.Of(s.Grow(1), s.Basis(0), s.MinWidth(0))
+
+func checkLine(lang string, ch inspect.Check, striped bool, mask masker) {
+	m := locales.In(lang)
+	row := ui.Column().Style(s.Padding(8, 12), s.Gap(4), s.Radius(6))
 	if striped {
-		row.Background(t.Text.Alpha(0.03))
+		row.Style(s.Background(s.Palette.Text.Alpha(0.03)))
 	}
 	if ch.Status == inspect.Pass && ch.Detail != "" {
 		row.Tooltip(mask(ch.Detail))
 	}
 	row.Children(func() {
-		ui.Row(c).Gap(12).AlignItems(ui.Start).Children(func() {
-			ui.Text(c, ch.Name()).FontSize(13).Width(itemColumn).Wrap()
+		ui.Row().Style(s.Gap(12), s.Align(s.Start)).Children(func() {
+			ui.Text(ch.Name()).Style(s.FontSize(13), s.Width(itemColumn))
 			if ch.Factory.Value != "" || ch.Read.Value != "" {
-				readingCell(c, ch.Factory, mask)
-				readingCell(c, ch.Read, mask)
+				readingCell(ch.Factory, mask)
+				readingCell(ch.Read, mask)
 			} else {
-				ui.Box(c).Grow(1).Basis(0).MinWidth(0)
-				ui.Box(c).Grow(1).Basis(0).MinWidth(0).Children(func() {
+				ui.Box().Style(shareColumn)
+				ui.Box().Style(shareColumn).Children(func() {
 					if ch.Value == "" {
-						muted(c, m.ValueNotRead()).FontSize(13).Wrap()
+						muted(m.ValueNotRead()).Style(s.FontSize(13))
 						return
 					}
-					ui.Text(c, mask(ch.Value)).FontSize(13).Wrap()
+					ui.Text(mask(ch.Value)).Style(s.FontSize(13))
 				})
 			}
-			resultCell(c, ch.Status)
+			resultCell(lang, ch.Status)
 		})
 		if ch.Status != inspect.Pass && ch.Detail != "" {
-			muted(c, mask(ch.Detail)).FontSize(12).Wrap().Margin(0, resultColumn+12, 0, itemColumn+12)
+			muted(mask(ch.Detail)).Style(s.Margin(0, resultColumn+12, 0, itemColumn+12))
 		}
 	})
 }
 
-func readingCell(c *ui.Context, rd inspect.Reading, mask func(string) string) {
-	ui.Column(c).Grow(1).Basis(0).MinWidth(0).Gap(2).Children(func() {
+func readingCell(rd inspect.Reading, mask masker) {
+	ui.Column().Style(shareColumn, s.Gap(2)).Children(func() {
 		if rd.Value == "" {
-			muted(c, "--").FontSize(13)
+			muted("--").Style(s.FontSize(13))
 			return
 		}
-		ui.Text(c, mask(rd.Value)).FontSize(13).Wrap()
+		ui.Text(mask(rd.Value)).Style(s.FontSize(13))
 		if rd.Date != "" {
-			muted(c, rd.Date).FontSize(11).SingleLine()
+			muted(rd.Date).Style(s.FontSize(11), oneLine)
 		}
 	})
 }
 
-func resultCell(c *ui.Context, st inspect.Status) {
-	t := c.Theme()
-	col := statusColor(t, st)
-	ui.Row(c).Width(resultColumn).Gap(6).Children(func() {
-		ui.Icon(c, statusIcon(st)).Size(14, 14).TextColor(col)
-		ui.Text(c, st.Label(c.Locale())).FontSize(13).TextColor(col).SingleLine()
+func resultCell(lang string, st inspect.Status) {
+	ui.Row().Style(s.Width(resultColumn), s.Gap(6), s.TextColor(statusColor(st))).Children(func() {
+		ui.Icon(statusIcon(st)).Style(size(14, 14))
+		ui.Text(st.Label(lang)).Style(s.FontSize(13), oneLine)
 	})
 }
 
-func manualCard(c *ui.Context, m locales.Messages, manual []string) {
+func manualCard(m locales.Messages, manual []string) {
 	if len(manual) == 0 {
 		return
 	}
-	t := c.Theme()
-	card(c.Key("manual")).Padding(14, 16).Gap(8).Children(func() {
-		ui.Row(c).Gap(8).Children(func() {
-			ui.Icon(c, icHand).TextColor(infoBlue)
-			ui.Text(c, m.SectionManual()).FontSize(13).Bold()
-			muted(c, m.ManualHint())
+	card().Style(s.Padding(14, 16), s.Gap(8)).Children(func() {
+		ui.Row().Style(s.Gap(8)).Children(func() {
+			ui.Icon(icHand).Style(s.TextColor(infoBlue))
+			ui.Text(m.SectionManual()).Style(s.FontSize(13), bold)
+			muted(m.ManualHint())
 		})
-		for _, s := range manual {
-			ui.Row(c).Gap(8).AlignItems(ui.Start).Children(func() {
-				ui.Box(c).Size(5, 5).Radius(3).Background(t.TextMuted).Margin(7, 0, 0, 2)
-				ui.Text(c, s).FontSize(13).Wrap().Grow(1)
+		for _, line := range manual {
+			ui.Row().Style(s.Gap(8), s.Align(s.Start)).Children(func() {
+				ui.Box().Style(size(5, 5), s.Radius(3), s.Background(s.Palette.TextMuted), s.Margin(7, 0, 0, 2))
+				ui.Text(line).Style(s.FontSize(13), s.Grow(1))
 			})
 		}
 	})
 }
 
-func errorsCard(c *ui.Context, m locales.Messages, errs []string) {
+func errorsCard(m locales.Messages, errs []string) {
 	if len(errs) == 0 {
 		return
 	}
-	t := c.Theme()
-	card(c.Key("errors")).Padding(14, 16).Gap(6).Children(func() {
-		ui.Text(c, m.ErrorsTitle()).FontSize(13).Bold().TextColor(t.Warning)
+	card().Style(s.Padding(14, 16), s.Gap(6)).Children(func() {
+		ui.Text(m.ErrorsTitle()).Style(s.FontSize(13), bold, s.TextColor(s.Palette.Warning))
 		for _, e := range errs {
-			muted(c, e).Wrap().Selectable()
+			muted(e).Selectable()
 		}
 	})
 }

@@ -5,6 +5,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"sync"
 	"time"
@@ -32,6 +33,7 @@ const (
 )
 
 // Only the main thread touches devState; workers change it through App.update.
+// Whoever changes a field calls changed, which wakes the views showing it.
 type devState struct {
 	dev      usbmux.Device
 	basic    device.Basic
@@ -45,7 +47,18 @@ type devState struct {
 	time     time.Time
 	report   *inspect.Report
 	cancel   context.CancelFunc
+
+	rev *ui.Signal[int]
 }
+
+func newDevState(dev usbmux.Device) *devState {
+	return &devState{dev: dev, rev: ui.NewSignal(0)}
+}
+
+func (d *devState) changed() { d.rev.Update(func(n int) int { return n + 1 }) }
+
+// track makes the binding calling it follow d's changes.
+func (d *devState) track() { d.rev.Get() }
 
 func stepOf(msg func(locales.Messages) string) func(string) string {
 	return func(lang string) string { return msg(locales.In(lang)) }
@@ -86,6 +99,9 @@ func (d *devState) overviewIn(lang string) *inspect.Overview {
 }
 
 func (d *devState) title(lang string) string {
+	// The overview and the report carry the name the device reports.
+	d.overviewIn(lang)
+	d.reportIn(lang)
 	if d.basic.DeviceName != "" {
 		return d.basic.DeviceName
 	}
@@ -111,24 +127,34 @@ func (d *devState) subtitle(lang string) string {
 type App struct {
 	win *mygo.Window
 
+	// update runs fn on the main thread.
 	update func(fn func())
 
-	devices  []*devState
-	selected string // UDID
-	muxErr   error
-	toast    string
+	devices  *ui.Signal[[]*devState]
+	selected *ui.Signal[string] // UDID
+	muxErr   *ui.Signal[error]
 
-	hideIDs     bool
-	detailsOpen bool
-	batteryOpen bool
-	storageOpen bool
-	icloudOpen  bool
+	hideIDs     *ui.Signal[bool]
+	detailsOpen *ui.Signal[bool]
+	batteryOpen *ui.Signal[bool]
+	storageOpen *ui.Signal[bool]
+	icloudOpen  *ui.Signal[bool]
 
 	setLocale func(tag string)
 }
 
 func New() *App {
-	a := &App{setLocale: mygo.App.SetLocale}
+	a := &App{
+		devices:     ui.NewSignalFunc[[]*devState](nil, nil),
+		selected:    ui.NewSignal(""),
+		muxErr:      ui.NewSignalFunc[error](nil, nil),
+		hideIDs:     ui.NewSignal(false),
+		detailsOpen: ui.NewSignal(false),
+		batteryOpen: ui.NewSignal(false),
+		storageOpen: ui.NewSignal(false),
+		icloudOpen:  ui.NewSignal(false),
+		setLocale:   mygo.App.SetLocale,
+	}
 	a.update = func(fn func()) {
 		if a.win != nil {
 			a.win.Update(fn)
@@ -162,7 +188,7 @@ func windowTitle(lang string) string {
 }
 
 func (a *App) find(udid string) *devState {
-	for _, d := range a.devices {
+	for _, d := range a.devices.Peek() {
 		if d.dev.UDID == udid {
 			return d
 		}
@@ -170,12 +196,15 @@ func (a *App) find(udid string) *devState {
 	return nil
 }
 
+// current is the device the main pane shows. Called in a binding, it follows
+// the list of devices and the selection.
 func (a *App) current() *devState {
-	if d := a.find(a.selected); d != nil {
+	devs := a.devices.Get()
+	if d := a.find(a.selected.Get()); d != nil {
 		return d
 	}
-	if len(a.devices) > 0 {
-		return a.devices[0]
+	if len(devs) > 0 {
+		return devs[0]
 	}
 	return nil
 }
@@ -184,36 +213,37 @@ func (a *App) watch() {
 	for {
 		events, err := usbmux.Listen(context.Background())
 		if err != nil {
-			a.update(func() { a.muxErr = err })
+			a.update(func() { a.muxErr.Set(err) })
 			time.Sleep(3 * time.Second)
 			continue
 		}
-		a.update(func() { a.muxErr = nil })
+		a.update(func() { a.muxErr.Set(nil) })
 		for ev := range events {
 			a.update(func() { a.handle(ev) })
 		}
 		// The listener ended: usbmuxd restarted. The new listener reports the devices
 		// still attached.
 		a.update(func() {
-			for _, d := range a.devices {
+			for _, d := range a.devices.Peek() {
 				if d.cancel != nil {
 					d.cancel()
 				}
 			}
-			a.devices = nil
+			a.devices.Set(nil)
 		})
 		time.Sleep(time.Second)
 	}
 }
 
 func (a *App) handle(ev usbmux.Event) {
+	devs := a.devices.Peek()
 	if !ev.Attached {
-		for i, d := range a.devices {
+		for i, d := range devs {
 			if d.dev.DeviceID == ev.Device.DeviceID {
 				if d.cancel != nil {
 					d.cancel()
 				}
-				a.devices = append(a.devices[:i], a.devices[i+1:]...)
+				a.devices.Set(slices.Concat(devs[:i], devs[i+1:]))
 				return
 			}
 		}
@@ -223,13 +253,14 @@ func (a *App) handle(ev usbmux.Event) {
 		// Prefer USB over a Wi-Fi entry of the same device.
 		if existing.dev.ConnectionType != "USB" && ev.Device.ConnectionType == "USB" {
 			existing.dev = ev.Device
+			existing.changed()
 		}
 		return
 	}
-	d := &devState{dev: ev.Device}
-	a.devices = append(a.devices, d)
-	if a.selected == "" {
-		a.selected = d.dev.UDID
+	d := newDevState(ev.Device)
+	a.devices.Set(append(slices.Clip(devs), d))
+	if a.selected.Peek() == "" {
+		a.selected.Set(d.dev.UDID)
 	}
 	a.start(d)
 }
@@ -237,14 +268,21 @@ func (a *App) handle(ev usbmux.Event) {
 func (a *App) start(d *devState) {
 	d.info, d.overview, d.raw, d.report = nil, nil, nil, nil
 	d.phase, d.step, d.err = phaseConnecting, stepOf(locales.Messages.StepConnecting), nil
+	d.changed()
 	ctx, set := a.run(d)
 	go a.connect(ctx, set, d, d.dev)
 }
 
 func (a *App) inspectDevice(d *devState) {
 	d.phase, d.step, d.err = phaseInspecting, stepOf(locales.Messages.StepInspecting), nil
+	d.changed()
 	_, set := a.run(d)
 	go a.inspect(set, d, d.dev)
+}
+
+func (d *devState) setPhase(p phase) {
+	d.phase = p
+	d.changed()
 }
 
 func (a *App) run(d *devState) (context.Context, func(fn func())) {
@@ -260,6 +298,7 @@ func (a *App) run(d *devState) (context.Context, func(fn func())) {
 		a.update(func() {
 			if ctx.Err() == nil {
 				fn()
+				d.changed()
 			}
 		})
 	}
@@ -344,18 +383,21 @@ func (a *App) inspect(set func(func()), d *devState, dev usbmux.Device) {
 	})
 }
 
+// copyReport and exportReport run in handlers, where ui.Current is the window's.
 func (a *App) copyReport(r *inspect.Report) {
+	c := ui.Current()
 	m := locales.In(r.Lang)
 	if err := mygo.Clipboard.Write(transfer.TextData(r.Text())); err != nil {
-		a.toast = m.ToastCopyFailed(err.Error())
+		c.Toast(m.ToastCopyFailed(err.Error()))
 		return
 	}
-	a.toast = m.ToastCopied()
+	c.Toast(m.ToastCopied())
 }
 
 var exporting sync.Mutex
 
 func (a *App) exportReport(r *inspect.Report) {
+	c := ui.Current()
 	go func() {
 		if !exporting.TryLock() {
 			return
@@ -392,6 +434,6 @@ func (a *App) exportReport(r *inspect.Report) {
 		if err != nil {
 			msg = m.ToastExportFailed(err.Error())
 		}
-		a.update(func() { a.toast = msg })
+		c.Post(func() { c.Toast(msg) })
 	}()
 }
